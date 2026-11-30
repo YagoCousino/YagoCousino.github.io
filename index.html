@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Time Back for Carers</title>
+<meta name="description" content="An assistant for independent psychologists, physios and therapists: it handles bookings, remembers every client and prepares your invoices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf7f2; --surface: #ffffff; --ink: #1f2a2e; --muted: #5b6669; --line: #e7e1d8;
+    --accent: #2f6f62; --accent-soft: #e3efe9; --bubble: #f3efe8; --on-accent: #ffffff;
+    --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --font-body: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.65 var(--font-body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  img { max-width: 100%; }
+  .wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 40px; display: grid; gap: 64px; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(36px, 7.5vw, 56px); line-height: 1.05; font-weight: 700; letter-spacing: -0.02em; }
+  h1 span + span { color: var(--accent); }
+  h2 { font-size: 30px; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+  h3 { font-size: 18px; font-weight: 700; }
+  p { margin: 0; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .top { display: flex; justify-content: flex-end; }
+  .langs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .langs button { font: 600 13px var(--font-body); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+
+  .tag { font-size: 14px; color: var(--muted); }
+  .hero { display: grid; gap: 22px; }
+  .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
+  .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+  .offer { background: var(--accent); color: var(--on-accent); border-radius: 20px; padding: 32px; display: grid; gap: 12px; }
+  .offer h2 { color: var(--on-accent); }
+  .offer p { max-width: 36em; }
+  .offer .small { font-size: 15px; opacity: .85; }
+
+  .block { display: grid; gap: 16px; }
+  .story { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 14px; }
+  .pull { font-family: var(--font-display); font-size: 24px; line-height: 1.3; font-weight: 500; color: var(--accent); }
+
+  .assistant { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 330px); gap: 32px; align-items: start; }
+  .jobs { display: grid; }
+  .job { padding: 14px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px 12px; }
+  .job .n { font-family: var(--font-display); font-weight: 700; color: var(--accent); font-size: 18px; line-height: 1.5; }
+  .job p { grid-column: 2; color: var(--muted); font-size: 15px; }
+
+  .chat { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 18px; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+  .chat .head { display: flex; align-items: center; gap: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-weight: 600; }
+  .chat .dot { width: 28px; height: 28px; border-radius: 50%; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 14px; }
+  .chat .time { font-size: 12px; color: var(--muted); text-align: center; }
+  .msg { background: var(--bubble); border-radius: 16px 16px 16px 4px; padding: 10px 12px; max-width: 92%; display: grid; gap: 8px; }
+  .msg.me { justify-self: end; background: var(--accent); color: var(--on-accent); border-radius: 16px 16px 4px 16px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--accent); border: 1px solid var(--line); }
+  .example { font-size: 13px; color: var(--muted); text-align: center; }
+  .later { color: var(--muted); font-size: 15px; }
+
+  .team { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .person { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 24px; display: grid; gap: 6px; justify-items: center; text-align: center; min-width: 0; align-content: start; }
+  .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; margin-bottom: 8px; background: var(--accent-soft); display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 36px; color: var(--accent); }
+  .person .role { color: var(--muted); font-size: 15px; }
+  .person p { font-size: 15px; }
+  .where { color: var(--muted); font-size: 15px; text-align: center; }
+
+  .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 16px; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; }
+
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    .wrap { gap: 52px; }
+    .story, .offer, .contact { padding: 24px 20px; }
+    .assistant, .team { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top" aria-label="Language">
+    <div class="langs">
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+      <button type="button" data-lang="it">IT</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <span class="tag" data-i="tag">For psychologists, physios, therapists and trainers who work on their own</span>
+    <h1><span data-i="h1a">You take care of your people.</span> <span data-i="h1b">We take care of everything else.</span></h1>
+    <p class="lead" data-i="lead">We're building an assistant that handles your bookings, remembers every client and prepares your invoices. You get your evenings back.</p>
+    <div class="ctas">
+      <a class="btn" href="#offer" data-i="cta1">Get a free website</a>
+      <a class="btn ghost" href="#how" data-i="cta2">See what it does</a>
+    </div>
+  </header>
+
+  <section id="offer" class="offer">
+    <h2 data-i="offerH">We'll build you a new website. For free.</h2>
+    <p data-i="offerP">In return, we ask for one hour of your time: tell us how your week really looks, what eats your evenings and what you'd love to stop doing. No sales pitch, no strings.</p>
+    <p class="small" data-i="offerS">We're working with a small group of independent professionals to build this with them, not for them.</p>
+  </section>
+
+  <section class="story">
+    <h2 data-i="storyH">Why we're doing this</h2>
+    <p data-i="story1">Yago's mother is a psychologist. Growing up, he watched her finish a full day with patients and then start her second shift: invoices, messages to answer, appointments to move, notes to write up.</p>
+    <p class="pull" data-i="pull">She didn't choose her profession for that part. Nobody who cares for others for a living does.</p>
+    <p data-i="story2">Many independent professionals live the same story. They built a practice to do the work they love, and they end up spending their evenings on paperwork.</p>
+  </section>
+
+  <section id="how" class="block">
+    <h2 data-i="howH">What it does</h2>
+    <p data-i="howP">You don't learn new software. You talk to your assistant, and it tells you what needs you.</p>
+    <div class="assistant">
+      <div class="jobs">
+        <div class="job"><span class="n">1</span><h3 data-i="j1h">Bookings and reminders</h3><p data-i="j1p">Reads the requests that come in by email and puts them in your calendar. Sends reminders so fewer clients forget. WhatsApp next.</p></div>
+        <div class="job"><span class="n">2</span><h3 data-i="j2h">A memory for every client</h3><p data-i="j2p">Keeps your session notes in one place and gives you a short brief before each appointment: what you worked on last time and what you agreed.</p></div>
+        <div class="job"><span class="n">3</span><h3 data-i="j3h">Invoices, done daily</h3><p data-i="j3p">At the end of the day it lists your sessions and prepares the invoices. You check and send.</p></div>
+        <div class="job"><span class="n">4</span><h3 data-i="j4h">Unpaid invoices</h3><p data-i="j4p">Tells you who hasn't paid yet and sends a friendly reminder when you say so.</p></div>
+      </div>
+      <div class="chat" aria-label="Example conversation with the assistant">
+        <div class="head"><span class="dot">A</span><span data-i="chatHead">Your assistant</span></div>
+        <div class="time" data-i="t1">Tuesday, 8:05</div>
+        <div class="msg"><span data-i="m1">Good morning. Two new booking requests came in by email overnight: Thursday 10:00 and Friday 17:30.</span><div class="chips"><span class="chip" data-i="c1">Confirm both</span><span class="chip" data-i="c2">Show me</span></div></div>
+        <div class="msg me" data-i="m2">Who do I see first?</div>
+        <div class="msg" data-i="m3">Anna at 9:00. Last time: lower back, much better after the stretches. You said you'd check her sleep.</div>
+        <div class="time">18:40</div>
+        <div class="msg"><span data-i="m4">You had 6 sessions today. 6 invoices are ready to send.</span><div class="chips"><span class="chip" data-i="c3">Send all</span><span class="chip" data-i="c4">Review</span></div></div>
+        <div class="example" data-i="ex">Example conversation</div>
+      </div>
+    </div>
+    <p class="later" data-i="later">Later, if you want them: answering calls, connecting your bank account to see what you earn and spend, and help finding the clients you want.</p>
+  </section>
+
+  <section class="block">
+    <h2 data-i="teamH">Who we are</h2>
+    <div class="team">
+      <div class="person">
+        <img class="avatar" src="yago.png" alt="Yago Cousiño" width="112" height="112">
+        <h3>Yago Cousiño</h3>
+        <div class="role" data-i="yRole">Co-founder · Business</div>
+        <p data-i="yBio">Talks to every professional we work with and turns what we hear into the product. His mother's practice is where this started.</p>
+        <a href="https://www.linkedin.com/in/cousy14/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <div class="person">
+        <div class="avatar" aria-hidden="true">JI</div>
+        <h3>José Ignacio Andrés</h3>
+        <div class="role" data-i="jRole">Co-founder · Product and technology</div>
+        <p data-i="jBio">Founder of Nailted, where he uses AI to change how teams work. More than 15 years building software companies, including Dokify and Finizens.</p>
+        <a href="https://www.linkedin.com/in/joseignacioandres/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <p class="where" data-i="where">We're two Spanish founders, building this from Spain.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 data-i="contactH">Let's talk</h2>
+    <p data-i="contactP">If you work on your own or in a small practice, we'd love an hour to hear how your week really looks. We'll build your new website in return.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.linkedin.com/in/cousy14/" target="_blank" rel="noopener" data-i="contactBtn">Message Yago on LinkedIn</a>
+    </div>
+  </section>
+
+  <footer data-i="footer">Made in Spain for independent practices · Yago Cousiño and José Ignacio Andrés</footer>
+</div>
+
+<script>
+const T = {
+  es: {
+    tag: "Para psicólogos, fisios, terapeutas y entrenadores que trabajan por su cuenta",
+    h1a: "Tú cuidas de tu gente.", h1b: "Nosotros, de todo lo demás.",
+    lead: "Estamos creando un asistente que gestiona tus reservas, recuerda a cada cliente y te prepara las facturas. Tú recuperas tus tardes.",
+    cta1: "Quiero una web gratis", cta2: "Ver qué hace",
+    offerH: "Te hacemos una web nueva. Gratis.",
+    offerP: "A cambio te pedimos una hora: que nos cuentes cómo es de verdad tu semana, qué se come tus tardes y qué te encantaría dejar de hacer. Sin venderte nada y sin compromiso.",
+    offerS: "Trabajamos con un grupo pequeño de profesionales independientes para construir esto con ellos, no para ellos.",
+    storyH: "Por qué hacemos esto",
+    story1: "La madre de Yago es psicóloga. De pequeño la veía acabar un día entero de pacientes y empezar su segundo turno: facturas, mensajes por contestar, citas que mover, notas que pasar a limpio.",
+    pull: "No eligió su profesión por esa parte. Nadie que se dedica a cuidar de otros lo hace.",
+    story2: "Muchos profesionales independientes viven lo mismo. Montaron su consulta para hacer el trabajo que les gusta y acaban pasando las tardes con papeles.",
+    howH: "Qué hace", howP: "No tienes que aprender otro programa. Hablas con tu asistente y te dice qué necesita de ti.",
+    j1h: "Reservas y recordatorios", j1p: "Lee las peticiones que te llegan por email y las pone en tu agenda. Manda recordatorios para que se olviden menos. Después, WhatsApp.",
+    j2h: "Memoria de cada cliente", j2p: "Guarda tus notas de sesión en un solo sitio y antes de cada cita te da un resumen: qué trabajasteis la última vez y qué quedó pendiente.",
+    j3h: "Facturas, cada día", j3p: "Al final del día lista tus sesiones y prepara las facturas. Tú revisas y envías.",
+    j4h: "Facturas sin cobrar", j4p: "Te dice quién no ha pagado todavía y manda un recordatorio amable cuando tú se lo pidas.",
+    chatHead: "Tu asistente", t1: "Martes, 8:05",
+    m1: "Buenos días. Esta noche han entrado dos peticiones de cita por email: jueves a las 10:00 y viernes a las 17:30.",
+    c1: "Confirmar las dos", c2: "Enséñamelas", m2: "¿A quién veo primero?",
+    m3: "A Anna a las 9:00. La última vez: lumbares, mucho mejor con los estiramientos. Quedaste en preguntarle cómo duerme.",
+    m4: "Hoy has tenido 6 sesiones. Tienes 6 facturas listas para enviar.", c3: "Enviar todas", c4: "Revisar",
+    ex: "Conversación de ejemplo",
+    later: "Más adelante, si las quieres: contestar llamadas, conectar tu cuenta del banco para ver lo que ganas y gastas, y ayudarte a conseguir los clientes que buscas.",
+    teamH: "Quiénes somos", yRole: "Cofundador · Negocio",
+    yBio: "Habla con cada profesional con el que trabajamos y convierte lo que oímos en producto. Todo empezó en la consulta de su madre.",
+    jRole: "Cofundador · Producto y tecnología",
+    jBio: "Fundador de Nailted, donde usa la IA para cambiar cómo trabajan los equipos. Más de 15 años creando empresas de software, entre ellas Dokify y Finizens.",
+    where: "Somos dos fundadores españoles y lo estamos construyendo desde España.",
+    contactH: "Hablemos",
+    contactP: "Si trabajas por tu cuenta o en una consulta pequeña, nos encantaría una hora para escuchar cómo es de verdad tu semana. A cambio, te hacemos la web nueva.",
+    contactBtn: "Escribe a Yago por LinkedIn",
+    footer: "Hecho en España para consultas independientes · Yago Cousiño y José Ignacio Andrés"
+  },
+  it: {
+    tag: "Per psicologi, fisioterapisti, terapeuti e personal trainer che lavorano in proprio",
+    h1a: "Tu ti prendi cura delle tue persone.", h1b: "Noi di tutto il resto.",
+    lead: "Stiamo creando un assistente che gestisce le prenotazioni, ricorda ogni cliente e ti prepara le fatture. Così ti riprendi le serate.",
+    cta1: "Voglio un sito gratis", cta2: "Guarda cosa fa",
+    offerH: "Ti facciamo un sito nuovo. Gratis.",
+    offerP: "In cambio ti chiediamo un'ora: raccontaci com'è davvero la tua settimana, cosa ti ruba le serate e cosa vorresti smettere di fare. Nessuna vendita, nessun impegno.",
+    offerS: "Lavoriamo con un piccolo gruppo di professionisti indipendenti per costruirlo insieme a loro, non per loro.",
+    storyH: "Perché lo facciamo",
+    story1: "La madre di Yago è psicologa. Da piccolo la vedeva finire una giornata intera di pazienti e cominciare il secondo turno: fatture, messaggi a cui rispondere, appuntamenti da spostare, note da riscrivere.",
+    pull: "Non ha scelto la sua professione per quella parte. Nessuno che si prende cura degli altri per mestiere lo fa.",
+    story2: "Tanti professionisti indipendenti vivono la stessa storia. Hanno aperto uno studio per fare il lavoro che amano e finiscono per passare le serate tra le scartoffie.",
+    howH: "Cosa fa", howP: "Non devi imparare un altro programma. Parli con il tuo assistente e ti dice cosa serve da te.",
+    j1h: "Prenotazioni e promemoria", j1p: "Legge le richieste che arrivano per email e le mette in agenda. Manda promemoria perché i clienti dimentichino meno. Poi anche WhatsApp.",
+    j2h: "Una memoria per ogni cliente", j2p: "Tiene le note delle sedute in un unico posto e prima di ogni appuntamento ti dà un breve riassunto: su cosa avete lavorato e cosa avete concordato.",
+    j3h: "Fatture, ogni giorno", j3p: "A fine giornata elenca le sedute e prepara le fatture. Tu controlli e invii.",
+    j4h: "Fatture non pagate", j4p: "Ti dice chi non ha ancora pagato e manda un promemoria gentile quando lo decidi tu.",
+    chatHead: "Il tuo assistente", t1: "Martedì, 8:05",
+    m1: "Buongiorno. Stanotte sono arrivate due richieste di appuntamento per email: giovedì alle 10:00 e venerdì alle 17:30.",
+    c1: "Conferma entrambe", c2: "Fammi vedere", m2: "Chi vedo per primo?",
+    m3: "Anna alle 9:00. L'ultima volta: zona lombare, molto meglio con gli esercizi. Avevi detto di chiederle come dorme.",
+    m4: "Oggi hai avuto 6 sedute. Ci sono 6 fatture pronte da inviare.", c3: "Invia tutte", c4: "Controlla",
+    ex: "Conversazione di esempio",
+    later: "Più avanti, se le vuoi: rispondere alle chiamate, collegare il conto in banca per vedere entrate e uscite, e aiutarti a trovare i clienti che cerchi.",
+    teamH: "Chi siamo", yRole: "Cofondatore · Business",
+    yBio: "Parla con ogni professionista con cui lavoriamo e trasforma quello che sentiamo in prodotto. Tutto è nato nello studio di sua madre.",
+    jRole: "Cofondatore · Prodotto e tecnologia",
+    jBio: "Fondatore di Nailted, dove usa l'IA per cambiare il modo in cui lavorano i team. Da più di 15 anni crea aziende di software, tra cui Dokify e Finizens.",
+    where: "Siamo due fondatori spagnoli e lo stiamo costruendo dalla Spagna.",
+    contactH: "Parliamone",
+    contactP: "Se lavori in proprio o in un piccolo studio, ci piacerebbe un'ora per capire com'è davvero la tua settimana. In cambio ti facciamo il sito nuovo.",
+    contactBtn: "Scrivi a Yago su LinkedIn",
+    footer: "Fatto in Spagna per studi indipendenti · Yago Cousiño e José Ignacio Andrés"
+  }
+};
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.en = n.textContent);
+function setLang(l) {
+  if (!T[l]) l = "en";
+  document.documentElement.lang = l;
+  nodes.forEach(n => { n.textContent = l === "en" ? n.dataset.en : (T[l][n.dataset.i] ?? n.dataset.en); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
+  setLang(b.dataset.lang); history.replaceState(null, "", "#" + b.dataset.lang);
+}));
+const fromHash = location.hash.slice(1);
+const fromNav = (navigator.language || "en").slice(0, 2);
+setLang(T[fromHash] || fromHash === "en" ? fromHash : (T[fromNav] ? fromNav : "en"));
+</script>
+</body>
+</html>
