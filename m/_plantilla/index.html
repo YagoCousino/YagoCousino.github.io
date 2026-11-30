@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- PLANTILLA de web regalo. Copiar a m/<slug>/index.html y reescribir TODO el contenido con datos reales de la persona.
+     No tocar: el meta robots, el aviso de propuesta (.preview) y la reserva de demostración (que no envía nada). -->
+<meta name="robots" content="noindex, nofollow">
+<title>Praxis Beispiel · Medizinische Massage in Zug</title>
+<meta name="description" content="Entwurf einer neuen Website, als Vorschlag vorbereitet. Nicht die offizielle Website der Praxis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Tipografía: una pareja por persona (ver docs/webs-regalo.md). -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens: cambiar solo esto (y las fuentes) para dar identidad a cada web. */
+  :root {
+    --bg: #f6f3ee;        /* fondo */
+    --surface: #ffffff;   /* tarjetas */
+    --ink: #22262a;       /* texto */
+    --muted: #5d6468;     /* texto secundario */
+    --line: #e4ded5;      /* bordes */
+    --brand: #3d5a73;     /* color principal (su color si lo tiene) */
+    --brand-ink: #ffffff; /* texto sobre --brand */
+    --soft: #e6edf2;      /* tinte suave de --brand */
+    --display: "Fraunces", Georgia, serif;
+    --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Praxis Beispiel. Nicht die offizielle Website.</span>
+    <a href="https://yagocousino.github.io/" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">Praxis Beispiel<small data-i="sub">Medizinische Massage · Zug</small></a>
+    <nav class="navlinks">
+      <a href="#angebot" data-i="n1">Angebot</a>
+      <a href="#ueber" data-i="n2">Über mich</a>
+      <a href="#kontakt" data-i="n3">Kontakt</a>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button></div>
+      <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Medizinische Massage in Zug</span>
+        <h1 data-i="h1">Weniger Schmerz, mehr Bewegung im Alltag.</h1>
+        <p class="lead" data-i="h2">Klassische und medizinische Massage für Rücken, Nacken und nach dem Sport. Von der Zusatzversicherung anerkannt.</p>
+        <div class="ctas"><a class="btn" href="#termin" data-i="h3">Termin online buchen</a><a class="btn line" href="#angebot" data-i="h4">Angebot ansehen</a></div>
+        <div class="trust"><span>★ 4,8 · 20 Google</span><span data-i="t1">EMR anerkannt</span><span>DE · IT · EN</span></div>
+      </div>
+      <div class="portrait"><span class="mono">PB</span></div>
+    </div>
+  </section>
+
+  <section id="angebot" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Angebot</span><h2 data-i="s1">Behandlungen</h2></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="s2">Medizinische Massage</h3><p class="muted" data-i="s3">Gezielt bei Verspannungen, Rücken- und Nackenschmerzen.</p><div class="price"><span>60 min</span><b>CHF 120</b></div></div>
+        <div class="card"><h3 data-i="s4">Sportmassage</h3><p class="muted" data-i="s5">Vor dem Wettkampf oder zur Regeneration danach.</p><div class="price"><span>45 min</span><b>CHF 95</b></div></div>
+        <div class="card"><h3 data-i="s6">Lymphdrainage</h3><p class="muted" data-i="s7">Sanft, bei Schwellungen und nach Operationen.</p><div class="price"><span>60 min</span><b>CHF 120</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber" class="band about pad">
+    <div class="in">
+      <div class="portrait"><span class="mono">PB</span></div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Über mich</span>
+        <h2 data-i="a1">Ich bin Paula Beispiel.</h2>
+        <p data-i="a2">Seit über zehn Jahren behandle ich Menschen mit Rücken- und Nackenbeschwerden. Mir ist wichtig, dass Sie verstehen, was wir tun und warum.</p>
+        <ul class="quals"><li data-i="a3">Medizinische Masseurin mit eidg. Fachausweis</li><li data-i="a4">EMR- und ASCA-anerkannt</li><li data-i="a5">Behandlungen auf Deutsch, Italienisch und Englisch</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Ihr erster Termin</span><h2 data-i="f1">So läuft es ab</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Online buchen</h3><p class="muted" data-i="f3">Wählen Sie einen freien Termin. Sie erhalten sofort eine Bestätigung.</p></div>
+        <div class="card"><h3 data-i="f4">Kurzes Gespräch</h3><p class="muted" data-i="f5">Wir besprechen Ihre Beschwerden und Ihr Ziel.</p></div>
+        <div class="card"><h3 data-i="f6">Behandlung</h3><p class="muted" data-i="f7">Die Rechnung erhalten Sie per E-Mail, bereit für Ihre Versicherung.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="band pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Termin</span>
+        <h2 data-i="b1">Freie Termine diese Woche</h2>
+        <p class="muted" data-i="b2">Wählen Sie eine Zeit. Einen Tag vorher kommt eine Erinnerung per E-Mail oder WhatsApp.</p>
+      </div>
+      <div class="slots" aria-label="Terminbuchung (Demo)">
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band alt visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Adresse</span><p>Beispielstrasse 1<br>6300 Zug</p><a href="https://maps.google.com/?q=Zug" target="_blank" rel="noopener" data-i="v1">Route planen</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Öffnungszeiten</span><p data-i="v3">Mo–Fr 8–19 Uhr<br>Sa nach Vereinbarung</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Kontakt</span><p>041 000 00 00<br>info@beispiel.ch</p></div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow">FAQ</span><h2 data-i="q0">Häufige Fragen</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Zahlt meine Krankenkasse?</summary><p data-i="q2">Die meisten Zusatzversicherungen übernehmen einen Teil. Fragen Sie vorab bei Ihrer Kasse nach.</p></details>
+        <details><summary data-i="q3">Kann ich einen Termin absagen?</summary><p data-i="q4">Ja, bis 24 Stunden vorher kostenlos.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© Praxis Beispiel</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
+
+<script>
+/* Textos del segundo idioma. Claves = data-i. Si no hay segundo idioma: borrar T, los botones .langs y setLang. */
+const T = {
+  it: {
+    pv1: "Proposta per un nuovo sito, preparata per Praxis Beispiel. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    sub: "Massaggio medico · Zugo", n1: "Trattamenti", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
+    h0: "Massaggio medico a Zugo", h1: "Meno dolore, più movimento ogni giorno.",
+    h2: "Massaggio classico e medico per schiena, collo e dopo lo sport. Riconosciuto dalle assicurazioni complementari.",
+    h3: "Prenota online", h4: "Vedi i trattamenti", t1: "Riconosciuto EMR",
+    s0: "Trattamenti", s1: "Cosa offro", s2: "Massaggio medico", s3: "Mirato per tensioni, mal di schiena e cervicale.",
+    s4: "Massaggio sportivo", s5: "Prima della gara o per recuperare dopo.", s6: "Linfodrenaggio", s7: "Delicato, per gonfiori e dopo un intervento.",
+    a0: "Chi sono", a1: "Sono Paula Beispiel.", a2: "Da oltre dieci anni tratto persone con problemi di schiena e collo. Per me è importante che tu capisca cosa facciamo e perché.",
+    a3: "Massaggiatrice medica con attestato federale", a4: "Riconosciuta EMR e ASCA", a5: "Trattamenti in tedesco, italiano e inglese",
+    f0: "Il primo appuntamento", f1: "Come funziona", f2: "Prenota online", f3: "Scegli un orario libero. Ricevi subito la conferma.",
+    f4: "Breve colloquio", f5: "Parliamo dei tuoi disturbi e del tuo obiettivo.", f6: "Trattamento", f7: "Ricevi la fattura per email, pronta per l'assicurazione.",
+    b0: "Appuntamento", b1: "Orari liberi questa settimana", b2: "Scegli un orario. Il giorno prima ricevi un promemoria per email o WhatsApp.",
+    b3: "Demo: questa prenotazione non viene inviata. È così che prenoterebbero i tuoi clienti, e l'appuntamento finirebbe direttamente nel tuo calendario.",
+    v0: "Indirizzo", v1: "Indicazioni", v2: "Orari", v3: "Lun–Ven 8–19<br>Sabato su appuntamento", v4: "Contatti",
+    q0: "Domande frequenti", q1: "La cassa malati paga?", q2: "La maggior parte delle assicurazioni complementari copre una parte. Chiedi prima alla tua cassa.",
+    q3: "Posso disdire?", q4: "Sì, gratis fino a 24 ore prima.", ft: "Bozza · non è il sito ufficiale"
+  }
+};
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const OK = { de: (d, t) => `Danke! Ihr Termin am ${d} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung.`,
+             it: (d, t) => `Grazie! Il tuo appuntamento di ${d} alle ${t} è prenotato. Riceverai subito una conferma.` };
+const HOURS = ["08:30", "10:00", "13:30", "16:00", "17:30"];
+const BASE = document.documentElement.lang;
+let lang = BASE;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>
