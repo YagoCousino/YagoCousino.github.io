@@ -161,7 +161,7 @@
       <a href="#preise" data-i="n1b">Preise</a>
       <a href="#ueber" data-i="n2">Über mich</a>
       <a href="#kontakt" data-i="n3">Kontakt</a>
-      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="es">ES</button></div>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
     </nav>
   </div>
@@ -311,13 +311,52 @@ const T = {
     q5: "¿Qué me pongo para el masaje ayurvédico?", q6: "Ropa que se pueda manchar de aceite. Lo ideal es venir recién duchada o duchado y sin crema, y dejar actuar el aceite al menos tres horas después.",
     q7: "¿Hay tarjetas regalo?", q8: "Sí. Escríbame y le preparo una con mucho gusto.",
     ft: "Borrador · no es la web oficial"
+  },
+  en: {
+    pv1: "Proposal for a new website, prepared for Yajaira Suriel. Not the official website.", pv2: "Who made this?",
+    sub: "Naturopathic practice · Küsnacht ZH", n1: "Treatments", n1b: "Prices", n2: "About me", n3: "Contact", n4: "Book an appointment",
+    h0: "Naturopathic practice in Küsnacht", h1: "Self-healing thanks to nature.",
+    h2: "Natural medicine, Ayurveda, detoxification and energy work. With an individual treatment plan that stimulates your own self-healing powers.",
+    h3: "Book online", h4: "See treatments", t1: "EMR-recognised", t2: "Naturopath TEN",
+    s0: "Treatments", s1: "What I offer", s1b: "For me, healing means restoring the harmony of body, mind and soul. I enjoy working with remedies from Ceres, Aurora-Pharma and Weleda.",
+    s2: "Natural medicine", s3: "Selected natural remedies: teas, tinctures, mother tinctures, spagyric essences.",
+    g1: "Herbal medicine", g2: "Bach flowers", g3: "Schüssler salts", g4: "Anthroposophic medicine",
+    s5: "The oldest surviving health system in the world. Gentle oil massages that bring the doshas Vata, Pitta and Kapha into balance.", d1: "Marma massage",
+    s6: "Elimination and detoxification", s7: "Supports the body's elimination and detoxification functions. Honey massage is a stimulation therapy and can be intense.",
+    d2: "Honey massage", g5: "Cupping", g6: "Ear candles", g7: "Wraps and compresses",
+    s8: "Energy work", s9: "Activates life energy and the self-healing powers. The energetic liver pack combines a healing clay and herb wrap with Reiki.",
+    d3: "Energetic liver pack", g8: "Aura and chakras", g9: "Quantum healing",
+    s10: "Nutrition", s11: "The focus is on the person, not on the diet. What matters is that food is digested well.",
+    s12: "Paediatric naturopathy", s13: "Naturally supporting small everyday complaints such as colds or tummy aches, and the classic childhood illnesses.",
+    p0: "Prices", p1: "By length of treatment", p2: "Treatment",
+    p3: "VAT included, natural remedies excluded. Payment preferably in cash or with Twint after the treatment. <b>EMR-recognised</b> as a naturopath TEN: many supplementary health insurance plans contribute to the costs. Please check with your insurer beforehand what share it covers.",
+    a6: "The name", a7: "Self-healing thanks to nature.", a8: "Gift vouchers", a9: "Give your loved ones something good. Vouchers are available on request.",
+    a0: "About me", a1: "I am Yajaira Suriel.",
+    a2: "Even as a child I dreamed of becoming a doctor. I first studied architecture and still enjoy working in that profession today. In Geneva I got to know Reiki, and that is where my path to natural medicine began.",
+    a2b: "After an Ayurveda trip to India, where I learned Marma massage, I was convinced. My role model Paracelsus led me to traditional European naturopathy, with the herbs and plants that grow here in Switzerland.",
+    a3: "Certified naturopath TEN and certified paediatric naturopath, Paracelsus Schulen Schweiz",
+    a4: "Ayurveda Practitioner, Paracelsus Schulen Schweiz · Diploma in Marma massage, Agastya Ayurveda Garden, Kerala",
+    a5: "Aura/chakra therapist, EMS St. Gallen", a5b: "BSc in Psychology (Fernuni Schweiz), currently studying for an MSc in Psychology at the University of Zurich",
+    f0: "Your first appointment", f1: "How it works", f2: "Book online", f3: "Choose the length and a free time. Confirmation comes instantly.",
+    f4: "Conversation", f5: "We talk about your concern. From that comes your individual treatment plan.",
+    f6: "Treatment", f7: "Payment in cash or with Twint. You can submit the invoice to your supplementary health insurance.",
+    b0: "Appointment", b1: "Free appointments this week", b2: "Right here on the website, with no detour through another platform. A day before, you get a reminder.",
+    b3: "Demo: this booking is not sent. This is how your clients would book, and the appointment would go straight into your calendar.",
+    v0: "Practice", v1: "Get directions", v2: "Opening hours", v3: "Mon–Fri 10am–7pm<br>Sat 11am–4pm<br>By appointment only", v4: "Contact",
+    q0: "Frequently asked questions", q1: "Does my health insurance pay?", q2: "I am recognised by the EMR as a naturopath TEN. With a supplementary health insurance, a contribution to the costs is possible. Please ask your insurer beforehand.",
+    q3: "How do I pay?", q4: "Preferably in cash or with Twint after each treatment. Natural remedies are billed separately.",
+    q5: "What should I wear for the Ayurveda massage?", q6: "Clothes that can get oily. It is best to come freshly showered and without cream, and to let the oil work in for at least three hours afterwards.",
+    q7: "Are there gift vouchers?", q8: "Yes. Just write to me and I will gladly issue one for you.",
+    ft: "Draft · not the official website"
   }
 };
-const TITLE = { es: "YSnatura · Yajaira Suriel · Naturopatía y ayurveda en Küsnacht" };
-const SVC = { de: ["60 min", "90 min", "120 min"], es: ["60 min", "90 min", "120 min"] };
-const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], es: ["Lun", "Mar", "Mié", "Jue", "Vie"] };
+const TITLE = { es: "YSnatura · Yajaira Suriel · Naturopatía y ayurveda en Küsnacht",
+  en: "YSnatura · Yajaira Suriel · Naturopathy and Ayurveda in Küsnacht" };
+const SVC = { de: ["60 min", "90 min", "120 min"], es: ["60 min", "90 min", "120 min"], en: ["60 min", "90 min", "120 min"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], es: ["Lun", "Mar", "Mié", "Jue", "Vie"], en: ["Mon", "Tue", "Wed", "Thu", "Fri"] };
 const OK = { de: (d, t, s) => `Danke! Ihr Termin (${s}) am ${d} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung.`,
-             es: (d, t, s) => `¡Gracias! Cita reservada: ${d} a las ${t} (${s}). Enseguida recibirá la confirmación.` };
+             es: (d, t, s) => `¡Gracias! Cita reservada: ${d} a las ${t} (${s}). Enseguida recibirá la confirmación.`,
+             en: (d, t, s) => `Thank you! Appointment booked (${s}) on ${({Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"})[d]} at ${t}. You will receive a confirmation right away.` };
 const HOURS = ["10:00", "11:30", "14:00", "16:00", "17:30"];
 const BASE = document.documentElement.lang;
 let lang = BASE, svc = 0;
@@ -362,7 +401,8 @@ function setLang(l) {
   renderSvc(); renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>

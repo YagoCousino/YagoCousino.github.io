@@ -327,7 +327,8 @@ function setLang(l) {
   renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>

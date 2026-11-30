@@ -132,7 +132,7 @@
       <a href="#therapien" data-i="n1">Therapien</a>
       <a href="#ueber" data-i="n2">Über mich</a>
       <a href="#kontakt" data-i="n3">Kontakt</a>
-      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button></div>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
     </nav>
   </div>
@@ -267,10 +267,36 @@ const T = {
     q3: "Quale terapia fa per me?", q4: "Lo chiariamo insieme all'inizio. Lei prenota semplicemente la durata desiderata e la terapia la adattiamo alle Sue esigenze.",
     q5: "In che lingue si svolge il trattamento?", q6: "In tedesco, francese, italiano e inglese.", ft: "Bozza · non è il sito ufficiale"
   }
+  ,
+  en: {
+    pv1: "Proposal for a new website, prepared for David Farina. Not the official website.", pv2: "Who made this?",
+    sub: "Medical massage · Baar", n1: "Therapies", n2: "About me", n3: "Contact", n4: "Book an appointment",
+    h0: "Medical massage in Baar", h1: "Body, mind and soul back in harmony.",
+    h2: "A holistic therapy combining prevention, rehabilitation and regeneration, tailored to your needs. Reimbursable through supplementary health insurance.",
+    h3: "Book online", h4: "076 331 06 33", t1: "Medical masseur EFA",
+    s0: "Therapies", s1: "What I offer", s1b: "A selection of my massage techniques. We will decide together which therapy suits you.",
+    s2: "Massage", s3: "Classical medical massage", s4: "Connective tissue massage", s5: "Sports massage", s6: "Lymphatic drainage", s7: "Reflexology of the hands and feet",
+    s8: "Manual therapies", s9: "Osteopractic", s10: "Intraoral drainage", s11: "Abdominal organ therapy", s12: "Scar therapies", s13: "TENS electrotherapy",
+    s14: "Movement and water", s15: "Stretching and strengthening therapy", s16: "Coordination and balance exercises", s17: "Kneipp therapies", s18: "Dolphin exercise therapy (in the water)",
+    k0: "Costs", k1: "Clear prices, by time", k2: "All services can be reimbursed through health insurers' supplementary insurance. For your specific terms, please ask your health insurer.", k3: "Adults",
+    aq: "«Water gives me energy and strength. It brings me back to the present.»",
+    a0: "About me", a1: "I am David Farina.", a2: "My element is water: I draw my strength and energy from water sports. I know how important it is to bring body, mind and soul into harmony.",
+    a2b: "During my training and in my own practice I have worked with a wide range of conditions. I work according to the bio-psycho-social model and do not treat only the symptoms.",
+    a3: "Medical masseur EFA and practice owner", a4: "Further training every year", a5: "I speak German, French, Italian and English",
+    f0: "Your first appointment", f1: "How it works", f2: "Book online", f3: "Choose a free slot whenever it suits you. Booking by phone is of course still possible.",
+    f4: "Conversation", f5: "We discuss your complaints and tailor the therapy to your needs.", f6: "Treatment", f7: "Holistic, with a focus on prevention, rehabilitation and regeneration.",
+    b0: "Appointment", b1: "Free slots this week", b2: "Choose a time. You will receive a reminder by email or SMS the day before.",
+    b3: "Demo: this booking is not sent, and the times are examples. This is how your patients would book, and the appointment would go straight into your calendar.",
+    v0: "Address", v1: "Get directions", v2: "Appointments", v3: "Online or by phone, by arrangement", v4: "Contact",
+    q0: "Frequently asked questions", q1: "Will my health insurer pay?", q2: "All services can be reimbursed through supplementary insurance. How much depends on your insurance: it is best to ask beforehand.",
+    q3: "Which therapy is right for me?", q4: "We clarify that together at the start. You simply book the duration you want, and we tailor the therapy to your needs.",
+    q5: "Which languages do you treat in?", q6: "In German, French, Italian and English.", ft: "Draft · not the official website"
+  }
 };
-const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"], en: ["Mon", "Tue", "Wed", "Thu", "Fri"] };
 const OK = { de: (d, t) => `Danke! Ihr Termin am ${({Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"})[d]} um ${t} Uhr ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.`,
-             it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma per email.` };
+             it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma per email.`,
+             en: (d, t) => `Thanks! Your appointment on ${({Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"})[d]} at ${t} is booked. You'll get a confirmation by email shortly.` };
 const HOURS = ["08:30", "10:00", "13:30", "15:00", "16:30"];
 const BASE = document.documentElement.lang;
 let lang = BASE;
@@ -303,7 +329,8 @@ function setLang(l) {
   renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>

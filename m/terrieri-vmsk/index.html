@@ -133,7 +133,7 @@
       <a href="#angebot" data-i="n1">Angebot</a>
       <a href="#ueber" data-i="n2">Über mich</a>
       <a href="#kontakt" data-i="n3">Kontakt</a>
-      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button></div>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
     </nav>
   </div>
@@ -268,10 +268,36 @@ const T = {
     q5: "Ci sono abbonamenti o buoni regalo?", q6: "Sì. Gli abbonamenti da 10 sedute hanno il 10 % di sconto, e ci sono anche buoni regalo.",
     q7: "In che lingue si svolge il trattamento?", q8: "In tedesco, inglese, francese e italiano.", ft: "Bozza · non è il sito ufficiale"
   }
+,
+  en: {
+    pv1: "Proposal for a new website, prepared for Mario D. Terrieri. Not the official website.", pv2: "Who made this?",
+    sub: "Mario Terrieri · Zurich", n1: "Treatments", n2: "About me", n3: "Contact", n4: "Book an appointment",
+    h0: "Massage therapy in Zurich", h1: "Your massage specialist on Promenadengasse.",
+    h2: "Medical and classical massage with Mario D. Terrieri, medical masseur with a federal professional certificate. Often available at short notice too.",
+    h3: "Book online", h4: "Treatments and prices", t1: "Medical masseur, federal certificate", t2: "Recognised by health insurers",
+    s0: "Treatments", s1: "What I offer", s2: "Therapeutic", s3: "Medical massage (with a doctor's prescription)", s4: "Lymphatic drainage", s5: "Foot reflexology",
+    s6: "Classical and sports", s7: "Classical massage", s8: "Sports massage", s9: "Relaxation", s10: "Relaxation massage", s11: "Pregnancy massage",
+    k0: "Prices", k1: "One price by duration, for every treatment",
+    k2: "Medical massages can be billed through alternative or supplementary insurance. Please check coverage with your health insurer.",
+    k3: "10-session passes with a 10 % discount. Gift vouchers available.",
+    a0: "About me", a1: "I am Mario D. Terrieri.", a2: "Every day I bring the highest quality, expertise and many years of experience to the treatment of my clients and patients. I treat patients and help everyone else to relax.",
+    a3: "Medical masseur with a federal professional certificate", a4: "Professional certificates and diplomas recognised by health insurers", a5: "Treatments in German, English, French and Italian",
+    f0: "Your first appointment", f1: "How it works", f2: "Book online", f3: "Choose a free slot. There is often something available at short notice too. Booking by phone is still possible.",
+    f4: "Bring your prescription", f5: "A medical massage requires a doctor's prescription. Other massages do not.",
+    f6: "Treatment", f7: "At the practice at Promenadengasse 12 in Zurich. I look forward to your visit.",
+    b0: "Online booking", b1: "Free slots this week", b2: "Choose a time. You will receive a reminder by email or SMS the day before.",
+    b3: "Demo: this booking is not sent, and the times are examples. This is how your clients would book, and the appointment would go straight into your calendar.",
+    v0: "Address", v1: "Get directions", v2: "Opening hours", v3: "Mon–Fri 09:00–18:00<br>Sat 09:00–12:00", v4: "Contact",
+    q0: "Frequently asked questions", q1: "Will my health insurer pay?", q2: "Medical massages can be billed through alternative or supplementary insurance. Please check coverage with your health insurer beforehand.",
+    q3: "Do I need a doctor's prescription?", q4: "Only for medical massage. Classical, sports, relaxation and pregnancy massage can be booked directly.",
+    q5: "Are there passes or vouchers?", q6: "Yes. 10-session passes come with a 10 % discount, and so do vouchers.",
+    q7: "Which languages do you treat in?", q8: "In German, English, French and Italian.", ft: "Draft · not the official website"
+  }
 };
-const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"], en: ["Mon", "Tue", "Wed", "Thu", "Fri"] };
 const OK = { de: (d, t) => `Danke! Ihr Termin am ${({Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"})[d]} um ${t} Uhr ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.`,
-             it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma per email.` };
+             it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma per email.`,
+             en: (d, t) => `Thanks! Your appointment on ${({Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"})[d]} at ${t} is booked. You'll get a confirmation by email shortly.` };
 const HOURS = ["09:00", "10:30", "13:00", "15:00", "16:30"];
 const BASE = document.documentElement.lang;
 let lang = BASE;
@@ -304,7 +330,8 @@ function setLang(l) {
   renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>

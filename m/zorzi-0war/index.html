@@ -134,7 +134,7 @@
       <a href="#preise" data-i="n1b">Preise</a>
       <a href="#ueber" data-i="n2">Über mich</a>
       <a href="#kontakt" data-i="n3">Kontakt</a>
-      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="es">ES</button></div>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
     </nav>
   </div>
@@ -320,12 +320,44 @@ const T = {
     q5: "¿Cómo puedo pagar?", q6: "Justo después del tratamiento, en efectivo, con TWINT, tarjeta EC o de crédito. Si la necesita, hay factura.",
     q7: "¿Dónde puedo aparcar?", q8: "En el centro comercial «Di alt Fabrik» hay plazas de sobra. También puede usar las plazas de visitantes de Florhofstrasse 13. La entrada está junto al aparcamiento de abajo.",
     ft: "Borrador · no es la web oficial"
+  },
+  en: {
+    pv1: "Proposal for a new website, prepared for Cosma Damiano Zorzi. Not the official website.", pv2: "Who made this?",
+    sub: "Medical massage practice · Wädenswil", n1: "Treatments", n1b: "Prices", n2: "About me", n3: "Contact", n4: "Book an appointment",
+    h0: "Medical · Holistic · Personalised", h1: "Medical massage, osteopathy and fascia therapy in Wädenswil.",
+    h2: "Specialised in treating pain and discomfort, with wellness and preventive treatments as well. Recognised by health insurers.",
+    h3: "Book online", h4: "See treatments", t1: "EMR-registered", t2: "In Wädenswil since 2004",
+    pc: "Medical masseur · Osteopathy · Fascia therapy",
+    s0: "Treatments and therapies", s1: "What I can help with",
+    s2: "Medical massage", s3: "For tension in the back or neck, headaches, muscular imbalances and joint complaints. Also for arthritis, fibromyalgia and rehabilitation after an injury or surgery.",
+    s4: "Osteopathy / Fascia therapy", s5: "A holistic approach with mobilisation, manipulation and massage. For example for osteoarthritis, tension or tinnitus: in general, for disorders of the organs, muscles or skeleton.",
+    s6: "Reflexology treatments", s7: "For stress, burnout, sleep problems, digestive complaints and as support alongside chronic conditions. With acupressure, trigger point therapy, connective tissue massage, cupping and foot reflexology.",
+    s8: "Wellness / Sports massage", s9: "Promotes physical and mental relaxation, for stress, tension or stiff joints. For pure wellness, also hot stone and classic massage.",
+    k0: "Prices", k1: "Massage, therapy or wellness: one price, based on time",
+    k2: "Depending on your coverage, your supplementary health insurance may cover the costs. Payment directly after the treatment: cash, TWINT, debit or credit card. Invoice on request.",
+    k3: "Package 10 × 50 min", k4: "Package 10 × 60 min", k5: "With hot stone + CHF 10 per treatment (50, 60 and 90 min). Gift vouchers available.",
+    a0: "About me", a1: "My name is Cosma Damiano Zorzi.", a2: "After my training I worked in various clinics and centres. Since 2004 I have been self-employed with Cosmassage in Wädenswil.",
+    a3: "1996–1999: three-year basic training as a medical masseur", a4: "Further training including reflexology therapist, Liebscher &amp; Bracht therapist and osteopathy / fascia therapy",
+    a5: "Registered with the EMR, recognised by health insurers", a6: "Treatment in German, Italian, French, Spanish and English",
+    c0: "For companies", c1: "Massage for employees", c2: "Since 2005 I have also looked after the employees of various companies, such as Credit Suisse, UBS, AXA Insurance and ARAG Legal Protection. Interested for your team? Write to me.", c3: "Enquire by email",
+    f0: "Your first appointment", f1: "How it works", f2: "Book online", f3: "Choose a free slot, including evenings or Saturday morning. Phone, email and WhatsApp still work.",
+    f4: "Arriving", f5: "The practice is on the 2nd floor next to the “Di alt Fabrik” shopping centre. There is parking there and at Florhofstrasse 13.",
+    f6: "Treatment", f7: "We talk through your complaints, then I treat you. You pay directly afterwards, also with TWINT or card.",
+    b0: "Appointment", b1: "Free appointments this week", b2: "Choose a time. A day before, you get a reminder by email or WhatsApp.",
+    b3: "Demo: this booking is not sent, and the times are examples. This is how your clients would book, and the appointment would go straight into your calendar.",
+    v0: "Address", v1: "Get directions", v2: "Opening hours", v3: "Mon–Fri 08:30–19:30<br>Sat 08:30–13:30", v4: "Contact",
+    q0: "Frequently asked questions", q1: "Does my health insurance pay?", q2: "I am registered with the EMR. Depending on your coverage, your supplementary health insurance may cover the costs. It is best to ask your insurer beforehand.",
+    q3: "Can I cancel an appointment?", q4: "Yes, up to 24 hours before the appointment. Later cancellations are charged. For a Monday appointment you can therefore also cancel on Sunday, as long as the 24 hours are respected.",
+    q5: "How can I pay?", q6: "Directly after the treatment, in cash, with TWINT, debit or credit card. An invoice is available on request.",
+    q7: "Where can I park?", q8: "There is plenty of parking at the “Di alt Fabrik” shopping centre. You can also use the visitor spaces at Florhofstrasse 13. The entrance is by the lower car park.",
+    ft: "Draft · not the official website"
   }
 };
-const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"], es: ["Lun", "Mar", "Mié", "Jue", "Vie"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"], es: ["Lun", "Mar", "Mié", "Jue", "Vie"], en: ["Mon", "Tue", "Wed", "Thu", "Fri"] };
 const OK = { de: (d, t) => `Danke! Ihr Termin am ${({Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"})[d]} um ${t} Uhr ist reserviert. Sie erhalten gleich eine Bestätigung.`,
              it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma.`,
-             es: (d, t) => `¡Gracias! Su cita del ${({Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes"})[d]} a las ${t} está reservada. Enseguida recibirá una confirmación.` };
+             es: (d, t) => `¡Gracias! Su cita del ${({Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes"})[d]} a las ${t} está reservada. Enseguida recibirá una confirmación.`,
+             en: (d, t) => `Thank you! Your appointment on ${({Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"})[d]} at ${t} is reserved. You will receive a confirmation right away.` };
 const HOURS = ["08:30", "10:30", "13:30", "16:00", "18:00"];
 const BASE = document.documentElement.lang;
 let lang = BASE;
@@ -358,7 +390,8 @@ function setLang(l) {
   renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>

@@ -134,7 +134,7 @@
       <a href="#sostegno" data-i="n1">Sostegno</a>
       <a href="#chi-sono" data-i="n2">Chi sono</a>
       <a href="#contatti" data-i="n3">Contatti</a>
-      <div class="langs"><button type="button" data-lang="it">IT</button><button type="button" data-lang="de">DE</button></div>
+      <div class="langs"><button type="button" data-lang="it">IT</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn" href="#colloquio" data-i="n4">Primo colloquio</a>
     </nav>
   </div>
@@ -280,12 +280,47 @@ const T = {
     q5: "Wie lange dauert ein Bio-Neurofeedback?", q6: "Meist 20 bis 30 Sitzungen. Die erste dient dem Zuhören und der Erklärung der Methode, danach folgt eine Abklärung mit einem Stressprofil.",
     q7: "In welcher Sprache finden die Sitzungen statt?", q8: "Auf Italienisch, Deutsch, Französisch oder Englisch.",
     ft: "Entwurf · nicht die offizielle Website"
+  },
+  en: {
+    pv1: "Proposal for a new website, prepared for Antonella Rossi. Not the official website.", pv2: "Who made this?",
+    sub: "FSP Psychologist · Küsnacht (ZH)", n1: "Support", n2: "About me", n3: "Contact", n4: "First session",
+    h0: "FSP Psychologist · EMR Therapist · Küsnacht", h1: "Recognising your own resources, to face life's challenges.",
+    h2: "Psychological support for children, teenagers, adults and older people, two minutes from Küsnacht station.",
+    h3: "Book a first session", h4: "How I work", t1: "FSP Psychologist", t2: "EMR-recognised",
+    s0: "Psychological support", s1: "How I can support you", s1b: "Listening, conversation and tools for body and mind. Together we choose what is right for you.",
+    s2: "Individual sessions", s3: "Listening and conversation to reflect on family-history dynamics that weigh on everyday well-being, and to build a path true to your values.",
+    s4: "Sandplay therapy", s5: "With many small figures and two trays of sand, what moves inside finds a symbolic form. It is a way to open up conversation about past experiences.",
+    s6: "Autogenic training", s7: "A relaxation technique that helps with anxiety and panic attacks, and that you learn to use on your own in daily life.",
+    s8: "Bio-neurofeedback", s9: "Heartbeat, muscle tension and brain activity, seen in real time on a screen, to learn to manage stress and emotions. Sessions are supervised by the i-NFBF centre.",
+    s10: "For every age", s11: "Children at different stages of growth, vulnerable teenagers, young adults facing a new social setting, and anyone who wants to age well.",
+    s12: "Common topics", s13: "Stress, anxiety and panic attacks, self-esteem, family difficulties, loneliness, sleep problems, learning difficulties and exam stress.",
+    k0: "At a glance", k1: "Practice in Küsnacht, Florastrasse 22", k2: "In-person sessions", k3: "In Italian, German, French or English", k4: "Monday to Friday, 9–19",
+    a0: "About me", a1: "I am Antonella Rossi.",
+    a2: "I am a mother of four, of Italian origin, born and living in Switzerland. After a first degree in Literature, curiosity about human behaviour and relationships led me to psychology, with a focus on health psychology: the kind that aims at prevention.",
+    a3: "My goal is to recognise, value and apply each person's resources and skills so they can overcome the challenges they face. At the practice there is also Edelweiss, calm and serene: she welcomes, listens and keeps you company with gentleness.",
+    a4: "Bachelor and Master of Science in Psychology, UniDistance Suisse", a5: "Training in Sandplay Therapy (SSTJS)",
+    a6: "Autogenic training according to Schultz (Centro InEquilibrio)", a7: "In training in bio-neurofeedback (i-NFBF, Blonay)", a8: "FSP member, EMR-recognised therapist",
+    f0: "The first session", f1: "How it works", f2: "Book", f3: "Choose a time below, or call me.",
+    f4: "Getting to know each other", f5: "The first meeting is for listening to you, answering your questions and explaining how I work.",
+    f6: "The path", f7: "Together we decide where to start: conversation, sandplay, autogenic training or bio-neurofeedback.",
+    b0: "First session", b1: "Available times this week",
+    b2: "Choose a time for the first session at the practice in Küsnacht. Prefer to talk first? Call me on <a href=\"tel:+41796366862\">+41 79 636 68 62</a>.",
+    b3: "Demo: this booking is not sent. This is how your clients would book, and the appointment would land directly in your calendar.",
+    v0: "Practice", v0b: "Two minutes from the station. Blue-zone parking nearby, paid parking on Alte Landstrasse.", v1: "Get directions",
+    v2: "Hours", v3: "Monday to Friday<br>9.00–19.00", v4: "Contact",
+    q00: "Questions", q0: "Frequently asked questions",
+    q1: "Does health insurance reimburse the sessions?", q2: "Not basic health insurance: sessions with an FSP psychologist are reimbursed only by some supplementary health insurance plans, each with its own rules. It is best to ask your insurer for written confirmation of the conditions for \"psychological counselling with an FSP psychologist\".",
+    q3: "And autogenic training?", q4: "Most supplementary health insurance plans reimburse it, provided the therapist is EMR-recognised. Antonella is.",
+    q5: "How long does a bio-neurofeedback course last?", q6: "Usually between 20 and 30 sessions. The first is for listening to you and explaining the technique; then an assessment follows, with a stress profile.",
+    q7: "In which language are the sessions held?", q8: "In Italian, German, French or English.",
+    ft: "Draft · not the official website"
   }
 };
-const DAYS = { it: ["Lun", "Mar", "Mer", "Gio", "Ven"], de: ["Mo", "Di", "Mi", "Do", "Fr"] };
-const DN = { it: {Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"}, de: {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"} };
+const DAYS = { it: ["Lun", "Mar", "Mer", "Gio", "Ven"], de: ["Mo", "Di", "Mi", "Do", "Fr"], en: ["Mon", "Tue", "Wed", "Thu", "Fri"] };
+const DN = { it: {Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"}, de: {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"}, en: {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"} };
 const OK = { it: (d, t) => `Grazie! Il primo colloquio di ${DN.it[d]} alle ${t} è prenotato. Riceverai subito una conferma per email.`,
-             de: (d, t) => `Danke! Ihr Erstgespräch am ${DN.de[d]} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.` };
+             de: (d, t) => `Danke! Ihr Erstgespräch am ${DN.de[d]} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.`,
+             en: (d, t) => `Thank you! Your first session on ${DN.en[d]} at ${t} is booked. You will receive a confirmation by email right away.` };
 const HOURS = ["09:00", "10:30", "14:00", "16:00", "17:30"];
 const BASE = document.documentElement.lang;
 let lang = BASE;
@@ -318,7 +353,8 @@ function setLang(l) {
   renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>

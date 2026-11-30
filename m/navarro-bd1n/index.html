@@ -134,7 +134,7 @@
       <a href="#servicios" data-i="n1">Servicios</a>
       <a href="#sobre-mi" data-i="n2">Sobre mí</a>
       <a href="#contacto" data-i="n3">Contacto</a>
-      <div class="langs"><button type="button" data-lang="es">ES</button><button type="button" data-lang="de">DE</button></div>
+      <div class="langs"><button type="button" data-lang="es">ES</button><button type="button" data-lang="de">DE</button><button type="button" data-lang="en">EN</button></div>
       <a class="btn" href="#consulta" data-i="n4">Consulta inicial</a>
     </nav>
   </div>
@@ -273,12 +273,85 @@ const T = {
     q5: "Ist eine Therapie online möglich?", q6: "Ja. Eine Online-Sitzung dauert wie vor Ort 55 Minuten und kostet CHF 120.",
     q7: "In welcher Sprache finden die Sitzungen statt?", q8: "Auf Spanisch oder Katalanisch.",
     ft: "Entwurf · nicht die offizielle Website"
+  },
+  en: {
+    pv1: "Website proposal prepared for Laura Navarro. Not her official website.",
+    pv2: "Who made this?",
+    sub: "Psychologist FSP · Zurich",
+    n1: "Services",
+    n2: "About me",
+    n3: "Contact",
+    n4: "Initial consultation",
+    h0: "Psychology in Zurich, in Spanish or Catalan",
+    h1: "Therapy in your mother tongue, here in Zurich.",
+    h2: "A space where you are listened to, understood and supported. I work with adults, children, teenagers and families, in person or online.",
+    h3: "Book your initial consultation",
+    h4: "See services",
+    t1: "Psychologist FSP",
+    t2: "Degree recognised by PsyKo",
+    s0: "Services",
+    s1: "How can I help?",
+    s1b: "55-minute sessions, in person or online.",
+    s2: "Therapy for adults",
+    s3: "Emotional management, anxiety or sadness, self-esteem and identity, life transitions such as migration or divorce, communication, boundaries and assertiveness.",
+    p1: "In person · 55 min",
+    p2: "Online · 55 min",
+    s4: "Child and adolescent therapy",
+    s5: "Emotional management, self-esteem, fears, jealousy, behavioural problems and difficulties at school. Through play, conversation and creative expression, and always together with the family.",
+    p3: "In person · 55 min",
+    p4: "Online · 55 min",
+    s6: "Parent counselling",
+    s7: "Boundaries, tantrums, attachment, habits, sibling quarrels and screen time. It is not about being perfect, but about feeling more supported in your role.",
+    p5: "In person · 55 min",
+    p6: "Online · 55 min",
+    k0: "At a glance",
+    k1: "Therapy in Spanish or Catalan",
+    k2: "Practice at Stampfenbachstrasse 123, Zurich",
+    k3: "In person or online, 55 minutes",
+    k4: "First call of 15 minutes, free and without obligation",
+    a0: "About me",
+    a1: "My name is Laura Navarro.",
+    a2: "I am from Barcelona, where I trained as a clinical psychologist and began practising in 2018. For the first five years I focused on the mental health of children and adolescents; for the last three I have also worked with adults.",
+    a3: "I combine cognitive-behavioural, humanistic and systemic tools, because there is no single path: every process is different. For me, the essential thing is the relationship, a space where you feel safe, listened to and validated. That is where change begins.",
+    a4: "Member of the Federation of Swiss Psychologists (FSP)",
+    a5: "Degree recognised by the Swiss Psychology Professions Commission (PsyKo)",
+    a6: "Clinical psychologist trained in Barcelona, practising since 2018",
+    a7: "Integrative approach: cognitive-behavioural, humanistic and systemic",
+    f0: "Getting started",
+    f1: "How it works",
+    f2: "Free initial consultation",
+    f3: "15 minutes to get to know each other: you tell me what is on your mind and we see whether I am the right person.",
+    f4: "First session",
+    f5: "55 minutes, at the practice on Stampfenbachstrasse or online, whichever suits you better.",
+    f6: "At your own pace",
+    f7: "You don't need to have everything figured out to begin. Taking the step is already a sign of strength.",
+    b0: "Initial consultation",
+    b1: "Book your first consultation",
+    b2: "Choose a time for the initial consultation: 15 minutes, free and without obligation. Or, if you prefer, call me on <a href=\"tel:+41772160559\">+41 77 216 05 59</a>.",
+    b3: "Demo: this booking is not sent. This is how your patients would book, and the appointment would go straight to your calendar.",
+    v0: "Practice",
+    v1: "Get directions",
+    v2: "Sessions",
+    v3: "In person or online<br>55 minutes",
+    v4: "Contact",
+    q00: "Questions",
+    q0: "Frequently asked questions",
+    q1: "Does health insurance cover it?",
+    q2: "Basic health insurance does not cover these sessions. Your supplementary health insurance might: check the terms of your policy with your insurer.",
+    q3: "How much does the initial consultation cost?",
+    q4: "Nothing. It is 15 free minutes, without obligation, to get to know each other.",
+    q5: "Can I have therapy online?",
+    q6: "Yes. An online session lasts 55 minutes, just like in person, and costs CHF 120.",
+    q7: "What language are the sessions in?",
+    q8: "In Spanish or Catalan.",
+    ft: "Draft · not the official website"
   }
 };
-const DAYS = { es: ["Lun", "Mar", "Mié", "Jue", "Vie"], de: ["Mo", "Di", "Mi", "Do", "Fr"] };
-const DN = { es: {Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes"}, de: {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"} };
+const DAYS = { es: ["Lun", "Mar", "Mié", "Jue", "Vie"], de: ["Mo", "Di", "Mi", "Do", "Fr"], en: ["Mon", "Tue", "Wed", "Thu", "Fri"] };
+const DN = { es: {Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes"}, de: {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"}, en: {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"} };
 const OK = { es: (d, t) => `¡Gracias! Tu consulta inicial del ${DN.es[d]} a las ${t} está reservada. Recibirás enseguida una confirmación por email.`,
-             de: (d, t) => `Danke! Ihr Erstgespräch am ${DN.de[d]} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.` };
+             de: (d, t) => `Danke! Ihr Erstgespräch am ${DN.de[d]} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.`,
+             en: (d, t) => `Thank you! Your initial consultation on ${DN.en[d]} at ${t} is booked. You will receive a confirmation by email shortly.` };
 const HOURS = ["09:00", "11:00", "14:00", "16:30", "18:00"];
 const BASE = document.documentElement.lang;
 let lang = BASE;
@@ -311,7 +384,8 @@ function setLang(l) {
   renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
-setLang(BASE);
+setLang(location.hash.slice(1) || BASE);
+window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
 </script>
 </body>
 </html>
