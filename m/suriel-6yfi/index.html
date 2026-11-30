@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>YSnatura Naturheilpraxis · Yajaira Suriel · Küsnacht ZH</title>
+<meta name="description" content="Entwurf einer neuen Website für YSnatura, als Vorschlag vorbereitet. Nicht die offizielle Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens */
+  :root {
+    --bg: #faf6f0;
+    --surface: #ffffff;
+    --ink: #2b241c;
+    --muted: #685c4f;
+    --line: #ebe1d3;
+    --brand: #87643c;
+    --brand-ink: #ffffff;
+    --soft: #f2e7d8;
+    --display: "Cormorant Garamond", Georgia, serif;
+    --body: "Mulish", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+
+  /* Piezas propias de esta web */
+  .svc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 500 14px var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+  .price + .price { border-top: 0; padding-top: 0; margin-top: -4px; color: var(--muted); }
+  .price span { min-width: 0; }
+  .price b { white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags span { font-size: 13px; background: var(--soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; }
+  .note { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 52em; }
+  .note b { color: var(--ink); }
+  .side { display: grid; gap: 16px; align-content: start; }
+  .side .card p { font-size: 15px; }
+  .portrait img { object-position: var(--pos, center); }
+  .card a.out { font-weight: 600; text-decoration: none; }
+  .visit .card p a { color: var(--ink); text-decoration: none; }
+  .visit .card p a:hover { color: var(--brand); }
+  .motto { font-family: var(--display); font-size: 26px; line-height: 1.25; color: var(--brand); }
+  .motto i { font-style: normal; color: var(--ink); }
+  h1 { font-size: clamp(44px, 7vw, 74px); font-weight: 500; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(32px, 4.6vw, 44px); font-weight: 500; }
+  h3 { font-size: 24px; }
+  .logo { font-size: 26px; }
+  .motto { font-style: italic; font-size: 30px; }
+  .motto b { font-style: normal; font-weight: 600; color: var(--brand); }
+  .hero .portrait { --pos: 50% 30%; }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Yajaira Suriel. Nicht die offizielle Website.</span>
+    <a href="https://yagocousino.github.io/#es" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">YSnatura<small data-i="sub">Naturheilpraxis · Küsnacht ZH</small></a>
+    <nav class="navlinks">
+      <a href="#angebot" data-i="n1">Behandlungen</a>
+      <a href="#preise" data-i="n1b">Preise</a>
+      <a href="#ueber" data-i="n2">Über mich</a>
+      <a href="#kontakt" data-i="n3">Kontakt</a>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="es">ES</button></div>
+      <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Naturheilpraxis in Küsnacht</span>
+        <h1 data-i="h1">Selbstheilung dank der Natur.</h1>
+        <p class="lead" data-i="h2">Naturmedizin, Ayurveda, Ausleitung und Energiearbeit. Mit einem individuellen Therapiekonzept, das Ihre Selbstheilungskräfte anregt.</p>
+        <div class="ctas"><a class="btn" href="#termin" data-i="h3">Termin online buchen</a><a class="btn line" href="#angebot" data-i="h4">Behandlungen ansehen</a></div>
+        <div class="trust"><span>★ 5,0 · 7 Google</span><span data-i="t1">EMR-anerkannt</span><span data-i="t2">Naturheilpraktikerin TEN</span></div>
+      </div>
+      <div class="portrait"><img src="https://www.ysnatura.ch/media/widgetkit/YS_Portrait_01_web-f5d8f49516410cd6300bf81ade166ee0.jpg" alt="Yajaira Suriel" width="380" height="365"></div>
+    </div>
+  </section>
+
+  <section id="angebot" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Behandlungen</span><h2 data-i="s1">Was ich anbiete</h2><p class="muted" data-i="s1b">Heilung bedeutet für mich, die Harmonie von Körper, Geist und Seele wiederherzustellen. Ich arbeite gerne mit Heilmitteln von Ceres, Aurora-Pharma und Weleda.</p></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="s2">Naturmedizin</h3><p class="muted" data-i="s3">Ausgewählte Naturheilmittel: Tees, Tinkturen, Urtinkturen, spagyrische Essenzen.</p><div class="tags"><span data-i="g1">Phytotherapie</span><span data-i="g2">Bachblüten</span><span data-i="g3">Schüsslersalze</span><span data-i="g4">Anthroposophische Medizin</span></div></div>
+        <div class="card"><h3>Ayurveda</h3><p class="muted" data-i="s5">Das älteste überlieferte Gesundheitssystem der Welt. Sanfte Ölmassagen, die die Doshas Vata, Pitta und Kapha ins Gleichgewicht bringen.</p><div class="price"><span data-i="d1">Marma-Massage</span><b>90 min</b></div><div class="price"><span>Abhyanga</span><b>60–120 min</b></div></div>
+        <div class="card"><h3 data-i="s6">Ausleitung und Entgiftung</h3><p class="muted" data-i="s7">Unterstützt die Ausscheidungs- und Entgiftungsfunktionen des Körpers. Die Honigmassage ist eine Reiztherapie und kann intensiv sein.</p><div class="price"><span data-i="d2">Honigmassage</span><b>60–120 min</b></div><div class="tags"><span data-i="g5">Schröpfen</span><span data-i="g6">Ohrkerzen</span><span data-i="g7">Wickel und Kompressen</span></div></div>
+        <div class="card"><h3 data-i="s8">Energiearbeit</h3><p class="muted" data-i="s9">Aktiviert die Lebensenergie und die Selbstheilungskräfte. Die energetische Leberpackung verbindet einen Heilerde-Kräuter-Wickel mit Reiki.</p><div class="price"><span data-i="d3">Energetische Leberpackung</span><b>45–60 min</b></div><div class="tags"><span>Reiki</span><span data-i="g8">Aura und Chakren</span><span data-i="g9">Quantenheilung</span></div></div>
+        <div class="card"><h3 data-i="s10">Ernährung</h3><p class="muted" data-i="s11">Im Mittelpunkt steht der Mensch, nicht die Ernährungsform. Wichtig ist, dass die Nahrung gut verdaut wird.</p></div>
+        <div class="card"><h3 data-i="s12">Kinderheilkunde</h3><p class="muted" data-i="s13">Kleine Alltagsbeschwerden wie Schnupfen oder Bauchweh und die klassischen Kinderkrankheiten natürlich begleiten.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preise" class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="p0">Preise</span><h2 data-i="p1">Nach Dauer der Behandlung</h2></div>
+      <div class="grid3">
+        <div class="card"><h3>60 min</h3><div class="price"><span data-i="p2">Behandlung</span><b>CHF 140</b></div></div>
+        <div class="card"><h3>90 min</h3><div class="price"><span data-i="p2">Behandlung</span><b>CHF 200</b></div></div>
+        <div class="card"><h3>120 min</h3><div class="price"><span data-i="p2">Behandlung</span><b>CHF 260</b></div></div>
+      </div>
+      <p class="note" data-i="p3">Inkl. MwSt., exkl. Naturheilmittel. Bezahlung vorzugsweise bar oder mit Twint nach der Behandlung. <b>EMR-anerkannt</b> als Naturheilpraktikerin TEN: Viele Zusatzversicherungen beteiligen sich an den Kosten. Bitte klären Sie den Anteil vorab mit Ihrer Krankenkasse.</p>
+    </div>
+  </section>
+
+  <section id="ueber" class="band alt about pad">
+    <div class="in">
+      <div class="side">
+        <div class="card"><span class="eyebrow" data-i="a6">Der Name</span><p class="motto"><b>Y</b>psum <b>S</b>anatio gratia <b>natura</b></p><p class="muted" data-i="a7">Selbstheilung dank der Natur.</p></div>
+        <div class="card"><span class="eyebrow" data-i="a8">Geschenkgutscheine</span><p data-i="a9">Schenken Sie Ihren Liebsten etwas Gutes. Gutscheine erhalten Sie auf Anfrage.</p></div>
+      </div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Über mich</span>
+        <h2 data-i="a1">Ich bin Yajaira Suriel.</h2>
+        <p data-i="a2">Schon als Kind träumte ich davon, Ärztin zu werden. Ich habe zuerst Architektur studiert und arbeite bis heute mit Freude in diesem Beruf. In Genf lernte ich Reiki kennen, und damit begann mein Weg zur Naturmedizin.</p>
+        <p data-i="a2b">Nach einer Ayurveda-Reise nach Indien, wo ich die Marma-Massage lernte, war ich überzeugt. Mein Vorbild Paracelsus führte mich zur traditionellen europäischen Naturheilkunde, mit den Kräutern und Pflanzen, die hier in der Schweiz wachsen.</p>
+        <ul class="quals"><li data-i="a3">Dipl. Naturheilpraktikerin TEN und dipl. Kinderheilpraktikerin, Paracelsus Schulen Schweiz</li><li data-i="a4">Ayurveda Practitioner, Paracelsus Schulen Schweiz · Diplom in Marma-Massage, Agastya Ayurveda Garden, Kerala</li><li data-i="a5">Aura-/Chakra-Therapeutin, EMS St. Gallen</li><li data-i="a5b">BSc in Psychologie (Fernuni Schweiz), MSc in Psychologie an der Universität Zürich in Ausbildung</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Ihr erster Termin</span><h2 data-i="f1">So läuft es ab</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Online buchen</h3><p class="muted" data-i="f3">Wählen Sie die Dauer und eine freie Zeit. Die Bestätigung kommt sofort.</p></div>
+        <div class="card"><h3 data-i="f4">Gespräch</h3><p class="muted" data-i="f5">Wir besprechen Ihr Anliegen. Daraus entsteht Ihr individuelles Therapiekonzept.</p></div>
+        <div class="card"><h3 data-i="f6">Behandlung</h3><p class="muted" data-i="f7">Bezahlung bar oder mit Twint. Die Rechnung können Sie bei Ihrer Zusatzversicherung einreichen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="band alt pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Termin</span>
+        <h2 data-i="b1">Freie Termine diese Woche</h2>
+        <p class="muted" data-i="b2">Direkt hier auf der Website, ohne Umweg über eine andere Plattform. Einen Tag vorher kommt eine Erinnerung.</p>
+      </div>
+      <div class="slots" aria-label="Terminbuchung (Demo)">
+        <div class="svc" id="svc"></div>
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Praxis</span><p>Zürichstrasse 106<br>8700 Küsnacht ZH</p><a href="https://maps.google.com/?q=Z%C3%BCrichstrasse+106,+8700+K%C3%BCsnacht" target="_blank" rel="noopener" data-i="v1">Route planen</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Öffnungszeiten</span><p data-i="v3">Mo–Fr 10–19 Uhr<br>Sa 11–16 Uhr<br>Nur nach Vereinbarung</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Kontakt</span><p><a href="tel:+41796446580">079 644 65 80</a><br><a href="mailto:info@ysnatura.ch">info@ysnatura.ch</a></p><a href="https://www.instagram.com/ysnatura_naturheilpraxis/" target="_blank" rel="noopener">Instagram</a></div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow">FAQ</span><h2 data-i="q0">Häufige Fragen</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Zahlt meine Krankenkasse?</summary><p data-i="q2">Ich bin vom EMR als Naturheilpraktikerin TEN anerkannt. Über eine Zusatzversicherung ist eine Kostenbeteiligung möglich. Fragen Sie bitte vorab bei Ihrer Kasse nach.</p></details>
+        <details><summary data-i="q3">Wie bezahle ich?</summary><p data-i="q4">Vorzugsweise bar oder mit Twint nach jeder Behandlung. Naturheilmittel werden separat verrechnet.</p></details>
+        <details><summary data-i="q5">Was ziehe ich zur Ayurveda-Massage an?</summary><p data-i="q6">Kleider, die ölig werden dürfen. Kommen Sie am besten frisch geduscht und ohne Creme, und lassen Sie das Öl danach mindestens drei Stunden einwirken.</p></details>
+        <details><summary data-i="q7">Gibt es Geschenkgutscheine?</summary><p data-i="q8">Ja. Schreiben Sie mir einfach, ich stelle Ihnen gerne einen Gutschein aus.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© YSnatura · Yajaira Suriel</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
+
+<script>
+const T = {
+  es: {
+    pv1: "Propuesta de web nueva, preparada para Yajaira Suriel. No es la web oficial.", pv2: "¿Quién la ha hecho?",
+    sub: "Consulta de naturopatía · Küsnacht ZH", n1: "Tratamientos", n1b: "Precios", n2: "Sobre mí", n3: "Contacto", n4: "Pedir cita",
+    h0: "Naturopatía en Küsnacht", h1: "Autocuración gracias a la naturaleza.",
+    h2: "Medicina natural, ayurveda, depuración y trabajo energético. Con un plan terapéutico individual que despierta sus propias fuerzas de curación.",
+    h3: "Reservar cita online", h4: "Ver tratamientos", t1: "Reconocida por el EMR", t2: "Naturópata TEN",
+    s0: "Tratamientos", s1: "Lo que ofrezco", s1b: "Para mí, curar es devolver la armonía al cuerpo, la mente y el alma. Trabajo con gusto con remedios de Ceres, Aurora-Pharma y Weleda.",
+    s2: "Medicina natural", s3: "Remedios naturales seleccionados: infusiones, tinturas, tinturas madre y esencias espagíricas.",
+    g1: "Fitoterapia", g2: "Flores de Bach", g3: "Sales de Schüssler", g4: "Medicina antroposófica",
+    s5: "El sistema de salud tradicional más antiguo del mundo. Masajes suaves con aceite que equilibran los doshas vata, pitta y kapha.", d1: "Masaje marma",
+    s6: "Depuración y desintoxicación", s7: "Apoya las funciones de eliminación y desintoxicación del cuerpo. El masaje con miel es una terapia de estímulo y puede resultar intenso.",
+    d2: "Masaje con miel", g5: "Ventosas", g6: "Velas de oído", g7: "Envolturas y compresas",
+    s8: "Trabajo energético", s9: "Activa la energía vital y las fuerzas de autocuración. La compresa energética de hígado combina una envoltura de arcilla y hierbas con reiki.",
+    d3: "Compresa energética de hígado", g8: "Aura y chakras", g9: "Sanación cuántica",
+    s10: "Alimentación", s11: "En el centro está la persona, no el tipo de dieta. Lo importante es que los alimentos se digieran bien.",
+    s12: "Pediatría natural", s13: "Acompañar de forma natural las pequeñas molestias del día a día, como el resfriado o el dolor de barriga, y las enfermedades típicas de la infancia.",
+    p0: "Precios", p1: "Según la duración", p2: "Tratamiento",
+    p3: "IVA incluido, remedios naturales aparte. Pago preferiblemente en efectivo o con Twint después de cada sesión. <b>Reconocida por el EMR</b> como naturópata TEN: muchos seguros complementarios cubren una parte. Consulte antes con su caja de salud qué porcentaje le reembolsan.",
+    a6: "El nombre", a7: "Autocuración gracias a la naturaleza.", a8: "Tarjetas regalo", a9: "Regale salud a quien quiere. Las tarjetas regalo se piden por encargo.",
+    a0: "Sobre mí", a1: "Soy Yajaira Suriel.",
+    a2: "Desde pequeña soñaba con ser médica. Primero estudié arquitectura y sigo ejerciéndola con gusto. En Ginebra descubrí el reiki, y ahí empezó mi camino hacia la medicina natural.",
+    a2b: "Tras un viaje ayurvédico a la India, donde aprendí el masaje marma, lo tuve claro. Mi referente, Paracelso, me llevó a la naturopatía tradicional europea, con las hierbas y plantas que crecen aquí en Suiza.",
+    a3: "Naturópata TEN diplomada y naturópata infantil diplomada, Paracelsus Schulen Schweiz",
+    a4: "Ayurveda Practitioner, Paracelsus Schulen Schweiz · Diploma en masaje marma, Agastya Ayurveda Garden, Kerala",
+    a5: "Terapeuta de aura y chakras, EMS St. Gallen", a5b: "Grado (BSc) en Psicología por la Fernuni Schweiz, cursando el máster (MSc) en Psicología en la Universidad de Zúrich",
+    f0: "Su primera cita", f1: "Cómo funciona", f2: "Reserva online", f3: "Elija la duración y una hora libre. La confirmación llega al momento.",
+    f4: "Conversación", f5: "Hablamos de lo que le trae. De ahí sale su plan terapéutico individual.",
+    f6: "Tratamiento", f7: "Pago en efectivo o con Twint. Puede presentar la factura a su seguro complementario.",
+    b0: "Cita", b1: "Horas libres esta semana", b2: "Directamente aquí, en la web, sin pasar por otra plataforma. El día antes recibe un recordatorio.",
+    b3: "Demo: esta reserva no se envía. Así reservarían sus pacientes, y la cita entraría directamente en su calendario.",
+    v0: "Consulta", v1: "Cómo llegar", v2: "Horario", v3: "Lun–Vie 10–19 h<br>Sáb 11–16 h<br>Solo con cita previa", v4: "Contacto",
+    q0: "Preguntas frecuentes", q1: "¿Lo paga mi seguro?", q2: "Estoy reconocida por el EMR como naturópata TEN. Con un seguro complementario es posible que le reembolsen una parte. Consúltelo antes con su caja de salud.",
+    q3: "¿Cómo se paga?", q4: "Preferiblemente en efectivo o con Twint después de cada sesión. Los remedios naturales se cobran aparte.",
+    q5: "¿Qué me pongo para el masaje ayurvédico?", q6: "Ropa que se pueda manchar de aceite. Lo ideal es venir recién duchada o duchado y sin crema, y dejar actuar el aceite al menos tres horas después.",
+    q7: "¿Hay tarjetas regalo?", q8: "Sí. Escríbame y le preparo una con mucho gusto.",
+    ft: "Borrador · no es la web oficial"
+  }
+};
+const TITLE = { es: "YSnatura · Yajaira Suriel · Naturopatía y ayurveda en Küsnacht" };
+const SVC = { de: ["60 min", "90 min", "120 min"], es: ["60 min", "90 min", "120 min"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], es: ["Lun", "Mar", "Mié", "Jue", "Vie"] };
+const OK = { de: (d, t, s) => `Danke! Ihr Termin (${s}) am ${d} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung.`,
+             es: (d, t, s) => `¡Gracias! Cita reservada: ${d} a las ${t} (${s}). Enseguida recibirá la confirmación.` };
+const HOURS = ["10:00", "11:30", "14:00", "16:00", "17:30"];
+const BASE = document.documentElement.lang;
+let lang = BASE, svc = 0;
+const BASE_TITLE = document.title;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSvc() {
+  const box = document.getElementById("svc"); if (!box) return; box.innerHTML = "";
+  SVC[lang].forEach((s, si) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = s;
+    b.setAttribute("aria-pressed", si === svc);
+    b.addEventListener("click", () => { svc = si; renderSvc(); document.getElementById("confirm").hidden = true;
+      document.querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", "false")); });
+    box.appendChild(b);
+  });
+}
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h, SVC[lang][svc]);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.title = lang === BASE ? BASE_TITLE : (TITLE[lang] || BASE_TITLE);
+  renderSvc(); renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>

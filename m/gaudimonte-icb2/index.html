@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Love Your Body · Dr. Tatiana Gaudimonte · Ernährungsberatung Zürich und Uster</title>
+<meta name="description" content="Entwurf einer neuen Website für Love Your Body, als Vorschlag vorbereitet. Nicht die offizielle Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens */
+  :root {
+    --bg: #fdf6f2;
+    --surface: #ffffff;
+    --ink: #2a2220;
+    --muted: #6a5c57;
+    --line: #efe0d8;
+    --brand: #b4503c;
+    --brand-ink: #ffffff;
+    --soft: #f9e4dc;
+    --display: "Young Serif", Georgia, serif;
+    --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+
+  /* Piezas propias de esta web */
+  .svc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 500 14px var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+  .price + .price { border-top: 0; padding-top: 0; margin-top: -4px; color: var(--muted); }
+  .price span { min-width: 0; }
+  .price b { white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags span { font-size: 13px; background: var(--soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; }
+  .note { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 52em; }
+  .note b { color: var(--ink); }
+  .side { display: grid; gap: 16px; align-content: start; }
+  .side .card p { font-size: 15px; }
+  .portrait img { object-position: var(--pos, center); }
+  .card a.out { font-weight: 600; text-decoration: none; }
+  .visit .card p a { color: var(--ink); text-decoration: none; }
+  .visit .card p a:hover { color: var(--brand); }
+  .motto { font-family: var(--display); font-size: 26px; line-height: 1.25; color: var(--brand); }
+  .motto i { font-style: normal; color: var(--ink); }
+  h1, h2, h3, .logo { font-weight: 400; }
+  h1 { letter-spacing: -0.01em; }
+  .logo .heart { color: var(--brand); }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Dr. Tatiana Gaudimonte. Nicht die offizielle Website.</span>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">Love Your Body<small data-i="sub">Dr. Tatiana Gaudimonte · Ernährungsberatung</small></a>
+    <nav class="navlinks">
+      <a href="#angebot" data-i="n1">Angebot &amp; Preise</a>
+      <a href="#ueber" data-i="n2">Über mich</a>
+      <a href="#kontakt" data-i="n3">Kontakt</a>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button></div>
+      <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Ernährungsberatung in Zürich und Uster</span>
+        <h1 data-i="h1">Mit Genuss essen, ohne Kalorien zu zählen.</h1>
+        <p class="lead" data-i="h2">Gemeinsam bringen wir Hunger und Sättigung wieder ins Gleichgewicht: Schritt für Schritt, passend zu Ihrem Alltag und ohne Zwang. Mit Körperanalyse (BIA) und einem persönlichen Plan.</p>
+        <div class="ctas"><a class="btn" href="#termin" data-i="h3">Gratis-Erstgespräch buchen</a><a class="btn line" href="#angebot" data-i="h4">Angebot &amp; Preise</a></div>
+        <div class="trust"><span data-i="t1">ASCA-anerkannt</span><span data-i="t2">Vor Ort oder online</span><span>DE · IT · EN</span></div>
+      </div>
+      <div class="portrait"><img src="https://loveyourbody.ch/wp-content/uploads/tatiana5col-600x751.jpg" alt="Dr. Tatiana Gaudimonte" width="600" height="751"></div>
+    </div>
+  </section>
+
+  <section id="bereiche" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Behandlungsbereiche</span><h2 data-i="s1">Wobei ich Sie begleite</h2><p class="muted" data-i="s1b">Eine sorgfältige Anamnese ist der Ausgangspunkt. Daraus entsteht eine Ernährung, die zu Ihnen und Ihrer Situation passt.</p></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="r1">Stoffwechsel</h3><p class="muted" data-i="r1t">Übergewicht, Diabetes Typ 1 und 2, Unter- und Überfunktion der Schilddrüse.</p></div>
+        <div class="card"><h3 data-i="r2">Magen und Darm</h3><p class="muted" data-i="r2t">Blähungen, Reflux, Gastritis, Verstopfung oder Durchfall, Reizdarm, Morbus Crohn.</p></div>
+        <div class="card"><h3 data-i="r3">Herz und Kreislauf</h3><p class="muted" data-i="r3t">Bluthochdruck, erhöhte Cholesterin- und Triglyceridwerte.</p></div>
+        <div class="card"><h3 data-i="r4">Allergien und Unverträglichkeiten</h3><p class="muted" data-i="r4t">Gluten (Zöliakie), Laktose, Fruktose, Nahrungsmittelsensitivitäten, Neurodermitis, Heuschnupfen.</p></div>
+        <div class="card"><h3 data-i="r5">Schlaf und Psyche</h3><p class="muted" data-i="r5t">Schlafstörungen, depressive Verstimmungen, Burn-out, Essstörungen.</p></div>
+        <div class="card"><h3 data-i="r6">Knochen und Gelenke</h3><p class="muted" data-i="r6t">Arthritis, Gicht, Vorbeugung von Osteoporose.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="angebot" class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="p0">Angebot &amp; Preise</span><h2 data-i="p1">Beratungen</h2><p class="muted" data-i="p1b">Auf Deutsch, Italienisch oder Englisch. BIA heisst bioelektrische Impedanzanalyse: Sie zeigt Fett- und Muskelmasse sowie das Wasser in und ausserhalb der Zellen.</p></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="c1">Kennenlernen</h3><p class="muted" data-i="c1t">Telefonisches Gespräch für Neukundinnen und Neukunden.</p><div class="price"><span>15 min</span><b data-i="free">gratis</b></div></div>
+        <div class="card"><h3 data-i="c2">Erstberatung «Top»</h3><p class="muted" data-i="c2t">Untersuchung, BIA und ausführlicher schriftlicher Bericht mit Zielen, Strategie, Rezepten und Menü-Ideen per E-Mail. Sieben Tage die Woche erreichbar für Fragen.</p><div class="price"><span data-i="c2p">60 min, mit BIA</span><b>CHF 240</b></div><div class="price"><span data-i="c2q">ohne BIA</span><b>CHF 180</b></div></div>
+        <div class="card"><h3 data-i="c3">Folgetermin «Light»</h3><p class="muted" data-i="c3t">Untersuchung, BIA und zusammenfassender Bericht mit Zielen und Strategie.</p><div class="price"><span data-i="c3p">45–60 min, mit BIA</span><b>CHF 180</b></div><div class="price"><span data-i="c2q">ohne BIA</span><b>CHF 120</b></div></div>
+        <div class="card"><h3 data-i="c4">BIA «Mini»</h3><p class="muted" data-i="c4t">Körperanalyse mit kurzem Kommentar, Ergebnisse per E-Mail. Ideal, um Fortschritte zu messen.</p><div class="price"><span data-i="c4p">15 min</span><b>CHF 100</b></div></div>
+        <div class="card"><h3 data-i="c5">Online «Tele»</h3><p class="muted" data-i="c5t">Kontrolltermin per Video, mit zusammenfassendem Bericht.</p><div class="price"><span>30 min</span><b>CHF 100</b></div></div>
+        <div class="card"><h3 data-i="c6">Paket «Intensiv»</h3><p class="muted" data-i="c6t">Zwölf Wochen für Ihr Wohlbefinden: Ernährung, Nahrungsergänzung, Achtsamkeit und Fitness. Bis zu fünf Termine mit BIA (1 Top und bis zu 4 Light).</p><div class="price"><span data-i="c6p">12 Wochen</span><b>CHF 750</b></div></div>
+      </div>
+      <p class="note" data-i="p2"><b>Tests:</b> DNA-Nutrigenomik CHF 300 (Zusatzpakete Gyn, Detox, Neuro/Kardio, Longevity je CHF 50) · Mikrobiom CHF 230, zwei Tests CHF 420. <b>Gruppen-Einkaufsberatung</b> im Supermarkt ab 2 Personen: CHF 40 pro Person.</p>
+    </div>
+  </section>
+
+  <section id="ueber" class="band alt about pad">
+    <div class="in">
+      <div class="side">
+        <div class="card"><span class="eyebrow" data-i="a6">Sie schreibt für</span><p data-i="a7">Artikel über Ernährung in italienischen und Schweizer Zeitschriften, unter anderem:</p><a class="out" href="https://lapagina.ch/category/gaudimonte/" target="_blank" rel="noopener">La Pagina →</a><a class="out" href="https://www.larivista.ch/rivista/2019/marzo/" target="_blank" rel="noopener">La Rivista →</a></div>
+        <div class="card"><span class="eyebrow" data-i="a8">Krankenkasse</span><p data-i="a9">Als ASCA-anerkannte Therapeutin können Beratungen über die Zusatzversicherung teilweise übernommen werden.</p></div>
+      </div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Über mich</span>
+        <h2 data-i="a1">Ich bin Tatiana Gaudimonte.</h2>
+        <p data-i="a2">Ich bin Biologin und diplomierte Ernährungsberaterin. Meine Arbeitsweise respektiert Ihre persönlichen Eigenschaften: Ich führe Sie ohne Zwang zu mehr Wohlbefinden, damit Sie Ihre neue, bewusste Ernährung mit Genuss und Freude erleben.</p>
+        <p data-i="a2b">Reines Kalorienzählen gehört nicht zu meiner Methode. Wichtiger ist, wie Stoffwechsel, Tagesrhythmus und Lebensstil zusammenspielen, damit Veränderungen langfristig halten.</p>
+        <ul class="quals"><li data-i="a3">MSc in Biologie, Università degli Studi di Milano</li><li data-i="a4">Dipl. Ernährungsberaterin und -trainerin WAM (2013)</li><li data-i="a5">Master of Advanced Studies FFHS in Gesundheitsförderung (2021)</li><li data-i="a5b">CAS in Gesundheitsförderung und Prävention, Betrieblichem Gesundheitsmanagement und Gesundheitspsychologie</li><li data-i="a5c">ASCA-anerkannte Therapeutin</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Der Anfang</span><h2 data-i="f1">So beginnen wir</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Kennenlernen</h3><p class="muted" data-i="f3">Ein kostenloses Telefonat von bis zu 15 Minuten. Sie erzählen, was Sie sich wünschen.</p></div>
+        <div class="card"><h3 data-i="f4">Erstberatung</h3><p class="muted" data-i="f5">Anamnese und Körperanalyse. Danach erhalten Sie Ihren Bericht mit Zielen, Strategie und Rezepten.</p></div>
+        <div class="card"><h3 data-i="f6">Begleitung</h3><p class="muted" data-i="f7">Folgetermine vor Ort oder online, damit Sie auf Kurs bleiben und Fortschritte sehen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="band alt pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Termin</span>
+        <h2 data-i="b1">Direkt online buchen</h2>
+        <p class="muted" data-i="b2">Wählen Sie die Art des Termins und eine freie Zeit. Kein Formular, kein Warten auf Rückruf.</p>
+      </div>
+      <div class="slots" aria-label="Terminbuchung (Demo)">
+        <div class="svc" id="svc"></div>
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Wo</span><p data-i="v1">Zürich (Stadt und Oberland) und Uster. Termine in Ihrem Büro oder bei Ihnen zu Hause nach Vereinbarung.</p></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Sprechstunde</span><p data-i="v3">Nach Vereinbarung, vor Ort oder online.</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Kontakt</span><p><a href="tel:+41788768100">078 876 81 00</a><br><a href="mailto:info@loveyourbody.ch">info@loveyourbody.ch</a></p></div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow">FAQ</span><h2 data-i="q0">Häufige Fragen</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Zahlt meine Krankenkasse?</summary><p data-i="q2">Ich bin ASCA-anerkannt. Viele Zusatzversicherungen übernehmen einen Teil der Kosten. Fragen Sie bitte vorab bei Ihrer Kasse nach.</p></details>
+        <details><summary data-i="q3">Muss ich Kalorien zählen?</summary><p data-i="q4">Nein. Ziel ist, Hunger und Sättigung wieder ins Gleichgewicht zu bringen, statt Lebensmittel abzuwiegen.</p></details>
+        <details><summary data-i="q5">Geht das auch online?</summary><p data-i="q6">Ja. Die Online-Beratung ist für Klientinnen und Klienten aus nah und fern gedacht.</p></details>
+        <details><summary data-i="q7">Kann ich einen Termin absagen?</summary><p data-i="q8">Ja, bis 24 Stunden vorher. Später abgesagte Termine werden voll verrechnet.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© Love Your Body · Dr. Tatiana Gaudimonte</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
+
+<script>
+const T = {
+  it: {
+    pv1: "Proposta per un nuovo sito, preparata per la Dott.ssa Tatiana Gaudimonte. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    sub: "Dott.ssa Tatiana Gaudimonte · Consulenza nutrizionale", n1: "Servizi e prezzi", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
+    h0: "Consulenza nutrizionale a Zurigo e Uster", h1: "Mangiare con gusto, senza contare le calorie.",
+    h2: "Insieme rimettiamo in equilibrio fame e sazietà: passo dopo passo, su misura per la tua vita e senza forzature. Con analisi corporea (BIA) e un piano personale.",
+    h3: "Prenota il colloquio gratuito", h4: "Servizi e prezzi", t1: "Riconosciuta ASCA", t2: "In studio o online",
+    s0: "Aree di trattamento", s1: "In cosa ti accompagno", s1b: "Si parte da un'anamnesi accurata. Da lì nasce un'alimentazione adatta a te e alla tua situazione.",
+    r1: "Metabolismo", r1t: "Sovrappeso, diabete di tipo 1 e 2, ipo- e ipertiroidismo.",
+    r2: "Stomaco e intestino", r2t: "Gonfiore, reflusso, gastrite, stitichezza o diarrea, colon irritabile, morbo di Crohn.",
+    r3: "Cuore e circolazione", r3t: "Ipertensione, colesterolo e trigliceridi alti.",
+    r4: "Allergie e intolleranze", r4t: "Glutine (celiachia), lattosio, fruttosio, sensibilità alimentari, dermatite atopica, raffreddore da fieno.",
+    r5: "Sonno e umore", r5t: "Disturbi del sonno, stati depressivi, burn-out, disturbi alimentari.",
+    r6: "Ossa e articolazioni", r6t: "Artrite, gotta, prevenzione dell'osteoporosi.",
+    p0: "Servizi e prezzi", p1: "Consulenze", p1b: "In italiano, tedesco o inglese. La BIA (bioimpedenziometria) misura massa grassa, massa muscolare e acqua intra- ed extracellulare.",
+    c1: "Assaggio", c1t: "Colloquio telefonico per chi viene per la prima volta.", free: "gratis",
+    c2: "Prima visita «Top»", c2t: "Visita, BIA e relazione dettagliata via email con obiettivi, strategie, ricette e idee per il menu settimanale. Puoi contattarmi 7 giorni su 7 per dubbi e chiarimenti.",
+    c2p: "60 min, con BIA", c2q: "senza BIA",
+    c3: "Visita «Light»", c3t: "Visita con BIA e mini-relazione via email.", c3p: "45 min, con BIA",
+    c4: "BIA «Mini»", c4t: "Analisi corporea commentata, per valutare i tuoi progressi.", c4p: "15–20 min",
+    c5: "Online «Tele»", c5t: "Videochiamata di controllo con breve relazione via email.",
+    c6: "Pacchetto «Intensive»", c6t: "Dodici settimane dedicate al tuo benessere: alimentazione, integrazione, mindfulness e fitness. Fino a cinque appuntamenti con BIA (1 Top e fino a 4 Light).", c6p: "12 settimane",
+    p2: "<b>Test:</b> test nutrigenomico DNA CHF 300 (pacchetti aggiuntivi Gyn, Detox, Neuro/Cardio, Longevity a CHF 50 ciascuno) · test del microbiota intestinale CHF 230, due test CHF 420. <b>Guida alla spesa</b> al supermercato per gruppi di almeno 2 persone: CHF 40 a persona.",
+    a6: "Scrive per", a7: "Articoli sull'alimentazione per riviste italiane e svizzere, tra cui:",
+    a8: "Cassa malati", a9: "Come terapeuta riconosciuta ASCA, le consulenze possono essere coperte in parte dall'assicurazione complementare.",
+    a0: "Chi sono", a1: "Sono Tatiana Gaudimonte.",
+    a2: "Sono biologa e consulente nutrizionale diplomata. Il mio metodo rispetta le caratteristiche di ogni persona e ti guida verso il benessere senza forzature, per scoprire insieme nuove abitudini alimentari, consapevoli e piacevoli.",
+    a2b: "Contare le calorie non fa parte del mio metodo. Conta di più capire come metabolismo, ritmi della giornata e stile di vita lavorano insieme, perché i cambiamenti durino nel tempo.",
+    a3: "Laurea magistrale in Biologia, Università degli Studi di Milano", a4: "Consulente e trainer nutrizionale diplomata WAM (2013)",
+    a5: "Master of Advanced Studies FFHS in Promozione della salute (2021)", a5b: "CAS in Promozione della salute e prevenzione, Gestione della salute in azienda e Psicologia della salute", a5c: "Terapeuta riconosciuta ASCA",
+    f0: "L'inizio", f1: "Come cominciamo", f2: "Assaggio", f3: "Una telefonata gratuita fino a 15 minuti. Mi racconti cosa desideri.",
+    f4: "Prima visita", f5: "Anamnesi e analisi corporea. Poi ricevi la tua relazione con obiettivi, strategie e ricette.",
+    f6: "Accompagnamento", f7: "Visite di controllo in studio o online, per restare sulla strada giusta e vedere i progressi.",
+    b0: "Appuntamento", b1: "Prenota direttamente online", b2: "Scegli il tipo di appuntamento e un orario libero. Nessun modulo, nessuna attesa di essere richiamati.",
+    b3: "Demo: questa prenotazione non viene inviata. È così che prenoterebbero i tuoi clienti, e l'appuntamento finirebbe direttamente nel tuo calendario.",
+    v0: "Dove", v1: "Zurigo (città e Oberland) e Uster. Su appuntamento anche nel tuo ufficio o a domicilio.",
+    v2: "Orari", v3: "Su appuntamento, in studio o online.", v4: "Contatti",
+    q0: "Domande frequenti", q1: "La cassa malati paga?", q2: "Sono riconosciuta ASCA. Molte assicurazioni complementari coprono una parte dei costi. Verifica prima con la tua cassa.",
+    q3: "Devo contare le calorie?", q4: "No. L'obiettivo è ritrovare l'equilibrio tra fame e sazietà, non pesare il cibo.",
+    q5: "Si può fare anche online?", q6: "Sì. La consulenza online è pensata per chi è vicino e per chi è lontano.",
+    q7: "Posso disdire un appuntamento?", q8: "Sì, fino a 24 ore prima. Gli appuntamenti disdetti più tardi vengono fatturati per intero.",
+    ft: "Bozza · non è il sito ufficiale"
+  }
+};
+const TITLE = { it: "Love Your Body · Dott.ssa Tatiana Gaudimonte · Consulenza nutrizionale a Zurigo e Uster" };
+const SVC = { de: ["Kennenlernen · 15 min", "Erstberatung · 60 min", "Online · 30 min"],
+              it: ["Assaggio · 15 min", "Prima visita · 60 min", "Online · 30 min"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const OK = { de: (d, t, s) => `Danke! Reserviert: ${s}, am ${d} um ${t}. Sie erhalten gleich eine Bestätigung per E-Mail.`,
+             it: (d, t, s) => `Grazie! Prenotato: ${s}, ${d} alle ${t}. Riceverai subito una conferma per email.` };
+const HOURS = ["08:30", "10:00", "12:30", "16:00", "18:00"];
+const BASE = document.documentElement.lang;
+let lang = BASE, svc = 0;
+const BASE_TITLE = document.title;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSvc() {
+  const box = document.getElementById("svc"); if (!box) return; box.innerHTML = "";
+  SVC[lang].forEach((s, si) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = s;
+    b.setAttribute("aria-pressed", si === svc);
+    b.addEventListener("click", () => { svc = si; renderSvc(); document.getElementById("confirm").hidden = true;
+      document.querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", "false")); });
+    box.appendChild(b);
+  });
+}
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h, SVC[lang][svc]);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.title = lang === BASE ? BASE_TITLE : (TITLE[lang] || BASE_TITLE);
+  renderSvc(); renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>

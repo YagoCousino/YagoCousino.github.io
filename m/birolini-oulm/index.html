@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>PureFlow Kinesiologie · Danielle M. Birolini · Erlenbach ZH</title>
+<meta name="description" content="Entwurf einer neuen Website für PureFlow Kinesiologie, als Vorschlag vorbereitet. Nicht die offizielle Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens */
+  :root {
+    --bg: #f1f6f5;
+    --surface: #ffffff;
+    --ink: #1f2a29;
+    --muted: #566664;
+    --line: #d8e4e2;
+    --brand: #4f7d78;
+    --brand-ink: #ffffff;
+    --soft: #dfecea;
+    --display: "Lora", Georgia, serif;
+    --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+
+  /* Piezas propias de esta web */
+  .svc { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { font: 500 14px var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--soft); border-color: var(--brand); color: var(--brand); font-weight: 600; }
+  .price + .price { border-top: 0; padding-top: 0; margin-top: -4px; color: var(--muted); }
+  .price span { min-width: 0; }
+  .price b { white-space: nowrap; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tags span { font-size: 13px; background: var(--soft); color: var(--ink); border-radius: 999px; padding: 3px 10px; }
+  .note { margin-top: 22px; font-size: 15px; color: var(--muted); max-width: 52em; }
+  .note b { color: var(--ink); }
+  .side { display: grid; gap: 16px; align-content: start; }
+  .side .card p { font-size: 15px; }
+  .portrait img { object-position: var(--pos, center); }
+  .card a.out { font-weight: 600; text-decoration: none; }
+  .visit .card p a { color: var(--ink); text-decoration: none; }
+  .visit .card p a:hover { color: var(--brand); }
+  .motto { font-family: var(--display); font-size: 26px; line-height: 1.25; color: var(--brand); }
+  .motto i { font-style: normal; color: var(--ink); }
+  .motto { font-style: italic; }
+  .about .portrait { --pos: 0% 50%; }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Danielle Birolini. Nicht die offizielle Website.</span>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">PureFlow<small data-i="sub">Kinesiologie · Erlenbach ZH</small></a>
+    <nav class="navlinks">
+      <a href="#angebot" data-i="n1">Angebot</a>
+      <a href="#ueber" data-i="n2">Über mich</a>
+      <a href="#kontakt" data-i="n3">Kontakt</a>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button></div>
+      <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Ganzheitliche Kinesiologie in Erlenbach</span>
+        <h1 data-i="h1">Ruft Ihre Lebenssituation nach Veränderung?</h1>
+        <p class="lead" data-i="h2">Kinesiologie, Energiearbeit und Beratung, damit Sie Herausforderungen oder einen neuen Lebensabschnitt gestärkt angehen. Ich begleite Sie auf Ihrem Weg zu mehr Lebensqualität.</p>
+        <div class="ctas"><a class="btn" href="#termin" data-i="h3">Kostenloses Vorgespräch</a><a class="btn line" href="#angebot" data-i="h4">So arbeite ich</a></div>
+        <div class="trust"><span data-i="t1">ASCA-zertifiziert</span><span data-i="t2">Mitglied KineSuisse</span><span>DE · FR · IT · EN</span></div>
+      </div>
+      <div class="portrait"><span class="mono">DB</span></div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="w0">Vielleicht kennen Sie das</span><h2 data-i="w1">Wann Kinesiologie hilft</h2></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="w2">Ein neuer Lebensabschnitt</h3><p class="muted" data-i="w3">Zeiten des Aufbruchs verunsichern. Sie können aber auch eine Chance sein, gestärkt und vertrauensvoller daraus hervorzugehen.</p></div>
+        <div class="card"><h3 data-i="w4">Stress im Alltag</h3><p class="muted" data-i="w5">Sie fühlen sich fremdgesteuert, und äussere Einflüsse machen Sie nicht glücklich.</p></div>
+        <div class="card"><h3 data-i="w6">Alte Denkmuster</h3><p class="muted" data-i="w7">Sie spüren, dass sich etwas ändern muss, wissen aber nicht, wo Sie anfangen sollen.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="angebot" class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Angebot</span><h2 data-i="s1">Was in einer Sitzung geschieht</h2><p class="muted" data-i="s1b">Kinesiologie verbindet westliche Erkenntnisse mit traditionellen östlichen Heilmethoden. Sie wirkt ergänzend zu medizinischen Behandlungen und anderen Therapien.</p></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="s2">Muskeltest</h3><p class="muted" data-i="s3">Das zentrale Arbeitsinstrument: Über feine Spannungsänderungen der Muskeln zeigen sich Stressfaktoren und Blockaden.</p><div class="tags"><span data-i="g1">Biofeedback</span><span data-i="g2">Klarheit</span></div></div>
+        <div class="card"><h3 data-i="s4">Energiearbeit</h3><p class="muted" data-i="s5">Berührungs-, Bewegungs-, Atem- und Energiearbeit, meist auf der Liege. Viele Methoden bauen auf dem Meridian-System der TCM und seinen Akupressur-Punkten auf.</p><div class="tags"><span data-i="g3">Meridiane</span><span data-i="g4">Akupressur</span></div></div>
+        <div class="card"><h3 data-i="s6">Beratung und Begleitung</h3><p class="muted" data-i="s7">Je nach Bedarf unterstützen Entspannungstechniken, Klang, Licht, Farben oder Essenzen. Was sich verändert, festigen wir für Ihren Alltag.</p><div class="tags"><span data-i="g5">Klang</span><span data-i="g6">Farben</span><span data-i="g7">Essenzen</span></div></div>
+      </div>
+      <p class="note" data-i="s8"><b>Gut zu wissen:</b> Eine Sitzung dauert 60 bis 90 Minuten. Auf Wunsch findet vorher ein kostenloses Vorgespräch statt. Kinesiologie ist eine Komplementärtherapie: Die Zusatzversicherung fast aller Krankenkassen beteiligt sich an den Kosten.</p>
+    </div>
+  </section>
+
+  <section id="ueber" class="band alt about pad">
+    <div class="in">
+      <div class="portrait"><img src="https://www.pureflow.ch/images/6/pureflow-kinesiologie-sitzung-508.jpg" alt="Danielle Birolini in ihrer Praxis" width="508" height="396" loading="lazy"></div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Über mich</span>
+        <h2 data-i="a1">Ich bin Danielle Birolini.</h2>
+        <p data-i="a2">Mich interessiert, wie Körper, Geist und Seele zusammenhängen. Und wie negative Gedanken unsere Gefühle steuern, bis der Körper mit Beschwerden zeigt, dass etwas nicht im Lot ist.</p>
+        <p data-i="a2b">Viele Umwege haben mich zu meinem Weg geführt. Heute begleite ich Menschen auf ihrem eigenen, mit Intuition und offenem, empathischem Blick. Integrity &amp; Serenity sind mein Leitbild in jeder Sitzung.</p>
+        <ul class="quals"><li data-i="a3">Dipl. holistische Kinesiologin mit schulmedizinischer Grundausbildung</li><li data-i="a4">Weiterbildung in Homöopathie und Psychosomatik, Matrix-Quantenheilung und Transformationsberatung</li><li data-i="a5">ASCA-zertifiziert · Mitglied von KineSuisse, Arbeit nach deren Ethik-Richtlinien</li><li data-i="a6">Beratung auf Deutsch, Französisch, Italienisch und Englisch</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Meine Arbeitsweise</span><h2 data-i="f1">So läuft eine Sitzung ab</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Gespräch</h3><p class="muted" data-i="f3">Wir klären Ihr Anliegen und arbeiten Ihre Ziele aus.</p></div>
+        <div class="card"><h3 data-i="f4">Muskeltest und Behandlung</h3><p class="muted" data-i="f5">Der Muskeltest zeigt die Methode, die zu Ihnen passt. Die Behandlung findet meist auf der Liege statt.</p></div>
+        <div class="card"><h3 data-i="f6">Integration</h3><p class="muted" data-i="f7">Wir festigen, was sich verändert hat. Sie gehen mit Vorschlägen für Ihren Alltag nach Hause.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="band alt pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Termin</span>
+        <h2 data-i="b1">Freie Termine diese Woche</h2>
+        <p class="muted" data-i="b2">Wählen Sie ein kostenloses Vorgespräch oder direkt eine Sitzung. Sie sehen sofort, wann ich Zeit habe.</p>
+      </div>
+      <div class="slots" aria-label="Terminbuchung (Demo)">
+        <div class="svc" id="svc"></div>
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Praxis</span><p>Lerchenbergstrasse 10<br>8703 Erlenbach ZH</p><a href="https://maps.google.com/?q=Lerchenbergstrasse+10,+8703+Erlenbach" target="_blank" rel="noopener" data-i="v1">Route planen</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Sprachen</span><p data-i="v3">Deutsch, Französisch, Italienisch und Englisch</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Kontakt</span><p><a href="tel:+41787151122">078 715 11 22</a><br><a href="mailto:danielle@pureflow.ch">danielle@pureflow.ch</a></p></div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow">FAQ</span><h2 data-i="q0">Häufige Fragen</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Zahlt meine Krankenkasse?</summary><p data-i="q2">Kinesiologie ist eine Komplementärtherapie. Die Zusatzversicherung fast aller Krankenkassen beteiligt sich. Ich bin ASCA-zertifiziert; fragen Sie bitte vorab bei Ihrer Kasse nach.</p></details>
+        <details><summary data-i="q3">Wie lange dauert eine Sitzung?</summary><p data-i="q4">Zwischen 60 und 90 Minuten.</p></details>
+        <details><summary data-i="q5">Kann ich vorher unverbindlich sprechen?</summary><p data-i="q6">Ja. Auf Wunsch findet vor der ersten Sitzung ein kostenloses Vorgespräch statt.</p></details>
+        <details><summary data-i="q7">Ersetzt Kinesiologie eine ärztliche Behandlung?</summary><p data-i="q8">Nein. Sie wirkt ergänzend zu medizinischen Behandlungen oder anderen Therapieformen.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© PureFlow · Danielle M. Birolini</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
+
+<script>
+const T = {
+  it: {
+    pv1: "Proposta per un nuovo sito, preparata per Danielle Birolini. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    sub: "Kinesiologia · Erlenbach ZH", n1: "Offerta", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
+    h0: "Kinesiologia olistica a Erlenbach", h1: "La Sua vita chiede un cambiamento?",
+    h2: "Kinesiologia, lavoro energetico e consulenza, per affrontare con più forza una sfida o una nuova fase della vita. La accompagno nel Suo percorso verso una migliore qualità di vita.",
+    h3: "Colloquio preliminare gratuito", h4: "Come lavoro", t1: "Certificata ASCA", t2: "Membro KineSuisse",
+    w0: "Forse Le è familiare", w1: "Quando la kinesiologia aiuta",
+    w2: "Una nuova fase della vita", w3: "I momenti di passaggio possono destabilizzare. Ma possono anche diventare un'occasione per uscirne più forti e fiduciosi.",
+    w4: "Lo stress di ogni giorno", w5: "Si sente guidata o guidato dall'esterno, e ciò che arriva da fuori non La rende felice.",
+    w6: "Vecchi schemi di pensiero", w7: "Sente che qualcosa deve cambiare, ma non sa da dove cominciare.",
+    s0: "Offerta", s1: "Cosa succede in una seduta", s1b: "La kinesiologia unisce le conoscenze occidentali ai metodi di cura tradizionali orientali. Agisce a complemento dei trattamenti medici e di altre terapie.",
+    s2: "Test muscolare", s3: "Lo strumento centrale: attraverso piccole variazioni di tensione nei muscoli emergono fattori di stress e blocchi.", g1: "Biofeedback", g2: "Chiarezza",
+    s4: "Lavoro energetico", s5: "Lavoro con il tocco, il movimento, il respiro e l'energia, di solito sul lettino. Molti metodi si basano sul sistema dei meridiani della MTC e sui punti di digitopressione.", g3: "Meridiani", g4: "Digitopressione",
+    s6: "Consulenza e accompagnamento", s7: "Se serve, mi aiuto con tecniche di rilassamento, suono, luce, colori o essenze. Ciò che cambia, lo consolidiamo per la Sua vita di tutti i giorni.", g5: "Suono", g6: "Colori", g7: "Essenze",
+    s8: "<b>Buono a sapersi:</b> una seduta dura dai 60 ai 90 minuti. Su richiesta, prima si può fare un colloquio preliminare gratuito. La kinesiologia è una terapia complementare: l'assicurazione complementare di quasi tutte le casse malati partecipa ai costi.",
+    a0: "Chi sono", a1: "Sono Danielle Birolini.",
+    a2: "Mi interessa il legame tra corpo, mente e anima. E come i pensieri negativi guidano le emozioni, finché il corpo ci segnala con disturbi che qualcosa non è in equilibrio.",
+    a2b: "Molte deviazioni mi hanno portata sulla mia strada. Oggi accompagno le persone sulla loro, con intuizione e uno sguardo aperto ed empatico. Integrity &amp; Serenity sono la mia linea guida in ogni seduta.",
+    a3: "Kinesiologa olistica diplomata, con formazione di base in medicina classica", a4: "Formazione continua in omeopatia e psicosomatica, Matrix Quantum Healing e consulenza di trasformazione",
+    a5: "Certificata ASCA · Membro di KineSuisse, lavora secondo le sue linee guida etiche", a6: "Consulenze in tedesco, francese, italiano e inglese",
+    f0: "Come lavoro", f1: "Come si svolge una seduta",
+    f2: "Colloquio", f3: "Chiariamo la Sua richiesta e definiamo i Suoi obiettivi.",
+    f4: "Test muscolare e trattamento", f5: "Il test muscolare indica il metodo più adatto a Lei. Il trattamento avviene di solito sul lettino.",
+    f6: "Integrazione", f7: "Consolidiamo ciò che è cambiato. Torna a casa con proposte concrete per la Sua vita quotidiana.",
+    b0: "Appuntamento", b1: "Orari liberi questa settimana", b2: "Scelga un colloquio preliminare gratuito o direttamente una seduta. Vede subito quando sono disponibile.",
+    b3: "Demo: questa prenotazione non viene inviata. È così che prenoterebbero i Suoi clienti, e l'appuntamento finirebbe direttamente nel Suo calendario.",
+    v0: "Studio", v1: "Indicazioni", v2: "Lingue", v3: "Tedesco, francese, italiano e inglese", v4: "Contatti",
+    q0: "Domande frequenti", q1: "La cassa malati paga?", q2: "La kinesiologia è una terapia complementare. L'assicurazione complementare di quasi tutte le casse malati partecipa ai costi. Sono certificata ASCA; verifichi prima con la Sua cassa.",
+    q3: "Quanto dura una seduta?", q4: "Tra 60 e 90 minuti.",
+    q5: "Posso parlarne prima senza impegno?", q6: "Sì. Su richiesta, prima della prima seduta c'è un colloquio preliminare gratuito.",
+    q7: "La kinesiologia sostituisce il medico?", q8: "No. Agisce a complemento dei trattamenti medici o di altre terapie.",
+    ft: "Bozza · non è il sito ufficiale"
+  }
+};
+const TITLE = { it: "PureFlow Kinesiologia · Danielle M. Birolini · Erlenbach ZH" };
+const SVC = { de: ["Vorgespräch · gratis", "Sitzung · 60–90 min"], it: ["Colloquio · gratuito", "Seduta · 60–90 min"] };
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const OK = { de: (d, t, s) => `Danke! Reserviert: ${s}, am ${d} um ${t}. Sie erhalten gleich eine Bestätigung per E-Mail.`,
+             it: (d, t, s) => `Grazie! Prenotato: ${s}, ${d} alle ${t}. Riceverà subito una conferma per email.` };
+const HOURS = ["09:00", "10:30", "13:30", "15:00", "17:00"];
+const BASE = document.documentElement.lang;
+let lang = BASE, svc = 0;
+const BASE_TITLE = document.title;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSvc() {
+  const box = document.getElementById("svc"); if (!box) return; box.innerHTML = "";
+  SVC[lang].forEach((s, si) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = s;
+    b.setAttribute("aria-pressed", si === svc);
+    b.addEventListener("click", () => { svc = si; renderSvc(); document.getElementById("confirm").hidden = true;
+      document.querySelectorAll(".slot").forEach(x => x.setAttribute("aria-pressed", "false")); });
+    box.appendChild(b);
+  });
+}
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h, SVC[lang][svc]);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  document.title = lang === BASE ? BASE_TITLE : (TITLE[lang] || BASE_TITLE);
+  renderSvc(); renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>
