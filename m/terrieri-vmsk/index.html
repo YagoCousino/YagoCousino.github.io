@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Massage Therapie Mario Terrieri · Zürich</title>
+<meta name="description" content="Entwurf einer neuen Website für Massage Therapie Mario Terrieri, als Vorschlag vorbereitet. Nicht die offizielle Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f8f4f2;
+    --surface: #ffffff;
+    --ink: #2b2523;
+    --muted: #675d58;
+    --line: #e9dfda;
+    --brand: #776a62;   /* el taupe de su web actual */
+    --brand-ink: #ffffff;
+    --soft: #f4e2db;    /* el rosa empolvado de su web, suavizado */
+    --display: "Manrope", system-ui, sans-serif;
+    --body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  :root h1, :root h2 { letter-spacing: -0.025em; font-weight: 700; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Mario D. Terrieri. Nicht die offizielle Website.</span>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">Massage Therapie<small data-i="sub">Mario Terrieri · Zürich</small></a>
+    <nav class="navlinks">
+      <a href="#angebot" data-i="n1">Angebot</a>
+      <a href="#ueber" data-i="n2">Über mich</a>
+      <a href="#kontakt" data-i="n3">Kontakt</a>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button></div>
+      <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Massage Therapie in Zürich</span>
+        <h1 data-i="h1">Ihr Massage-Spezialist an der Promenadengasse.</h1>
+        <p class="lead" data-i="h2">Medizinische und klassische Massagen bei Mario D. Terrieri, med. Masseur mit eidg. Fachausweis. Oft auch kurzfristig.</p>
+        <div class="ctas"><a class="btn" href="#termin" data-i="h3">Termin online buchen</a><a class="btn line" href="#angebot" data-i="h4">Angebot und Preise</a></div>
+        <div class="trust"><span data-i="t1">Med. Masseur eidg. FA</span><span data-i="t2">Krankenkassenanerkannt</span><span>DE · EN · FR · IT</span></div>
+      </div>
+      <div class="portrait"><img src="https://massage-therapie-zentrum.ch/images/mtz_mario.jpg" alt="Mario D. Terrieri" width="315" height="392"></div>
+    </div>
+  </section>
+
+  <section id="angebot" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Angebot</span><h2 data-i="s1">Behandlungen</h2></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="s2">Therapeutisch</h3><ul class="quals"><li data-i="s3">Medizinische Massage (mit ärztlicher Verordnung)</li><li data-i="s4">Lymphdrainage</li><li data-i="s5">Fussreflexzonenmassage</li></ul></div>
+        <div class="card"><h3 data-i="s6">Klassisch und Sport</h3><ul class="quals"><li data-i="s7">Klassische Massage</li><li data-i="s8">Sportmassage</li></ul></div>
+        <div class="card"><h3 data-i="s9">Entspannung</h3><ul class="quals"><li data-i="s10">Entspannungsmassage</li><li data-i="s11">Schwangerschaftsmassage</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preise" class="band pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="k0">Preise</span>
+        <h2 data-i="k1">Ein Preis nach Dauer, für jede Behandlung</h2>
+        <p class="muted" data-i="k2">Medizinische Massagen können über die Alternativ- bzw. Zusatzversicherung abgerechnet werden. Bitte klären Sie die Kostenübernahme bei Ihrer Krankenkasse ab.</p>
+      </div>
+      <div class="card">
+        <div class="price"><span>30 min</span><b>CHF 80</b></div>
+        <div class="price"><span>50 min</span><b>CHF 130</b></div>
+        <div class="price"><span>60 min</span><b>CHF 150</b></div>
+        <div class="price"><span>90 min</span><b>CHF 220</b></div>
+        <p class="demo-note" data-i="k3">10er-Abos mit 10 % Vergünstigung. Gutscheine erhältlich.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber" class="band alt about pad">
+    <div class="in">
+      <div class="portrait"><span class="mono">MT</span></div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Über mich</span>
+        <h2 data-i="a1">Ich bin Mario D. Terrieri.</h2>
+        <p data-i="a2">Höchste Qualität, Fachkompetenz und langjährige Erfahrung bringe ich jeden Tag in die Behandlung meiner Kundinnen, Kunden und Patienten ein. Ich therapiere Patienten und helfe allen anderen, sich zu entspannen.</p>
+        <ul class="quals"><li data-i="a3">Medizinischer Masseur mit eidg. Fachausweis</li><li data-i="a4">Krankenkassenanerkannte Fachausweise und Diplome</li><li data-i="a5">Behandlungen auf Deutsch, Englisch, Französisch und Italienisch</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Ihr erster Termin</span><h2 data-i="f1">So läuft es ab</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Online buchen</h3><p class="muted" data-i="f3">Wählen Sie einen freien Termin. Oft ist auch kurzfristig etwas frei. Telefonisch geht es weiterhin.</p></div>
+        <div class="card"><h3 data-i="f4">Verordnung mitbringen</h3><p class="muted" data-i="f5">Für eine medizinische Massage brauchen Sie eine ärztliche Verordnung. Für alle anderen Massagen nicht.</p></div>
+        <div class="card"><h3 data-i="f6">Behandlung</h3><p class="muted" data-i="f7">In der Praxis an der Promenadengasse 12 in Zürich. Ich freue mich auf Ihren Besuch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="band alt pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Online Booking</span>
+        <h2 data-i="b1">Freie Termine diese Woche</h2>
+        <p class="muted" data-i="b2">Wählen Sie eine Zeit. Einen Tag vorher kommt eine Erinnerung per E-Mail oder SMS.</p>
+      </div>
+      <div class="slots" aria-label="Terminbuchung (Demo)">
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet, die Zeiten sind Beispiele. So würden Ihre Kundinnen und Kunden buchen, und der Termin käme direkt in Ihren Kalender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Adresse</span><p>Massage Therapie Mario Terrieri<br>Promenadengasse 12<br>8001 Zürich</p><a href="https://maps.google.com/?q=Promenadengasse+12,+8001+Z%C3%BCrich" target="_blank" rel="noopener" data-i="v1">Route planen</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Öffnungszeiten</span><p data-i="v3">Mo–Fr 09:00–18:00<br>Sa 09:00–12:00</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Kontakt</span><p><a href="tel:+41792249558">+41 79 224 95 58</a><br><a href="mailto:mario.terrieri@bluewin.ch">mario.terrieri@bluewin.ch</a></p></div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow">FAQ</span><h2 data-i="q0">Häufige Fragen</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Zahlt meine Krankenkasse?</summary><p data-i="q2">Medizinische Massagen können über die Alternativ- bzw. Zusatzversicherung abgerechnet werden. Klären Sie die Kostenübernahme bitte vorab mit Ihrer Krankenkasse.</p></details>
+        <details><summary data-i="q3">Brauche ich eine ärztliche Verordnung?</summary><p data-i="q4">Nur für die medizinische Massage. Klassische, Sport-, Entspannungs- und Schwangerschaftsmassage können Sie direkt buchen.</p></details>
+        <details><summary data-i="q5">Gibt es Abos oder Gutscheine?</summary><p data-i="q6">Ja. 10er-Abos gibt es mit 10 % Vergünstigung, Gutscheine ebenso.</p></details>
+        <details><summary data-i="q7">In welchen Sprachen behandeln Sie?</summary><p data-i="q8">Auf Deutsch, Englisch, Französisch und Italienisch.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© Massage Therapie Mario Terrieri · Zürich</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
+
+<script>
+const T = {
+  it: {
+    pv1: "Proposta per un nuovo sito, preparata per Mario D. Terrieri. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    sub: "Mario Terrieri · Zurigo", n1: "Trattamenti", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
+    h0: "Massoterapia a Zurigo", h1: "Il Suo specialista del massaggio in Promenadengasse.",
+    h2: "Massaggi medici e classici con Mario D. Terrieri, massaggiatore medico con attestato professionale federale. Spesso anche con poco preavviso.",
+    h3: "Prenota online", h4: "Trattamenti e prezzi", t1: "Massaggiatore medico APF", t2: "Riconosciuto dalle casse malati",
+    s0: "Trattamenti", s1: "Cosa offro", s2: "Terapeutici", s3: "Massaggio medico (con prescrizione medica)", s4: "Linfodrenaggio", s5: "Riflessologia plantare",
+    s6: "Classici e sportivi", s7: "Massaggio classico", s8: "Massaggio sportivo", s9: "Rilassamento", s10: "Massaggio rilassante", s11: "Massaggio in gravidanza",
+    k0: "Prezzi", k1: "Un prezzo in base alla durata, per ogni trattamento",
+    k2: "I massaggi medici possono essere fatturati tramite l'assicurazione complementare o di medicina alternativa. Verifichi la copertura con la Sua cassa malati.",
+    k3: "Abbonamenti da 10 sedute con il 10 % di sconto. Buoni regalo disponibili.",
+    a0: "Chi sono", a1: "Sono Mario D. Terrieri.", a2: "Ogni giorno porto nei trattamenti la massima qualità, competenza e una lunga esperienza. Curo i pazienti e aiuto tutti gli altri a rilassarsi.",
+    a3: "Massaggiatore medico con attestato professionale federale (APF)", a4: "Attestati e diplomi riconosciuti dalle casse malati", a5: "Trattamenti in tedesco, inglese, francese e italiano",
+    f0: "Il primo appuntamento", f1: "Come funziona", f2: "Prenota online", f3: "Scelga un orario libero. Spesso c'è posto anche con poco preavviso. Si può sempre prenotare anche per telefono.",
+    f4: "Porti la prescrizione", f5: "Per un massaggio medico serve una prescrizione medica. Per gli altri massaggi no.",
+    f6: "Trattamento", f7: "Nello studio in Promenadengasse 12 a Zurigo. La aspetto.",
+    b0: "Prenotazione online", b1: "Orari liberi questa settimana", b2: "Scelga un orario. Il giorno prima riceve un promemoria per email o SMS.",
+    b3: "Demo: questa prenotazione non viene inviata e gli orari sono esempi. È così che prenoterebbero i Suoi clienti, e l'appuntamento finirebbe direttamente nel Suo calendario.",
+    v0: "Indirizzo", v1: "Indicazioni stradali", v2: "Orari", v3: "Lun–Ven 09:00–18:00<br>Sab 09:00–12:00", v4: "Contatti",
+    q0: "Domande frequenti", q1: "La cassa malati paga?", q2: "I massaggi medici possono essere fatturati tramite l'assicurazione complementare o di medicina alternativa. Verifichi prima la copertura con la Sua cassa malati.",
+    q3: "Serve una prescrizione medica?", q4: "Solo per il massaggio medico. Il massaggio classico, sportivo, rilassante e in gravidanza si prenotano direttamente.",
+    q5: "Ci sono abbonamenti o buoni regalo?", q6: "Sì. Gli abbonamenti da 10 sedute hanno il 10 % di sconto, e ci sono anche buoni regalo.",
+    q7: "In che lingue si svolge il trattamento?", q8: "In tedesco, inglese, francese e italiano.", ft: "Bozza · non è il sito ufficiale"
+  }
+};
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const OK = { de: (d, t) => `Danke! Ihr Termin am ${({Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"})[d]} um ${t} Uhr ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.`,
+             it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma per email.` };
+const HOURS = ["09:00", "10:30", "13:00", "15:00", "16:30"];
+const BASE = document.documentElement.lang;
+let lang = BASE;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>

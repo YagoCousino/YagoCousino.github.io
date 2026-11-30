@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Cosmassage · Med. Massage, Osteopathie und Faszientherapie in Wädenswil</title>
+<meta name="description" content="Entwurf einer neuen Website für Cosmassage, als Vorschlag vorbereitet. Nicht die offizielle Website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf6f0;
+    --surface: #ffffff;
+    --ink: #2a241d;
+    --muted: #665c51;
+    --line: #e8dfd2;
+    --brand: #8a6740;   /* arena, cercano al dorado de su logo */
+    --brand-ink: #ffffff;
+    --soft: #f1e6d6;
+    --display: "DM Serif Display", Georgia, serif;
+    --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  :root h1, :root h2, :root h3, :root .logo { font-weight: 400; } /* DM Serif Display solo tiene 400 */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Cosma Damiano Zorzi. Nicht die offizielle Website.</span>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">Cosmassage<small data-i="sub">Med. Massagepraxis · Wädenswil</small></a>
+    <nav class="navlinks">
+      <a href="#behandlungen" data-i="n1">Behandlungen</a>
+      <a href="#preise" data-i="n1b">Preise</a>
+      <a href="#ueber" data-i="n2">Über mich</a>
+      <a href="#kontakt" data-i="n3">Kontakt</a>
+      <div class="langs"><button type="button" data-lang="de">DE</button><button type="button" data-lang="it">IT</button><button type="button" data-lang="es">ES</button></div>
+      <a class="btn" href="#termin" data-i="n4">Termin buchen</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Medizinisch · Ganzheitlich · Individuell</span>
+        <h1 data-i="h1">Med. Massage, Osteopathie und Faszientherapie in Wädenswil.</h1>
+        <p class="lead" data-i="h2">Spezialisiert auf die Behandlung von Schmerzen und Beschwerden, dazu Wellness und präventive Behandlungen. Von den Krankenkassen anerkannt.</p>
+        <div class="ctas"><a class="btn" href="#termin" data-i="h3">Termin online buchen</a><a class="btn line" href="#behandlungen" data-i="h4">Behandlungen ansehen</a></div>
+        <div class="trust"><span data-i="t1">EMR-registriert</span><span data-i="t2">Seit 2004 in Wädenswil</span><span>DE · IT · FR · ES · EN</span></div>
+      </div>
+      <div class="portrait" style="align-content:center;gap:18px;justify-items:center;text-align:center;padding:28px">
+        <img src="https://cosmassage.ch/wp-content/uploads/2024/04/Cosma-Logo-Visitenkarte.png.webp" alt="Logo Cosmassage" style="width:62%;height:auto;object-fit:contain" width="343" height="140">
+        <p style="font-family:var(--display);font-size:26px;color:var(--brand);line-height:1.2">Cosma Damiano Zorzi</p>
+        <p class="muted" style="font-size:15px" data-i="pc">Med. Masseur · Osteopathie · Faszientherapie</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="behandlungen" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Behandlungen und Therapien</span><h2 data-i="s1">Wobei ich helfen kann</h2></div>
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+        <div class="card"><h3 data-i="s2">Med. Massage</h3><p class="muted" data-i="s3">Bei Verspannungen in Rücken oder Nacken, Kopfschmerzen, muskulären Dysbalancen und Gelenkbeschwerden. Auch bei Arthritis, Fibromyalgie und zur Rehabilitation nach Verletzung oder Operation.</p></div>
+        <div class="card"><h3 data-i="s4">Osteopathie / Faszientherapie</h3><p class="muted" data-i="s5">Ganzheitlich, mit Mobilisation, Manipulation und Massage. Etwa bei Arthrose, Verspannungen oder Tinnitus: generell bei Störungen im Organ-, Muskel- oder Skelettbereich.</p></div>
+        <div class="card"><h3 data-i="s6">Reflexzonen-Behandlungen</h3><p class="muted" data-i="s7">Bei Stress, Burnout, Schlafstörungen, Verdauungsproblemen und begleitend bei chronischen Erkrankungen. Mit Akupressur, Triggerpunkttherapie, Bindegewebsmassage, Schröpfen und Fussreflexzonenmassage.</p></div>
+        <div class="card"><h3 data-i="s8">Wellness / Sportmassage</h3><p class="muted" data-i="s9">Fördert körperliche und geistige Entspannung, bei Stress, Verspannungen oder steifen Gelenken. Für reine Wellness auch Hot Stone und klassische Massage.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preise" class="band pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="k0">Preise</span>
+        <h2 data-i="k1">Massage, Therapie oder Wellness: ein Preis nach Zeit</h2>
+        <p class="muted" data-i="k2">Je nach Versicherungsdeckung übernimmt Ihre Zusatzversicherung die Kosten. Bezahlung direkt nach der Behandlung: bar, TWINT, EC- oder Kreditkarte. Rechnung auf Wunsch.</p>
+      </div>
+      <div class="card">
+        <div class="price"><span>30 min</span><b>CHF 65</b></div>
+        <div class="price"><span>50 min</span><b>CHF 110</b></div>
+        <div class="price"><span>60 min</span><b>CHF 130</b></div>
+        <div class="price"><span>90 min</span><b>CHF 190</b></div>
+        <div class="price"><span data-i="k3">Abo 10 × 50 min</span><b>CHF 1000</b></div>
+        <div class="price"><span data-i="k4">Abo 10 × 60 min</span><b>CHF 1200</b></div>
+        <p class="demo-note" data-i="k5">Mit Hot Stone + CHF 10 pro Behandlung (50, 60 und 90 min). Gutscheine erhältlich.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ueber" class="band alt about pad">
+    <div class="in">
+      <div class="portrait"><span class="mono">CZ</span></div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Über mich</span>
+        <h2 data-i="a1">Mein Name ist Cosma Damiano Zorzi.</h2>
+        <p data-i="a2">Nach meiner Ausbildung habe ich in verschiedenen Kliniken und Zentren gearbeitet. Seit 2004 bin ich mit Cosmassage in Wädenswil selbständig.</p>
+        <ul class="quals"><li data-i="a3">1996–1999: dreijährige Grundausbildung als med. Masseur</li><li data-i="a4">Weiterbildungen u. a. als Reflexzonentherapeut, Liebscher &amp; Bracht Therapeut und in Osteopathie / Faszientherapie</li><li data-i="a5">Im EMR eingetragen, von den Krankenkassen anerkannt</li><li data-i="a6">Behandlung auf Deutsch, Italienisch, Französisch, Spanisch und Englisch</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="c0">Für Firmen</span><h2 data-i="c1">Massage für Mitarbeitende</h2><p class="muted" data-i="c2">Seit 2005 betreue ich zusätzlich die Mitarbeitenden verschiedener Firmen, etwa Credit Suisse, UBS, AXA Versicherungen und ARAG Rechtschutz. Interesse für Ihr Team? Schreiben Sie mir.</p></div>
+      <a class="btn line" href="mailto:cosma@cosmassage.ch?subject=Firmenmassage" data-i="c3">Anfrage per E-Mail</a>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Ihr erster Termin</span><h2 data-i="f1">So läuft es ab</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Online buchen</h3><p class="muted" data-i="f3">Wählen Sie einen freien Termin, auch abends oder am Samstagvormittag. Telefon, E-Mail und WhatsApp gehen weiterhin.</p></div>
+        <div class="card"><h3 data-i="f4">Ankommen</h3><p class="muted" data-i="f5">Die Praxis liegt im 2. Obergeschoss neben dem Einkaufscenter «Di alt Fabrik». Parkplätze gibt es dort und bei der Florhofstrasse 13.</p></div>
+        <div class="card"><h3 data-i="f6">Behandlung</h3><p class="muted" data-i="f7">Wir besprechen Ihre Beschwerden, dann behandle ich. Bezahlt wird direkt danach, auch mit TWINT oder Karte.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="termin" class="band pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Termin</span>
+        <h2 data-i="b1">Freie Termine diese Woche</h2>
+        <p class="muted" data-i="b2">Wählen Sie eine Zeit. Einen Tag vorher kommt eine Erinnerung per E-Mail oder WhatsApp.</p>
+      </div>
+      <div class="slots" aria-label="Terminbuchung (Demo)">
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet, die Zeiten sind Beispiele. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="band alt visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Adresse</span><p>med. Massagepraxis Cosmassage<br>Florhofstrasse 13<br>8820 Wädenswil</p><a href="https://maps.google.com/?q=Florhofstrasse+13,+8820+W%C3%A4denswil" target="_blank" rel="noopener" data-i="v1">Route planen</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Öffnungszeiten</span><p data-i="v3">Mo–Fr 08:30–19:30<br>Sa 08:30–13:30</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Kontakt</span><p><a href="tel:+41763303066">+41 76 330 30 66</a><br><a href="mailto:cosma@cosmassage.ch">cosma@cosmassage.ch</a></p></div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow">FAQ</span><h2 data-i="q0">Häufige Fragen</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Zahlt meine Krankenkasse?</summary><p data-i="q2">Ich bin im EMR eingetragen. Je nach Deckung übernimmt Ihre Zusatzversicherung die Kosten. Fragen Sie am besten vorab bei Ihrer Kasse nach.</p></details>
+        <details><summary data-i="q3">Kann ich einen Termin absagen?</summary><p data-i="q4">Ja, bis 24 Stunden vor dem Termin. Spätere Absagen werden verrechnet. Für einen Termin am Montag können Sie also auch am Sonntag absagen, wenn die 24 Stunden eingehalten sind.</p></details>
+        <details><summary data-i="q5">Wie kann ich bezahlen?</summary><p data-i="q6">Direkt nach der Behandlung, bar, mit TWINT, EC- oder Kreditkarte. Eine Rechnung gibt es auf Wunsch.</p></details>
+        <details><summary data-i="q7">Wo kann ich parkieren?</summary><p data-i="q8">Im Einkaufscenter «Di alt Fabrik» gibt es genug Parkplätze. Sie können auch die Besucherparkplätze der Florhofstrasse 13 nutzen. Der Eingang ist bei den unteren Parkplätzen.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© Cosmassage · Wädenswil</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
+
+<script>
+const T = {
+  it: {
+    pv1: "Proposta per un nuovo sito, preparata per Cosma Damiano Zorzi. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    sub: "Studio di massaggio medico · Wädenswil", n1: "Trattamenti", n1b: "Prezzi", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
+    h0: "Medico · Olistico · Su misura", h1: "Massaggio medico, osteopatia e terapia fasciale a Wädenswil.",
+    h2: "Specializzato nel trattamento di dolori e disturbi, con anche trattamenti wellness e di prevenzione. Riconosciuto dalle casse malati.",
+    h3: "Prenota online", h4: "Vedi i trattamenti", t1: "Registrato EMR", t2: "A Wädenswil dal 2004",
+    pc: "Massaggiatore medico · Osteopatia · Terapia fasciale",
+    s0: "Trattamenti e terapie", s1: "In cosa posso aiutarLa",
+    s2: "Massaggio medico", s3: "Per tensioni a schiena o collo, mal di testa, squilibri muscolari e disturbi articolari. Anche in caso di artrite, fibromialgia e per la riabilitazione dopo un infortunio o un intervento.",
+    s4: "Osteopatia / Terapia fasciale", s5: "Un approccio globale con mobilizzazione, manipolazione e massaggio. Per esempio in caso di artrosi, tensioni o acufene: in generale per disturbi di organi, muscoli o scheletro.",
+    s6: "Trattamenti riflessologici", s7: "In caso di stress, burnout, disturbi del sonno, problemi digestivi e come accompagnamento nelle malattie croniche. Con digitopressione, terapia dei trigger point, massaggio del tessuto connettivo, coppettazione e riflessologia plantare.",
+    s8: "Wellness / Massaggio sportivo", s9: "Favorisce il rilassamento del corpo e della mente, in caso di stress, tensioni o articolazioni rigide. Per il puro benessere anche hot stone e massaggio classico.",
+    k0: "Prezzi", k1: "Massaggio, terapia o wellness: un prezzo in base al tempo",
+    k2: "A seconda della copertura, i costi sono assunti dalla Sua assicurazione complementare. Pagamento subito dopo il trattamento: contanti, TWINT, carta EC o di credito. Fattura su richiesta.",
+    k3: "Abbonamento 10 × 50 min", k4: "Abbonamento 10 × 60 min", k5: "Con hot stone + CHF 10 a trattamento (50, 60 e 90 min). Buoni regalo disponibili.",
+    a0: "Chi sono", a1: "Mi chiamo Cosma Damiano Zorzi.", a2: "Dopo la formazione ho lavorato in diverse cliniche e centri. Dal 2004 sono indipendente con Cosmassage a Wädenswil.",
+    a3: "1996–1999: formazione di base triennale come massaggiatore medico", a4: "Formazioni successive, tra cui terapista riflessologo, terapista Liebscher &amp; Bracht e osteopatia / terapia fasciale",
+    a5: "Registrato EMR, riconosciuto dalle casse malati", a6: "Trattamenti in tedesco, italiano, francese, spagnolo e inglese",
+    c0: "Per le aziende", c1: "Massaggi per i collaboratori", c2: "Dal 2005 seguo anche i collaboratori di diverse aziende, tra cui Credit Suisse, UBS, AXA Assicurazioni e ARAG Protezione giuridica. Interessa al Suo team? Mi scriva.", c3: "Richiesta per email",
+    f0: "Il primo appuntamento", f1: "Come funziona", f2: "Prenota online", f3: "Scelga un orario libero, anche la sera o il sabato mattina. Telefono, email e WhatsApp restano disponibili.",
+    f4: "Arrivo", f5: "Lo studio è al 2° piano, accanto al centro commerciale «Di alt Fabrik». Ci sono parcheggi lì e alla Florhofstrasse 13.",
+    f6: "Trattamento", f7: "Parliamo dei Suoi disturbi, poi passiamo al trattamento. Si paga subito dopo, anche con TWINT o carta.",
+    b0: "Appuntamento", b1: "Orari liberi questa settimana", b2: "Scelga un orario. Il giorno prima riceve un promemoria per email o WhatsApp.",
+    b3: "Demo: questa prenotazione non viene inviata e gli orari sono esempi. È così che prenoterebbero i Suoi clienti, e l'appuntamento finirebbe direttamente nel Suo calendario.",
+    v0: "Indirizzo", v1: "Indicazioni stradali", v2: "Orari", v3: "Lun–Ven 08:30–19:30<br>Sab 08:30–13:30", v4: "Contatti",
+    q0: "Domande frequenti", q1: "La cassa malati paga?", q2: "Sono registrato EMR. A seconda della copertura, i costi sono assunti dalla Sua assicurazione complementare. Meglio chiedere prima alla Sua cassa.",
+    q3: "Posso disdire un appuntamento?", q4: "Sì, fino a 24 ore prima. Le disdette più tardive vengono fatturate. Per un appuntamento di lunedì può quindi disdire anche di domenica, se rispetta le 24 ore.",
+    q5: "Come posso pagare?", q6: "Subito dopo il trattamento, in contanti, con TWINT, carta EC o di credito. La fattura è disponibile su richiesta.",
+    q7: "Dove posso parcheggiare?", q8: "Al centro commerciale «Di alt Fabrik» ci sono parcheggi a sufficienza. Può usare anche i posteggi visitatori della Florhofstrasse 13. L'ingresso è dai parcheggi inferiori.",
+    ft: "Bozza · non è il sito ufficiale"
+  },
+  es: {
+    pv1: "Propuesta de web nueva, preparada para Cosma Damiano Zorzi. No es su web oficial.", pv2: "¿Quién la ha hecho?",
+    sub: "Consulta de masaje médico · Wädenswil", n1: "Tratamientos", n1b: "Precios", n2: "Sobre mí", n3: "Contacto", n4: "Pedir cita",
+    h0: "Médico · Integral · A medida", h1: "Masaje médico, osteopatía y terapia fascial en Wädenswil.",
+    h2: "Especializado en tratar dolores y molestias, y también en tratamientos de bienestar y prevención. Reconocido por las cajas de salud.",
+    h3: "Pedir cita online", h4: "Ver tratamientos", t1: "Registrado en el EMR", t2: "En Wädenswil desde 2004",
+    pc: "Masajista médico · Osteopatía · Terapia fascial",
+    s0: "Tratamientos y terapias", s1: "En qué puedo ayudarle",
+    s2: "Masaje médico", s3: "Para tensiones en la espalda o el cuello, dolores de cabeza, desequilibrios musculares y molestias articulares. También en artritis, fibromialgia y en la rehabilitación tras una lesión o una operación.",
+    s4: "Osteopatía / Terapia fascial", s5: "Un enfoque integral con movilización, manipulación y masaje. Por ejemplo en artrosis, tensiones o acúfenos: en general, en trastornos de órganos, músculos o esqueleto.",
+    s6: "Tratamientos reflejos", s7: "Para estrés, burnout, trastornos del sueño, problemas digestivos y como apoyo en enfermedades crónicas. Con acupresión, terapia de puntos gatillo, masaje del tejido conjuntivo, ventosas y reflexología podal.",
+    s8: "Bienestar / Masaje deportivo", s9: "Favorece la relajación del cuerpo y de la mente, en caso de estrés, tensiones o rigidez articular. Para el puro bienestar, también piedras calientes y masaje clásico.",
+    k0: "Precios", k1: "Masaje, terapia o bienestar: un precio según el tiempo",
+    k2: "Según su cobertura, su seguro complementario asume los costes. Pago justo después del tratamiento: efectivo, TWINT, tarjeta EC o de crédito. Factura si la pide.",
+    k3: "Bono 10 × 50 min", k4: "Bono 10 × 60 min", k5: "Con piedras calientes + CHF 10 por tratamiento (50, 60 y 90 min). Hay vales regalo.",
+    a0: "Sobre mí", a1: "Me llamo Cosma Damiano Zorzi.", a2: "Tras mi formación trabajé en varias clínicas y centros. Desde 2004 trabajo por mi cuenta con Cosmassage en Wädenswil.",
+    a3: "1996–1999: formación básica de tres años como masajista médico", a4: "Formaciones posteriores, entre ellas terapeuta de reflexología, terapeuta Liebscher &amp; Bracht y osteopatía / terapia fascial",
+    a5: "Registrado en el EMR, reconocido por las cajas de salud", a6: "Tratamientos en alemán, italiano, francés, español e inglés",
+    c0: "Para empresas", c1: "Masajes para el personal", c2: "Desde 2005 atiendo también al personal de varias empresas, como Credit Suisse, UBS, AXA Seguros y ARAG Protección Jurídica. ¿Le interesa para su equipo? Escríbame.", c3: "Consultar por email",
+    f0: "Su primera cita", f1: "Cómo funciona", f2: "Pida cita online", f3: "Elija una hora libre, también por la tarde o el sábado por la mañana. El teléfono, el email y WhatsApp siguen funcionando.",
+    f4: "Llegar", f5: "La consulta está en la 2.ª planta, junto al centro comercial «Di alt Fabrik». Hay aparcamiento allí y en Florhofstrasse 13.",
+    f6: "Tratamiento", f7: "Hablamos de sus molestias y después empezamos. Se paga al terminar, también con TWINT o tarjeta.",
+    b0: "Cita", b1: "Horas libres esta semana", b2: "Elija una hora. El día antes le llega un recordatorio por email o WhatsApp.",
+    b3: "Demo: esta reserva no se envía y las horas son de ejemplo. Así reservarían sus clientes, y la cita entraría directamente en su calendario.",
+    v0: "Dirección", v1: "Cómo llegar", v2: "Horario", v3: "Lun–Vie 08:30–19:30<br>Sáb 08:30–13:30", v4: "Contacto",
+    q0: "Preguntas frecuentes", q1: "¿Lo paga mi caja de salud?", q2: "Estoy registrado en el EMR. Según su cobertura, su seguro complementario asume los costes. Lo mejor es consultarlo antes con su caja.",
+    q3: "¿Puedo anular una cita?", q4: "Sí, hasta 24 horas antes. Las anulaciones posteriores se cobran. Para una cita el lunes puede anular el domingo, si respeta las 24 horas.",
+    q5: "¿Cómo puedo pagar?", q6: "Justo después del tratamiento, en efectivo, con TWINT, tarjeta EC o de crédito. Si la necesita, hay factura.",
+    q7: "¿Dónde puedo aparcar?", q8: "En el centro comercial «Di alt Fabrik» hay plazas de sobra. También puede usar las plazas de visitantes de Florhofstrasse 13. La entrada está junto al aparcamiento de abajo.",
+    ft: "Borrador · no es la web oficial"
+  }
+};
+const DAYS = { de: ["Mo", "Di", "Mi", "Do", "Fr"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"], es: ["Lun", "Mar", "Mié", "Jue", "Vie"] };
+const OK = { de: (d, t) => `Danke! Ihr Termin am ${({Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"})[d]} um ${t} Uhr ist reserviert. Sie erhalten gleich eine Bestätigung.`,
+             it: (d, t) => `Grazie! Il Suo appuntamento di ${({Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"})[d]} alle ${t} è prenotato. Riceverà subito una conferma.`,
+             es: (d, t) => `¡Gracias! Su cita del ${({Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes"})[d]} a las ${t} está reservada. Enseguida recibirá una confirmación.` };
+const HOURS = ["08:30", "10:30", "13:30", "16:00", "18:00"];
+const BASE = document.documentElement.lang;
+let lang = BASE;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>
