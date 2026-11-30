@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Valentina Chigliaro · Psychologist FSP in Zürich and Thalwil</title>
+<meta name="description" content="Proposal for a new website, prepared for Valentina Chigliaro. Not the official website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Tipografía: una pareja por persona (ver docs/webs-regalo.md). -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Tokens: cambiar solo esto (y las fuentes) para dar identidad a cada web. */
+  :root {
+    --bg: #f7f4f6;        /* fondo */
+    --surface: #ffffff;   /* tarjetas */
+    --ink: #26212a;       /* texto */
+    --muted: #625866;     /* texto secundario */
+    --line: #e6dde4;      /* bordes */
+    --brand: #6b4e71;     /* color principal (su color si lo tiene) */
+    --brand-ink: #ffffff; /* texto sobre --brand */
+    --soft: #ece3ee;      /* tinte suave de --brand */
+    --display: "Fraunces", Georgia, serif;
+    --body: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Proposal for a new website, prepared for Valentina Chigliaro. Not the official website.</span>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Who made this?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">Valentina Chigliaro<small data-i="sub">Psychologist FSP · Thalwil &amp; Zürich</small></a>
+    <nav class="navlinks">
+      <a href="#areas" data-i="n1">Areas</a>
+      <a href="#about" data-i="n2">About me</a>
+      <a href="#contact" data-i="n3">Contact</a>
+      <div class="langs"><button type="button" data-lang="en">EN</button><button type="button" data-lang="it">IT</button></div>
+      <a class="btn" href="#first-session" data-i="n4">First session</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Psychologist FSP · Thalwil &amp; Zürich</span>
+        <h1 data-i="h1">Every crack holds light.</h1>
+        <p class="lead" data-i="h2">Let's turn life's fractures into pathways of resilience. Therapy in English or Italian for individuals, couples and expats, in person or online.</p>
+        <div class="ctas"><a class="btn" href="#first-session" data-i="h3">Book a first session</a><a class="btn line" href="#areas" data-i="h4">How I can help</a></div>
+        <div class="trust"><span data-i="t1">FSP licensed psychologist</span><span data-i="t2">Autogenic training</span><span>EN · IT</span></div>
+      </div>
+      <div class="portrait"><img src="https://a.storyblok.com/f/314893/2268x3024/2031155ec4/profile-image-mad-rect.png/m/720x900" alt="Valentina Chigliaro" width="720" height="900"></div>
+    </div>
+  </section>
+
+  <section id="areas" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Areas of expertise</span><h2 data-i="s1">Where I can support you</h2><p class="muted" data-i="s1b">A private, tailored space, whatever brings you here.</p></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="s2">Individual</h3><p class="muted" data-i="s3">Stress, anxiety, depression, low self-esteem and life transitions. We look at the patterns that block growth and build coping strategies that last.</p></div>
+        <div class="card"><h3 data-i="s4">Expat life</h3><p class="muted" data-i="s5">Homesickness, isolation, identity questions and cultural adjustment. Support to settle in and find a sense of belonging, wherever you are.</p></div>
+        <div class="card"><h3 data-i="s6">Couples</h3><p class="muted" data-i="s7">Frequent arguments, emotional distance, communication breakdowns. And a non-judgmental space for consensual non-monogamy: polyamory, open relationships, swinging.</p></div>
+        <div class="card"><h3 data-i="s8">Work</h3><p class="muted" data-i="s9">Work-related stress, burnout and conflicting demands. Practical strategies to regain balance between work and the rest of your life.</p></div>
+        <div class="card"><h3 data-i="s10">Autogenic training</h3><p class="muted" data-i="s11">A mind-body relaxation technique with guided exercises for breath, muscles and imagery. It can help with sleep, concentration and emotional balance.</p></div>
+        <div class="card"><h3 data-i="s12">Parenting</h3><p class="muted" data-i="s13">Pregnancy, child development and parental burnout, with a gentle parenting approach built on empathy and positive communication.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="band about pad">
+    <div class="in">
+      <div class="card">
+        <span class="eyebrow" data-i="k0">At a glance</span>
+        <ul class="quals">
+          <li data-i="k1">Practices in Thalwil and Zürich</li>
+          <li data-i="k2">In person or online</li>
+          <li data-i="k3">In English or Italian</li>
+          <li data-i="k4">Individuals, couples and families</li>
+        </ul>
+      </div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">About me</span>
+        <h2 data-i="a1">I'm Valentina Chigliaro.</h2>
+        <p data-i="a2">I was born and raised in Italy and later moved to Switzerland, where I learned to navigate the complexities of being an expat myself. I've always been able to sense and connect deeply with others, and that is what led me to psychology.</p>
+        <p data-i="a3">Three words describe how I work: patient, empathetic and non-judgmental. My goal is to guide you towards independence, confidence and resilience. Along the way, the lead role is always yours.</p>
+        <ul class="quals">
+          <li data-i="a4">Psychologist, member of the FSP</li>
+          <li data-i="a5">Dynamic clinical psychology</li>
+          <li data-i="a6">Dialectical behavioural therapy (DBT)</li>
+          <li data-i="a7">Autogenic training practitioner</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Your first session</span><h2 data-i="f1">How it works</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Choose a time</h3><p class="muted" data-i="f3">Book a first session for yourself or as a couple, in Thalwil, in Zürich or online.</p></div>
+        <div class="card"><h3 data-i="f4">We talk</h3><p class="muted" data-i="f5">You tell me what brings you here, at your own pace. Together we look at what you would like to change.</p></div>
+        <div class="card"><h3 data-i="f6">Your path</h3><p class="muted" data-i="f7">We tailor the work to you: exploring emotions, reframing thought patterns or navigating relationships.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first-session" class="band pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">First session</span>
+        <h2 data-i="b1">Available times this week</h2>
+        <p class="muted" data-i="b2">Pick a time for your first session. You can also call me on <a href="tel:+41786480338">+41 78 648 03 38</a> or write to <a href="mailto:info@valentinachigliaro.com">info@valentinachigliaro.com</a>.</p>
+      </div>
+      <div class="slots" aria-label="First session booking (demo)">
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: this booking is not sent. This is how your clients would book, and the appointment would go straight into your calendar, without leaving your website.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band alt visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Practices</span><p>Gotthardstrasse 52<br>8800 Thalwil</p><a href="https://maps.google.com/?q=Gotthardstrasse+52,+8800+Thalwil" target="_blank" rel="noopener" data-i="v1">Directions to Thalwil</a><p>Allmendstrasse 149<br>8041 Zürich</p><a href="https://maps.google.com/?q=Allmendstrasse+149,+8041+Z%C3%BCrich" target="_blank" rel="noopener" data-i="v1b">Directions to Zürich</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Opening hours</span><p data-i="v3">Mon–Fri 9:00–12:00 and 13:00–19:00<br>Sat 9:00–13:00</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Contact</span><p><a href="tel:+41786480338">+41 78 648 03 38</a><br><a href="mailto:info@valentinachigliaro.com">info@valentinachigliaro.com</a></p></div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="q00">Questions</span><h2 data-i="q0">Frequently asked questions</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">Does health insurance pay?</summary><p data-i="q2">Sessions can be partially reimbursed by supplementary insurance, depending on your policy. Otherwise they are paid directly. It's worth checking with your insurer before you start.</p></details>
+        <details><summary data-i="q3">Can we meet online?</summary><p data-i="q4">Yes. Online sessions give you flexibility of time and place.</p></details>
+        <details><summary data-i="q5">Which languages do you work in?</summary><p data-i="q6">English and Italian.</p></details>
+        <details><summary data-i="q7">Do you see couples?</summary><p data-i="q8">Yes, including people in consensually non-monogamous relationships.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© Valentina Chigliaro</span><span data-i="ft">Draft · not the official website</span></div></footer>
+
+<script>
+/* Second language: Italian. Keys = data-i. */
+const T = {
+  it: {
+    pv1: "Proposta per un nuovo sito, preparata per Valentina Chigliaro. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    sub: "Psicologa FSP · Thalwil e Zurigo", n1: "Ambiti", n2: "Chi sono", n3: "Contatti", n4: "Primo colloquio",
+    h0: "Psicologa FSP · Thalwil e Zurigo", h1: "Ogni crepa custodisce la luce.",
+    h2: "Trasformiamo le fratture della vita in percorsi di resilienza. Terapia in italiano o in inglese per persone, coppie ed expat, in studio oppure online.",
+    h3: "Prenota un primo colloquio", h4: "Come posso aiutarti", t1: "Psicologa FSP", t2: "Training autogeno",
+    s0: "Ambiti", s1: "Dove posso accompagnarti", s1b: "Uno spazio riservato e su misura, qualunque cosa ti porti qui.",
+    s2: "Percorso individuale", s3: "Stress, ansia, depressione, bassa autostima e momenti di passaggio. Guardiamo gli schemi che frenano la crescita e costruiamo strategie che durano.",
+    s4: "Vivere all'estero", s5: "Nostalgia di casa, isolamento, domande sull'identità e adattamento culturale. Un sostegno per ambientarti e sentirti a casa, ovunque tu sia.",
+    s6: "Coppia", s7: "Litigi frequenti, distanza emotiva, comunicazione che si interrompe. E uno spazio senza giudizio per la non monogamia consensuale: poliamore, relazioni aperte, swinging.",
+    s8: "Lavoro", s9: "Stress da lavoro, burnout ed esigenze in conflitto. Strategie concrete per ritrovare l'equilibrio tra lavoro e resto della vita.",
+    s10: "Training autogeno", s11: "Una tecnica di rilassamento mente-corpo con esercizi guidati su respiro, muscoli e immagini mentali. Può aiutare il sonno, la concentrazione e l'equilibrio emotivo.",
+    s12: "Genitorialità", s13: "Gravidanza, sviluppo del bambino e burnout genitoriale, con un approccio di gentle parenting fatto di empatia e comunicazione positiva.",
+    k0: "In breve", k1: "Studi a Thalwil e a Zurigo", k2: "In studio oppure online", k3: "In italiano o in inglese", k4: "Persone, coppie e famiglie",
+    a0: "Chi sono", a1: "Sono Valentina Chigliaro.",
+    a2: "Sono nata e cresciuta in Italia e poi mi sono trasferita in Svizzera, dove ho imparato in prima persona cosa significa vivere da expat. Ho sempre avuto la capacità di sentire gli altri e di entrare in profondità in relazione con loro: è questo che mi ha portata alla psicologia.",
+    a3: "Tre parole descrivono il mio modo di lavorare: paziente, empatica e senza giudizio. Il mio obiettivo è accompagnarti verso autonomia, fiducia e resilienza. Lungo la strada, il ruolo principale è sempre il tuo.",
+    a4: "Psicologa, membro della FSP", a5: "Psicologia clinica dinamica", a6: "Terapia dialettico-comportamentale (DBT)", a7: "Operatrice di training autogeno",
+    f0: "Il primo colloquio", f1: "Come funziona", f2: "Scegli un orario", f3: "Prenota un primo colloquio individuale o di coppia, a Thalwil, a Zurigo oppure online.",
+    f4: "Parliamo", f5: "Mi racconti cosa ti porta qui, con i tuoi tempi. Insieme guardiamo cosa vorresti cambiare.",
+    f6: "Il tuo percorso", f7: "Adattiamo il lavoro a te: esplorare le emozioni, rileggere gli schemi di pensiero, affrontare le relazioni.",
+    b0: "Primo colloquio", b1: "Orari liberi questa settimana",
+    b2: "Scegli un orario per il primo colloquio. Puoi anche chiamarmi al <a href=\"tel:+41786480338\">+41 78 648 03 38</a> o scrivermi a <a href=\"mailto:info@valentinachigliaro.com\">info@valentinachigliaro.com</a>.",
+    b3: "Demo: questa prenotazione non viene inviata. È così che prenoterebbero i tuoi pazienti, e l'appuntamento finirebbe direttamente nel tuo calendario, senza uscire dal tuo sito.",
+    v0: "Studi", v1: "Indicazioni per Thalwil", v1b: "Indicazioni per Zurigo", v2: "Orari", v3: "Lun–Ven 9–12 e 13–19<br>Sab 9–13", v4: "Contatti",
+    q00: "Domande", q0: "Domande frequenti",
+    q1: "La cassa malati rimborsa?", q2: "Le sedute possono essere rimborsate in parte dall'assicurazione complementare, a seconda della polizza. Altrimenti si pagano direttamente. Conviene chiedere alla propria cassa prima di iniziare.",
+    q3: "Possiamo vederci online?", q4: "Sì. Le sedute online ti lasciano libertà di orario e di luogo.",
+    q5: "In che lingua lavori?", q6: "In italiano e in inglese.",
+    q7: "Segui anche le coppie?", q8: "Sì, anche persone in relazioni non monogame consensuali.",
+    ft: "Bozza · non è il sito ufficiale"
+  }
+};
+const DAYS = { en: ["Mon", "Tue", "Wed", "Thu", "Fri"], it: ["Lun", "Mar", "Mer", "Gio", "Ven"] };
+const DN = { en: {Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday"}, it: {Lun:"lunedì",Mar:"martedì",Mer:"mercoledì",Gio:"giovedì",Ven:"venerdì"} };
+const OK = { en: (d, t) => `Thank you! Your first session on ${DN.en[d]} at ${t} is booked. A confirmation is on its way by email.`,
+             it: (d, t) => `Grazie! Il tuo primo colloquio di ${DN.it[d]} alle ${t} è prenotato. Riceverai subito una conferma per email.` };
+const HOURS = ["09:00", "10:30", "13:00", "15:30", "17:30"];
+const BASE = document.documentElement.lang;
+let lang = BASE;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>

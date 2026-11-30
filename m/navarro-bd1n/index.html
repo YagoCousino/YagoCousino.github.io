@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Laura Navarro · Psicóloga FSP en Zúrich</title>
+<meta name="description" content="Propuesta de web preparada para Laura Navarro. No es su web oficial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Tipografía: una pareja por persona (ver docs/webs-regalo.md). -->
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens: cambiar solo esto (y las fuentes) para dar identidad a cada web. */
+  :root {
+    --bg: #f7f3f0;        /* fondo */
+    --surface: #ffffff;   /* tarjetas */
+    --ink: #1f2a29;       /* texto */
+    --muted: #566664;     /* texto secundario */
+    --line: #dbe5e3;      /* bordes */
+    --brand: #8c4a3c;     /* color principal (su color si lo tiene) */
+    --brand-ink: #ffffff; /* texto sobre --brand */
+    --soft: #f0e2dc;      /* tinte suave de --brand */
+    --display: "Lora", Georgia, serif;
+    --body: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 var(--body); }
+  img { max-width: 100%; display: block; }
+  a { color: var(--brand); }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.12; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(38px, 6.4vw, 64px); letter-spacing: -0.015em; }
+  h2 { font-size: clamp(28px, 4vw, 38px); }
+  h3 { font-size: 20px; }
+  p { margin: 0; }
+  .pad { padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+  .in { max-width: 1080px; margin: 0 auto; }
+  .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); }
+  .muted { color: var(--muted); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font: 600 16px var(--body); padding: 14px 24px; border-radius: 999px; background: var(--brand); color: var(--brand-ink); border: 0; cursor: pointer; }
+  .btn.line { background: transparent; color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
+  :focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+
+  /* Aviso de propuesta: siempre visible. */
+  .preview { position: sticky; top: 0; z-index: 20; background: #1d1d1b; color: #f4f1ea; font-size: 13px; line-height: 1.4; padding-block: 9px; }
+  .preview .in { display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: center; align-items: center; text-align: center; }
+  .preview a { color: #f4f1ea; font-weight: 600; }
+
+  header.nav { padding-block: 18px; }
+  header.nav .in { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .logo { font-family: var(--display); font-size: 22px; font-weight: 600; text-decoration: none; color: var(--ink); }
+  .logo small { display: block; font: 500 13px var(--body); color: var(--muted); }
+  .navlinks { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 15px; }
+  .navlinks a:not(.btn) { color: var(--ink); text-decoration: none; }
+  .langs { display: flex; gap: 2px; }
+  .langs button { font: 600 13px var(--body); border: 0; background: transparent; color: var(--muted); padding: 4px 8px; border-radius: 8px; cursor: pointer; }
+  .langs button[aria-pressed="true"] { background: var(--soft); color: var(--brand); }
+
+  .hero { padding-block: 40px 72px; }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+  .hero .copy { display: grid; gap: 22px; }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 32em; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+  .trust { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trust span { font-size: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: var(--radius); overflow: hidden; background: var(--soft); display: grid; place-items: center; max-width: 100%; }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .portrait .mono { font-family: var(--display); font-size: 96px; color: var(--brand); }
+
+  section.band { padding-block: 72px; }
+  section.band.alt { background: var(--surface); }
+  .head { display: grid; gap: 10px; margin-bottom: 36px; max-width: 40em; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+  .alt .card { background: var(--bg); }
+  .price { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; margin-top: 6px; font-size: 15px; }
+  .price b { color: var(--brand); }
+
+  .about .in { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 48px; align-items: start; }
+  .about .text { display: grid; gap: 16px; }
+  .quals { display: grid; gap: 8px; padding: 0; margin: 4px 0 0; list-style: none; font-size: 15px; }
+  .quals li { padding-left: 22px; position: relative; }
+  .quals li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: var(--brand); }
+
+  .steps { counter-reset: s; }
+  .steps .card::before { counter-increment: s; content: counter(s); font-family: var(--display); font-size: 32px; color: var(--brand); }
+
+  /* Reserva de demostración: enseña lo que haría el asistente. No envía nada. */
+  .booking { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  .slots { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: grid; gap: 14px; }
+  .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .day { display: grid; gap: 6px; text-align: center; font-size: 13px; }
+  .day b { font-size: 14px; }
+  .slot { font: 500 14px var(--body); padding: 8px 0; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+  .slot[aria-pressed="true"] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .slot:disabled { opacity: .35; cursor: default; text-decoration: line-through; }
+  .confirm { border-radius: 12px; background: var(--soft); padding: 14px 16px; font-size: 15px; }
+  .demo-note { font-size: 13px; color: var(--muted); }
+
+  .visit .in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .faq { display: grid; gap: 10px; max-width: 760px; }
+  details { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p { margin-top: 10px; color: var(--muted); }
+
+  footer { padding-block: 40px 56px; font-size: 14px; color: var(--muted); }
+  footer .in { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+
+  @media (max-width: 820px) {
+    .hero .in, .about .in, .booking { grid-template-columns: 1fr; }
+    .portrait { max-width: 360px; }
+    .grid3, .visit .in { grid-template-columns: 1fr; }
+    .navlinks a:not(.btn) { display: none; }
+    section.band { padding-block: 56px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview pad" role="note">
+  <div class="in">
+    <span data-i="pv1">Propuesta de web preparada para Laura Navarro. No es su web oficial.</span>
+    <a href="https://yagocousino.github.io/#es" target="_blank" rel="noopener" data-i="pv2">¿Quién la ha hecho?</a>
+  </div>
+</div>
+
+<header class="nav pad">
+  <div class="in">
+    <a class="logo" href="#top">Laura Navarro<small data-i="sub">Psicóloga FSP · Zúrich</small></a>
+    <nav class="navlinks">
+      <a href="#servicios" data-i="n1">Servicios</a>
+      <a href="#sobre-mi" data-i="n2">Sobre mí</a>
+      <a href="#contacto" data-i="n3">Contacto</a>
+      <div class="langs"><button type="button" data-lang="es">ES</button><button type="button" data-lang="de">DE</button></div>
+      <a class="btn" href="#consulta" data-i="n4">Consulta inicial</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero pad">
+    <div class="in">
+      <div class="copy">
+        <span class="eyebrow" data-i="h0">Psicología en Zúrich, en español o catalán</span>
+        <h1 data-i="h1">Terapia en tu lengua materna, aquí en Zúrich.</h1>
+        <p class="lead" data-i="h2">Un espacio para escucharte, comprenderte y apoyarte. Acompaño a adultos, niños, adolescentes y familias, en consulta o en línea.</p>
+        <div class="ctas"><a class="btn" href="#consulta" data-i="h3">Reserva tu consulta inicial</a><a class="btn line" href="#servicios" data-i="h4">Ver servicios</a></div>
+        <div class="trust"><span data-i="t1">Psicóloga FSP</span><span data-i="t2">Título reconocido por PsyKo</span><span>ES · CA</span></div>
+      </div>
+      <div class="portrait"><img src="https://static.wixstatic.com/media/d2f56f_cc0cc01fb3e14df6be162efa308c021e~mv2.jpg/v1/fill/w_720,h_900,al_c,q_80,usm_0.66_1.00_0.01,enc_auto/Laura%20psico1_edited.jpg" alt="Laura Navarro" width="720" height="900"></div>
+    </div>
+  </section>
+
+  <section id="servicios" class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="s0">Servicios</span><h2 data-i="s1">¿En qué te puedo ayudar?</h2><p class="muted" data-i="s1b">Sesiones de 55 minutos, en la consulta o en línea.</p></div>
+      <div class="grid3">
+        <div class="card"><h3 data-i="s2">Terapia para adultos</h3><p class="muted" data-i="s3">Gestión emocional, ansiedad o tristeza, autoestima e identidad, transiciones de vida como una migración o un divorcio, comunicación, límites y asertividad.</p><div class="price"><span data-i="p1">Presencial · 55 min</span><b>CHF 130</b></div><div class="price"><span data-i="p2">En línea · 55 min</span><b>CHF 120</b></div></div>
+        <div class="card"><h3 data-i="s4">Terapia infanto-juvenil</h3><p class="muted" data-i="s5">Gestión emocional, autoestima, miedos, celos, problemas de comportamiento y dificultades en el colegio. A través del juego, la conversación y la expresión creativa, y siempre con la familia.</p><div class="price"><span data-i="p3">Presencial · 55 min</span><b>CHF 130</b></div><div class="price"><span data-i="p4">En línea · 55 min</span><b>CHF 120</b></div></div>
+        <div class="card"><h3 data-i="s6">Asesoramiento a padres</h3><p class="muted" data-i="s7">Límites, rabietas, vínculo afectivo, hábitos, peleas entre hermanos y tiempo frente a la pantalla. No se trata de ser perfectos, sino de sentirte más acompañado en tu papel.</p><div class="price"><span data-i="p5">Presencial · 55 min</span><b>CHF 130</b></div><div class="price"><span data-i="p6">En línea · 55 min</span><b>CHF 120</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sobre-mi" class="band about pad">
+    <div class="in">
+      <div class="card">
+        <span class="eyebrow" data-i="k0">En breve</span>
+        <ul class="quals">
+          <li data-i="k1">Terapia en español o en catalán</li>
+          <li data-i="k2">Consulta en Stampfenbachstrasse 123, Zúrich</li>
+          <li data-i="k3">Presencial o en línea, 55 minutos</li>
+          <li data-i="k4">Primera llamada de 15 minutos, gratuita y sin compromiso</li>
+        </ul>
+      </div>
+      <div class="text">
+        <span class="eyebrow" data-i="a0">Sobre mí</span>
+        <h2 data-i="a1">Me llamo Laura Navarro.</h2>
+        <p data-i="a2">Soy de Barcelona, donde me formé como psicóloga clínica y empecé a ejercer en 2018. Los primeros cinco años me centré en la salud mental de niños y adolescentes; en los últimos tres trabajo también con adultos.</p>
+        <p data-i="a3">Combino herramientas cognitivo-conductuales, humanistas y sistémicas, porque no existe un único camino: cada proceso es distinto. Para mí lo esencial es el vínculo, un espacio donde te sientas seguro, escuchado y validado. Ahí empieza el cambio.</p>
+        <ul class="quals">
+          <li data-i="a4">Miembro de la Federación de Psicólogos en Suiza (FSP)</li>
+          <li data-i="a5">Título reconocido por el Comité Suizo de Profesionales de la Psicología (PsyKo)</li>
+          <li data-i="a6">Psicóloga clínica formada en Barcelona, en ejercicio desde 2018</li>
+          <li data-i="a7">Enfoque integrador: cognitivo-conductual, humanista y sistémico</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="f0">Cómo empezar</span><h2 data-i="f1">Así funciona</h2></div>
+      <div class="grid3 steps">
+        <div class="card"><h3 data-i="f2">Consulta inicial gratuita</h3><p class="muted" data-i="f3">15 minutos para conocernos: me cuentas qué tienes en mente y vemos si soy la persona adecuada.</p></div>
+        <div class="card"><h3 data-i="f4">Primera sesión</h3><p class="muted" data-i="f5">55 minutos, en la consulta de Stampfenbachstrasse o en línea, como te venga mejor.</p></div>
+        <div class="card"><h3 data-i="f6">A tu ritmo</h3><p class="muted" data-i="f7">No necesitas tenerlo todo resuelto para empezar. Dar el paso ya es una señal de fortaleza.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="consulta" class="band pad">
+    <div class="in booking">
+      <div class="head" style="margin:0">
+        <span class="eyebrow" data-i="b0">Consulta inicial</span>
+        <h2 data-i="b1">Reserva tu primera consulta</h2>
+        <p class="muted" data-i="b2">Elige una hora para la consulta inicial: 15 minutos, gratis y sin compromiso. Si lo prefieres, llámame al <a href="tel:+41772160559">+41 77 216 05 59</a>.</p>
+      </div>
+      <div class="slots" aria-label="Reserva de la consulta inicial (demo)">
+        <div class="days" id="days"></div>
+        <div class="confirm" id="confirm" hidden></div>
+        <p class="demo-note" data-i="b3">Demo: esta reserva no se envía. Así reservarían tus pacientes, y la cita llegaría directamente a tu calendario.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="band alt visit pad">
+    <div class="in">
+      <div class="card"><span class="eyebrow" data-i="v0">Consulta</span><p>Stampfenbachstrasse 123<br>Zürich</p><a href="https://maps.google.com/?q=Stampfenbachstrasse+123,+Z%C3%BCrich" target="_blank" rel="noopener" data-i="v1">Cómo llegar</a></div>
+      <div class="card"><span class="eyebrow" data-i="v2">Sesiones</span><p data-i="v3">Presencial o en línea<br>55 minutos</p></div>
+      <div class="card"><span class="eyebrow" data-i="v4">Contacto</span><p><a href="tel:+41772160559">+41 77 216 05 59</a><br><a href="mailto:laura.psycho@outlook.com">laura.psycho@outlook.com</a></p></div>
+    </div>
+  </section>
+
+  <section class="band pad">
+    <div class="in">
+      <div class="head"><span class="eyebrow" data-i="q00">Preguntas</span><h2 data-i="q0">Preguntas frecuentes</h2></div>
+      <div class="faq">
+        <details><summary data-i="q1">¿Lo cubre el seguro médico?</summary><p data-i="q2">El seguro básico no cubre estas sesiones. Es posible que tu seguro complementario sí: consulta las condiciones de tu póliza con tu aseguradora.</p></details>
+        <details><summary data-i="q3">¿Cuánto cuesta la consulta inicial?</summary><p data-i="q4">Nada. Son 15 minutos gratuitos y sin compromiso, para conocernos.</p></details>
+        <details><summary data-i="q5">¿Puedo hacer la terapia en línea?</summary><p data-i="q6">Sí. La sesión en línea dura 55 minutos, igual que la presencial, y cuesta 120 CHF.</p></details>
+        <details><summary data-i="q7">¿En qué idioma son las sesiones?</summary><p data-i="q8">En español o en catalán.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pad"><div class="in"><span>© Laura Navarro</span><span data-i="ft">Borrador · no es la web oficial</span></div></footer>
+
+<script>
+/* Segunda lengua: alemán. Claves = data-i. */
+const T = {
+  de: {
+    pv1: "Vorschlag für eine neue Website, vorbereitet für Laura Navarro. Nicht die offizielle Website.", pv2: "Wer hat das gemacht?",
+    sub: "Psychologin FSP · Zürich", n1: "Angebot", n2: "Über mich", n3: "Kontakt", n4: "Erstgespräch",
+    h0: "Psychologie in Zürich, auf Spanisch oder Katalanisch", h1: "Therapie in Ihrer Muttersprache, hier in Zürich.",
+    h2: "Ein Raum, in dem Sie gehört, verstanden und unterstützt werden. Ich begleite Erwachsene, Kinder, Jugendliche und Familien, in der Praxis oder online.",
+    h3: "Erstgespräch buchen", h4: "Angebot ansehen", t1: "Psychologin FSP", t2: "Von der PsyKo anerkannter Abschluss",
+    s0: "Angebot", s1: "Wobei ich begleite", s1b: "Sitzungen von 55 Minuten, in der Praxis oder online.",
+    s2: "Therapie für Erwachsene", s3: "Umgang mit Gefühlen, Angst oder Traurigkeit, Selbstwert und Identität, Lebensübergänge wie Migration oder Scheidung, Kommunikation, Grenzen und Selbstbehauptung.",
+    s4: "Kinder und Jugendliche", s5: "Umgang mit Gefühlen, Selbstwert, Ängste, Eifersucht, Verhaltensprobleme und Schwierigkeiten in der Schule. Mit Spiel, Gespräch und kreativem Ausdruck, und immer gemeinsam mit der Familie.",
+    s6: "Elternberatung", s7: "Grenzen, Wutanfälle, Bindung, Gewohnheiten, Streit unter Geschwistern und Bildschirmzeit. Es geht nicht darum, perfekt zu sein, sondern sich in der Elternrolle begleitet zu fühlen.",
+    p1: "Vor Ort · 55 Min.", p2: "Online · 55 Min.", p3: "Vor Ort · 55 Min.", p4: "Online · 55 Min.", p5: "Vor Ort · 55 Min.", p6: "Online · 55 Min.",
+    k0: "Auf einen Blick", k1: "Therapie auf Spanisch oder Katalanisch", k2: "Praxis an der Stampfenbachstrasse 123, Zürich", k3: "Vor Ort oder online, 55 Minuten", k4: "Erstes Gespräch von 15 Minuten, kostenlos und unverbindlich",
+    a0: "Über mich", a1: "Ich heisse Laura Navarro.",
+    a2: "Ich komme aus Barcelona, wo ich meine Ausbildung zur klinischen Psychologin gemacht und 2018 zu praktizieren begonnen habe. In den ersten fünf Jahren lag mein Schwerpunkt auf der psychischen Gesundheit von Kindern und Jugendlichen; seit drei Jahren arbeite ich auch mit Erwachsenen.",
+    a3: "Ich verbinde kognitiv-verhaltenstherapeutische, humanistische und systemische Ansätze, denn es gibt nicht nur einen Weg: Jeder Prozess ist anders. Am wichtigsten ist mir die therapeutische Beziehung, ein Raum, in dem Sie sich sicher, gehört und angenommen fühlen. Dort beginnt Veränderung.",
+    a4: "Mitglied der Föderation der Schweizer Psycholog:innen (FSP)", a5: "Abschluss anerkannt von der Psychologieberufekommission (PsyKo)",
+    a6: "Klinische Psychologin, ausgebildet in Barcelona, tätig seit 2018", a7: "Integrativer Ansatz: kognitiv-verhaltenstherapeutisch, humanistisch und systemisch",
+    f0: "Der Anfang", f1: "So läuft es ab", f2: "Kostenloses Erstgespräch", f3: "15 Minuten zum Kennenlernen: Sie erzählen, was Sie beschäftigt, und wir schauen, ob ich die richtige Person bin.",
+    f4: "Erste Sitzung", f5: "55 Minuten, in der Praxis an der Stampfenbachstrasse oder online, wie es für Sie besser passt.",
+    f6: "In Ihrem Tempo", f7: "Sie müssen nicht alles gelöst haben, um anzufangen. Den Schritt zu machen, ist schon ein Zeichen von Stärke.",
+    b0: "Erstgespräch", b1: "Buchen Sie Ihr Erstgespräch",
+    b2: "Wählen Sie eine Zeit für das Erstgespräch: 15 Minuten, kostenlos und unverbindlich. Oder rufen Sie mich an: <a href=\"tel:+41772160559\">+41 77 216 05 59</a>.",
+    b3: "Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.",
+    v0: "Praxis", v1: "Route planen", v2: "Sitzungen", v3: "Vor Ort oder online<br>55 Minuten", v4: "Kontakt",
+    q00: "Fragen", q0: "Häufige Fragen",
+    q1: "Bezahlt die Krankenkasse?", q2: "Die Grundversicherung übernimmt diese Sitzungen nicht. Ihre Zusatzversicherung vielleicht schon: Fragen Sie bei Ihrer Versicherung nach den Bedingungen Ihrer Police.",
+    q3: "Was kostet das Erstgespräch?", q4: "Nichts. Es sind 15 kostenlose und unverbindliche Minuten zum Kennenlernen.",
+    q5: "Ist eine Therapie online möglich?", q6: "Ja. Eine Online-Sitzung dauert wie vor Ort 55 Minuten und kostet CHF 120.",
+    q7: "In welcher Sprache finden die Sitzungen statt?", q8: "Auf Spanisch oder Katalanisch.",
+    ft: "Entwurf · nicht die offizielle Website"
+  }
+};
+const DAYS = { es: ["Lun", "Mar", "Mié", "Jue", "Vie"], de: ["Mo", "Di", "Mi", "Do", "Fr"] };
+const DN = { es: {Lun:"lunes",Mar:"martes","Mié":"miércoles",Jue:"jueves",Vie:"viernes"}, de: {Mo:"Montag",Di:"Dienstag",Mi:"Mittwoch",Do:"Donnerstag",Fr:"Freitag"} };
+const OK = { es: (d, t) => `¡Gracias! Tu consulta inicial del ${DN.es[d]} a las ${t} está reservada. Recibirás enseguida una confirmación por email.`,
+             de: (d, t) => `Danke! Ihr Erstgespräch am ${DN.de[d]} um ${t} ist reserviert. Sie erhalten gleich eine Bestätigung per E-Mail.` };
+const HOURS = ["09:00", "11:00", "14:00", "16:30", "18:00"];
+const BASE = document.documentElement.lang;
+let lang = BASE;
+const nodes = [...document.querySelectorAll("[data-i]")];
+nodes.forEach(n => n.dataset.base = n.innerHTML);
+
+function renderSlots() {
+  const days = document.getElementById("days"); days.innerHTML = "";
+  DAYS[lang].forEach((d, di) => {
+    const col = document.createElement("div"); col.className = "day"; col.innerHTML = `<b>${d}</b>`;
+    HOURS.forEach((h, hi) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "slot"; b.textContent = h;
+      b.disabled = (di * 3 + hi * 7) % 5 === 0; b.setAttribute("aria-pressed", "false");
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".slot").forEach(s => s.setAttribute("aria-pressed", "false"));
+        b.setAttribute("aria-pressed", "true");
+        const c = document.getElementById("confirm"); c.hidden = false; c.textContent = OK[lang](d, h);
+      });
+      col.appendChild(b);
+    });
+    days.appendChild(col);
+  });
+  document.getElementById("confirm").hidden = true;
+}
+function setLang(l) {
+  lang = (l === BASE || T[l]) ? l : BASE;
+  document.documentElement.lang = lang;
+  nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+  renderSlots();
+}
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang(BASE);
+</script>
+</body>
+</html>
