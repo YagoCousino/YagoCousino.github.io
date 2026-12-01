@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<title>Lenia in action</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: header, then a stage with the client's phone, Marta's phone and a scene panel, then a timeline bar and three notes. */
+:root{
+  --bg:#ECEFEA; --panel:#F7F8F5; --ink:#16201B; --muted:#58635C; --line:#D3D9D1;
+  --accent:#2C6A4D; --accent-soft:#DAE8DF; --warm:#C9762F;
+  --font-d:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-b:"Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101512; --panel:#18201B; --ink:#E5EBE6; --muted:#98A49C; --line:#2A342E;
+  --accent:#7FC49F; --accent-soft:#1E3328; --warm:#E3A162; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101512; --panel:#18201B; --ink:#E5EBE6; --muted:#98A49C; --line:#2A342E;
+  --accent:#7FC49F; --accent-soft:#1E3328; --warm:#E3A162; color-scheme:dark}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-block:40px 64px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:36px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600}
+h1{font-family:var(--font-d);font-weight:700;font-size:clamp(32px,5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 12px;text-wrap:balance;max-width:16ch}
+.lede{color:var(--muted);max-width:62ch;margin:0;font-size:16px}
+
+.stage{display:grid;grid-template-columns:304px 304px minmax(0,1fr);gap:32px;align-items:start}
+.col{display:flex;flex-direction:column;gap:10px;align-items:center;min-width:0}
+.plabel{font-size:12.5px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.plabel b{color:var(--ink);font-weight:600}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:18px;min-width:0;align-self:stretch}
+.snum{font-family:var(--font-d);font-size:13px;color:var(--accent);font-weight:700;letter-spacing:.04em}
+.stitle{font-family:var(--font-d);font-weight:700;font-size:26px;line-height:1.1;margin:4px 0 8px;text-wrap:balance}
+.sdesc{margin:0;color:var(--muted);min-height:6.2em}
+.slist{display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:12px}
+.slist button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:10px;font-size:14px;color:var(--muted)}
+.slist button span{font-variant-numeric:tabular-nums;font-size:12px;width:16px}
+.slist button:hover{background:var(--accent-soft);color:var(--ink)}
+.slist button.on{background:var(--accent-soft);color:var(--ink);font-weight:500}
+.slist button:focus-visible,.ctl:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.bar{display:flex;align-items:center;gap:14px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px 10px 10px}
+.ctl{all:unset;cursor:pointer;height:38px;min-width:38px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600}
+.play{background:var(--ink);color:var(--bg);width:38px}
+.play svg{width:16px;height:16px}
+.speed{border:1px solid var(--line);padding:0 12px;color:var(--ink);font-variant-numeric:tabular-nums}
+.track{position:relative;flex:1;min-width:0;height:38px;display:flex;align-items:center}
+.ticks{position:absolute;inset:0;pointer-events:none}
+.ticks i{position:absolute;top:8px;width:2px;height:6px;border-radius:2px;background:var(--muted);opacity:.5}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.time{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.note h3{font-family:var(--font-d);font-size:18px;margin:0 0 6px;font-weight:700}
+.note p{margin:0;color:var(--muted);font-size:14.5px}
+.notes-h{font-family:var(--font-d);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 -16px}
+
+/* ---------- Phone (fixed device look in both themes) ---------- */
+.phone{width:304px;height:640px;border-radius:54px;background:#0C0D0C;padding:11px;box-shadow:0 0 0 1px #2B2E2B inset,0 30px 60px -30px rgba(10,20,14,.45);flex-shrink:0}
+.screen{position:relative;width:100%;height:100%;border-radius:43px;overflow:hidden;display:flex;flex-direction:column;font-family:var(--font-b);color:#16201B;color-scheme:light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:92px;height:27px;border-radius:20px;background:#000;z-index:6}
+.sbar{height:46px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:6px 26px 0 30px;font-size:14px;font-weight:600}
+.sbar svg{height:11px}
+.home{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:110px;height:4px;border-radius:4px;background:#16201B;z-index:6}
+
+.pro .screen{background:#F4F6F2}
+.cli .screen{background:#EAE4DA}
+.ahead{display:flex;align-items:center;gap:9px;padding:6px 14px 10px;border-bottom:1px solid rgba(22,32,27,.08);flex-shrink:0}
+.pro .ahead{background:#F4F6F2}
+.cli .ahead{background:#F7F5F1}
+.av{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0}
+.av.lenia{background:#2C6A4D;color:#fff}
+.av.lenia svg{width:17px;height:17px}
+.av.person{background:#CFD9D2;color:#2C4A3A}
+.hname{font-weight:600;font-size:14.5px;line-height:1.2}
+.hsub{font-size:11.5px;color:#68736B}
+.back{font-size:22px;color:#2C6A4D;margin-right:-2px;line-height:1}
+
+.chat{flex:1;overflow:hidden;display:flex;flex-direction:column;gap:7px;padding:12px 12px 14px}
+.chat > :first-child{margin-top:auto}
+.b{max-width:84%;padding:8px 11px;border-radius:17px;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.pro .b.in{background:#fff;border:1px solid #E1E5DF;border-bottom-left-radius:6px;align-self:flex-start}
+.pro .b.out{background:#16201B;color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.pro .b.warn{background:#FBEEDF;border-color:#F0D3B2}
+.cli .b.in{background:#fff;border-top-left-radius:6px;align-self:flex-start}
+.cli .b.out{background:#D7F2C8;border-top-right-radius:6px;align-self:flex-end}
+.tag{align-self:flex-end;font-size:10.5px;color:#2C6A4D;margin:-3px 4px 2px;display:flex;align-items:center;gap:4px;font-weight:500}
+.tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#2C6A4D}
+.enter{animation:pop .28s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.typing{display:flex;gap:4px;padding:11px 13px}
+.typing i{width:6px;height:6px;border-radius:50%;background:#9AA59D;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+.day{align-self:center;font-size:11px;color:#68736B;background:rgba(255,255,255,.7);padding:3px 10px;border-radius:999px;margin:4px 0}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-self:flex-start;max-width:92%}
+.chip{border:1px solid #BFD0C4;border-radius:999px;padding:5px 11px;font-size:12px;color:#2C6A4D;background:#fff;transition:background .2s,color .2s}
+.chip.picked{background:#2C6A4D;color:#fff;border-color:#2C6A4D}
+.chips.done .chip:not(.picked){opacity:.45}
+.mention{display:inline-block;background:#DAE8DF;color:#22553D;border-radius:999px;padding:0 7px;font-weight:500;font-size:12px}
+.card{margin-top:8px;border:1px solid #E1E5DF;border-radius:12px;padding:8px 10px;background:#F6F8F4;font-size:12px;line-height:1.4}
+.conn{display:flex;align-items:center;gap:8px;padding:4px 0}
+.conn + .conn{border-top:1px solid #E5E9E3}
+.conn .s{margin-left:auto;font-size:11px;color:#68736B}
+.conn .s.ok{color:#2C6A4D;font-weight:600}
+.ok{color:#2C6A4D;font-weight:600}
+.invite{display:flex;gap:10px;align-items:center}
+.cal{width:38px;flex-shrink:0;border-radius:9px;overflow:hidden;text-align:center;background:#fff;border:1px solid #E1E5DF}
+.cal span{display:block;background:#D8473A;color:#fff;font-size:9px;font-weight:600;padding:1px 0}
+.cal b{display:block;font-size:17px;padding:1px 0 2px}
+.row{display:flex;justify-content:space-between;padding:2px 0;font-variant-numeric:tabular-nums}
+.row.tot{border-top:1px solid #E1E5DF;margin-top:3px;padding-top:4px;font-weight:600}
+.saved{font-family:var(--font-d);font-size:30px;font-weight:700;color:#2C6A4D;line-height:1.05;margin:2px 0 4px}
+.voice{display:flex;align-items:center;gap:2px;height:20px;margin-bottom:5px}
+.voice i{width:3px;border-radius:2px;background:rgba(255,255,255,.75)}
+.voice em{font-style:normal;font-size:11px;opacity:.7;margin-left:6px}
+.transcript{font-size:12.5px;opacity:.88}
+
+.composer{flex-shrink:0;padding:8px 12px 22px;display:flex;gap:8px;align-items:center}
+.pro .composer{background:#F4F6F2}
+.cli .composer{background:#F7F5F1}
+.field{flex:1;min-width:0;background:#fff;border:1px solid #DDE2DB;border-radius:20px;padding:8px 13px;font-size:12.5px;color:#8A948D;min-height:34px;box-sizing:border-box;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.field.live{color:#16201B;white-space:normal}
+.field .caret{display:inline-block;width:1.5px;height:13px;background:#2C6A4D;vertical-align:-2px;margin-left:1px;animation:blink .9s infinite}
+.field.rec{color:#B4382C;font-weight:500}
+.field.rec::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#D8473A;margin-right:7px;animation:blink 1s infinite}
+.mic{width:34px;height:34px;border-radius:50%;background:#2C6A4D;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mic svg{width:16px;height:16px}
+.cli .mic{background:#3D8B5F}
+
+.banner{position:absolute;top:48px;left:9px;right:9px;z-index:5;background:rgba(250,251,249,.97);border-radius:20px;padding:10px 12px;display:flex;gap:9px;align-items:flex-start;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,.8,.2,1);font-size:12.5px;line-height:1.35}
+.banner.show{transform:none}
+.banner .av{width:26px;height:26px}
+.banner .av svg{width:14px;height:14px}
+.banner b{display:block;font-size:12px}
+.banner small{color:#68736B;font-size:11px;margin-left:auto}
+.overlay{position:absolute;inset:0;z-index:4;background:rgba(234,228,218,.9);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;font-size:13.5px;color:#4F5B53;opacity:0;pointer-events:none;transition:opacity .4s}
+.overlay.show{opacity:1}
+
+@media (max-width:1060px){
+  .stage{grid-template-columns:304px 304px;justify-content:center}
+  .panel{grid-column:1 / -1}
+  .sdesc{min-height:0}
+}
+@media (max-width:700px){
+  .stage{grid-template-columns:minmax(0,1fr)}
+  .col.pro-col{order:-1}
+  .panel{order:-2}
+  .notes{grid-template-columns:minmax(0,1fr)}
+  .bar{border-radius:20px;flex-wrap:wrap}
+  .track{flex-basis:100%;order:3}
+}
+/* ---------- After: what stays underneath ---------- */
+.hbtn{margin-left:auto;width:30px;height:30px;border-radius:50%;background:#E3EAE4;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hbtn svg{width:16px;height:16px}
+.after{display:flex;flex-direction:column;gap:28px;border-top:1px solid var(--line);padding-top:44px}
+.after h2{font-family:var(--font-d);font-weight:700;font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:8px 0 10px;text-wrap:balance;max-width:20ch}
+.flow{display:flex;align-items:stretch;gap:14px;flex-wrap:wrap}
+.flow .fbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1;min-width:0}
+.flow .fbox.out{flex:2;border-color:var(--accent);background:var(--accent-soft)}
+.flow .flab{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.flow .fstats{display:flex;flex-wrap:wrap;gap:6px 18px}
+.flow .fstats span{font-size:14px;color:var(--muted)}
+.flow .fstats b{font-family:var(--font-d);font-size:24px;color:var(--ink);font-weight:700;margin-right:5px;font-variant-numeric:tabular-nums}
+.flow .farrow{display:flex;align-items:center;color:var(--accent);font-size:26px;font-weight:700}
+
+.afgrid{display:grid;grid-template-columns:minmax(0,1fr) 304px;gap:32px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+.blk{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.blk.wide{grid-column:1 / -1}
+.bh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bh h3{font-family:var(--font-d);font-size:18px;margin:0;font-weight:700}
+.bh small{color:var(--muted);font-size:13px}
+.bh .bk{margin-left:auto;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
+
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pc{all:unset;box-sizing:border-box;cursor:pointer;border:1px solid var(--line);border-radius:14px;padding:11px;display:flex;flex-direction:column;gap:6px;background:var(--bg);min-width:0;transition:border-color .15s,background .15s}
+.pc:hover{border-color:var(--accent)}
+.pc.on{border-color:var(--accent);background:var(--accent-soft)}
+.pc:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pc .top{display:flex;align-items:center;gap:8px;min-width:0}
+.pc .ini{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11.5px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pc.on .ini{background:var(--accent);color:var(--bg)}
+.pc .nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .ln{font-size:12.5px;color:var(--muted);line-height:1.35}
+.st{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.03em;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);align-self:flex-start}
+.st.new{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+.st.care{background:color-mix(in srgb,var(--warm) 20%,transparent);color:var(--warm)}
+.st.lead{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+
+.week{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px;font-size:11.5px}
+.week .dh{text-align:center;color:var(--muted);font-weight:600;padding-bottom:4px}
+.week .dh b{display:block;font-family:var(--font-d);font-size:16px;color:var(--ink)}
+.week .hrs{position:relative;height:200px}
+.week .hrs span{position:absolute;right:4px;color:var(--muted);font-size:10px;transform:translateY(-50%)}
+.week .dcol{position:relative;height:200px;border-radius:8px;background:var(--bg);overflow:hidden}
+.week .off{position:absolute;left:0;right:0;background:repeating-linear-gradient(135deg,transparent 0 5px,color-mix(in srgb,var(--muted) 14%,transparent) 5px 6px)}
+.ev{position:absolute;left:3px;right:3px;border-radius:5px;background:var(--accent);color:var(--bg);padding:1px 5px;font-size:10.5px;line-height:1.25;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:500}
+.ev.care{background:var(--warm)}
+.ev.ghost{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+.inv{display:flex;flex-direction:column}
+.inv .r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:13.5px;font-variant-numeric:tabular-nums}
+.inv .r:last-child{border-bottom:0}
+.inv .r span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inv .r small{color:var(--muted);font-size:12px;margin-left:6px}
+.inv .tot{font-weight:600}
+.next{font-size:12.5px;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:9px 11px}
+.next b{color:var(--ink);font-weight:600}
+
+.rules{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.rules li{display:flex;flex-direction:column;gap:1px;padding-left:14px;position:relative;font-size:13.5px}
+.rules li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.rules small{color:var(--muted);font-size:12px}
+
+.noise{display:flex;flex-wrap:wrap;gap:8px}
+.noise span{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 11px;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 60%,transparent)}
+
+.phcol{display:flex;flex-direction:column;align-items:center;gap:10px}
+.phcol .hint{font-size:12.5px;color:var(--muted);text-align:center;max-width:300px;margin:0}
+.fx{flex:1;overflow-y:auto;padding:4px 14px 20px;display:flex;flex-direction:column;gap:12px;scrollbar-width:none}
+.fx::-webkit-scrollbar{display:none}
+.fx .who{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:6px 0 2px}
+.fx .big{width:58px;height:58px;border-radius:50%;background:#CFD9D2;color:#2C4A3A;font-size:20px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.fx .who b{font-size:17px}
+.fx .who span{font-size:11.5px;color:#68736B}
+.fx .alert{background:#FBEEDF;border:1px solid #F0D3B2;border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.4}
+.fx .sec{background:#fff;border:1px solid #E1E5DF;border-radius:14px;padding:9px 11px;font-size:12px;line-height:1.4}
+.fx .sec h4{margin:0 0 5px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#68736B;font-weight:600}
+.fx .it{padding:4px 0;display:flex;gap:8px;justify-content:space-between}
+.fx .it + .it{border-top:1px solid #EEF1EC}
+.fx .it em{font-style:normal;color:#68736B;white-space:nowrap}
+.fx .it .ok{white-space:nowrap}
+.fx .log{display:flex;gap:7px;padding:3px 0}
+.fx .log::before{content:"";width:5px;height:5px;border-radius:50%;background:#2C6A4D;margin-top:6px;flex-shrink:0}
+.fx .log em{font-style:normal;color:#68736B;margin-right:4px}
+.cl-list{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.cl-row{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px}
+.cl-row:hover{background:#E8EDE7}
+.cl-row .av{width:34px;height:34px}
+.cl-row div{min-width:0;flex:1}
+.cl-row b{display:block;font-size:13.5px;font-weight:600}
+.cl-row span{display:block;font-size:11.5px;color:#68736B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.search{margin:2px 4px 6px;background:#E6EBE5;border-radius:10px;padding:7px 10px;font-size:12.5px;color:#8A948D}
+.ahead .ttl{font-weight:600;font-size:16px}
+button.back{all:unset;cursor:pointer;font-size:14px;color:#2C6A4D;font-weight:500;display:flex;align-items:center;gap:2px}
+
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.why h3{font-family:var(--font-d);font-size:18px;margin:0 0 6px;font-weight:700}
+.why p{margin:0;color:var(--muted);font-size:14.5px}
+.why .n{font-family:var(--font-d);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:4px}
+
+@media (max-width:1060px){
+  .afgrid{grid-template-columns:minmax(0,1fr)}
+  .phcol{position:static;order:-1}
+  .people{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .board{grid-template-columns:minmax(0,1fr)}
+  .people{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why{grid-template-columns:minmax(0,1fr)}
+  .flow .farrow{transform:rotate(90deg);justify-content:center;width:100%}
+  .flow .fbox,.flow .fbox.out{flex-basis:100%}
+}
+.pieces{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pz{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pz h3{font-family:var(--font-d);font-size:20px;margin:0;font-weight:700}
+.pz p{margin:0;color:var(--muted);font-size:14px}
+.pzk{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-top:8px}
+.pzv{height:96px;border-radius:12px;background:var(--bg);padding:10px;display:flex;flex-direction:column;gap:6px;justify-content:center;overflow:hidden}
+.mrow{display:flex;align-items:center;gap:8px}
+.mrow i{font-style:normal;width:20px;height:20px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:8.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.mrow span{height:6px;border-radius:3px;background:var(--line);flex:1;max-width:70%}
+.mrow:nth-child(2) span{max-width:50%}.mrow:nth-child(4) span{max-width:60%}
+.mcal{position:relative;height:100%;border-radius:8px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px 20%)}
+.mcal b{position:absolute;left:1%;width:17%;height:14px;border-radius:4px;background:var(--accent)}
+.minv{display:flex;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.minv span{height:6px;border-radius:3px;background:var(--line);flex:1}
+.minv b{font-weight:600}
+.minv::after{content:"✓";color:var(--accent);font-weight:700}
+.mmem{font-size:12px;border-left:2px solid var(--accent);padding-left:8px;line-height:1.3}
+@media (max-width:1060px){.pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.pieces{grid-template-columns:minmax(0,1fr)}}
+.ffoot{flex-shrink:0;padding:8px 12px 22px;background:#F4F6F2}
+.ffoot:empty{display:none}
+.askbtn{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:8px;background:#2C6A4D;color:#fff;border-radius:22px;padding:6px 6px 6px 14px;font-size:12.5px;font-weight:500}
+.askbtn .av{width:26px;height:26px;margin-left:auto;background:#fff}
+.askbtn .av svg{width:14px;height:14px}
+.askbtn:focus-visible{outline:2px solid #16201B;outline-offset:2px}
+.ctx{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:8px;background:#DAE8DF;border-radius:12px;padding:6px 8px 6px 10px;font-size:11.5px;color:#22553D}
+.ctx .av{width:22px;height:22px;font-size:9px}
+.ctx button{all:unset;cursor:pointer;margin-left:auto;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.fchat{display:flex;flex-direction:column;gap:7px;margin-top:auto}
+.phcol .hint b{color:var(--ink);font-weight:600}
+@media (prefers-reduced-motion:reduce){
+  .enter,.typing i,.field .caret,.field.rec::before{animation:none}
+  .banner,.overlay{transition:none}
+}
+
+/* Lenia: top nav and embed mode */
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.dnav a{color:var(--accent);text-decoration:none;font-weight:600}
+.dnav .dl{display:flex;gap:4px}
+.dnav .dl a{padding:4px 10px;border-radius:999px;color:var(--muted)}
+.dnav .dl a[aria-current]{background:var(--accent);color:var(--bg)}
+html.embed body{background:transparent}
+html.embed .wrap{padding-block:0;gap:20px}
+html.embed .dnav,html.embed header,html.embed .after{display:none}
+</style>
+
+<div class="wrap">
+  <nav class="dnav" aria-label="Lenia"><a href="../../#en">‹ Lenia</a><span class="dl"><a href="../es/">ES</a><a href="../en/" aria-current="page">EN</a><a href="../it/">IT</a></span></nav>
+  <header>
+    <div class="eyebrow">Lenia · demo</div>
+    <h1>Lenia works while you see clients</h1>
+    <p class="lede">An assistant for psychologists, physios and trainers who work for themselves. Lenia answers WhatsApp and email, books appointments, keeps notes and sends invoices. Here’s one week with Lenia for Marta, a psychologist in Zug.</p>
+  </header>
+
+  <section class="stage" aria-label="Animated demo">
+    <div class="col cli-col">
+      <div class="plabel">What <b id="cliwho">the client</b> sees on WhatsApp</div>
+      <div class="phone cli" id="cli">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><svg viewBox="0 0 64 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#16201B"/><rect x="5" y="6" width="3" height="6" rx="1" fill="#16201B"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#16201B"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#16201B"/><rect x="36" y="0.5" width="24" height="11" rx="3" fill="none" stroke="#16201B"/><rect x="38" y="2.5" width="17" height="7" rx="1.5" fill="#16201B"/><rect x="61" y="4" width="2" height="4" rx="1" fill="#16201B"/></svg></div>
+          <div class="ahead"><span class="back">‹</span><div class="av person" data-av>M</div><div><div class="hname">Marta Ruiz · Psychologist</div><div class="hsub" data-status>online</div></div></div>
+          <div class="chat" data-chat></div>
+          <div class="composer"><div class="field">Message</div><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+          <div class="banner" data-banner></div>
+          <div class="overlay" data-overlay></div>
+          <div class="home"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col pro-col">
+      <div class="plabel">What <b>Marta</b> sees in the Lenia app</div>
+      <div class="phone pro" id="pro">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><svg viewBox="0 0 64 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#16201B"/><rect x="5" y="6" width="3" height="6" rx="1" fill="#16201B"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#16201B"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#16201B"/><rect x="36" y="0.5" width="24" height="11" rx="3" fill="none" stroke="#16201B"/><rect x="38" y="2.5" width="17" height="7" rx="1.5" fill="#16201B"/><rect x="61" y="4" width="2" height="4" rx="1" fill="#16201B"/></svg></div>
+          <div class="ahead"><div class="av lenia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z" fill="#fff"/><path d="M5.5 18.5 14 10" stroke="#2C6A4D" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><div class="hname">Lenia</div><div class="hsub">Your assistant · always on</div></div><span class="hbtn" title="Clients"><svg viewBox="0 0 24 24" fill="none" stroke="#2C6A4D" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.6M18 14.4c1.6.7 2.6 2.3 3 4.6"/></svg></span></div>
+          <div class="chat" data-chat></div>
+          <div class="composer"><div class="field" data-input>Type or talk to Lenia…</div><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>
+          <div class="banner" data-banner></div>
+          <div class="overlay" data-overlay></div>
+          <div class="home"></div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="panel" aria-live="polite">
+      <div>
+        <div class="snum" id="snum">SCENE 1 OF 6</div>
+        <div class="stitle" id="stitle">First day</div>
+        <p class="sdesc" id="sdesc"></p>
+      </div>
+      <nav class="slist" id="slist" aria-label="Scenes"></nav>
+    </aside>
+  </section>
+
+  <div class="bar">
+    <button class="ctl play" id="play" aria-label="Pause"></button>
+    <div class="track"><div class="ticks" id="ticks"></div><input type="range" id="scrub" min="0" max="1000" step="50" value="0" aria-label="Timeline"></div>
+    <span class="time" id="time">0:00 / 0:00</span>
+    <button class="ctl speed" id="speed" aria-label="Speed">1×</button>
+  </div>
+
+  <section class="after" aria-labelledby="after-h">
+    <div>
+      <div class="eyebrow">After the week</div>
+      <h2 id="after-h">What stays underneath</h2>
+      <p class="lede">Marta has only talked to Lenia. But behind the scenes, Lenia has been filling in four pieces that now exist and keep growing on their own.</p>
+    </div>
+
+    <div class="pieces">
+      <div class="pz">
+        <div class="pzv"><div class="mrow"><i>AG</i><span></span></div><div class="mrow"><i>LP</i><span></span></div><div class="mrow"><i>PR</i><span></span></div><div class="mrow"><i>AS</i><span></span></div></div>
+        <div class="pzk">CRM</div><h3>The people</h3><p>One file per client, created and filled in automatically with every message, appointment and note.</p>
+      </div>
+      <div class="pz">
+        <div class="pzv"><div class="mcal"><b style="top:6px"></b><b style="top:30px;left:21%"></b><b style="top:14px;left:41%"></b><b style="top:40px;left:61%"></b><b style="top:8px;left:61%"></b><b style="top:22px;left:81%"></b></div></div>
+        <div class="pzk">Internal calendar</div><h3>The appointments</h3><p>Where Lenia books and moves appointments. Marta sees them in her usual calendar.</p>
+      </div>
+      <div class="pz">
+        <div class="pzv"><div class="minv"><span></span><b>120 CHF</b></div><div class="minv"><span></span><b>120 CHF</b></div><div class="minv"><span></span><b>150 CHF</b></div></div>
+        <div class="pzk">Invoicing</div><h3>The invoices</h3><p>They go out on their own at the end of the day. Later on, Lenia will also know which ones have been paid.</p>
+      </div>
+      <div class="pz">
+        <div class="pzv"><div class="mmem">Fridays: mornings only</div><div class="mmem">First session 150 CHF</div><div class="mmem">Anything sensitive: tell me</div></div>
+        <div class="pzk">Memory</div><h3>What Lenia knows about Marta</h3><p>Every answer Marta gives becomes a rule. The more she uses Lenia, the fewer questions she gets.</p>
+      </div>
+    </div>
+
+    <div class="phcol">
+      <div class="plabel">Inside a client file, and back to the conversation</div>
+      <div class="phone pro" id="fphone">
+        <div class="screen">
+          <div class="island"></div>
+          <div class="sbar"><span>9:41</span><svg viewBox="0 0 64 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="#16201B"/><rect x="5" y="6" width="3" height="6" rx="1" fill="#16201B"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#16201B"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#16201B"/><rect x="36" y="0.5" width="24" height="11" rx="3" fill="none" stroke="#16201B"/><rect x="38" y="2.5" width="17" height="7" rx="1.5" fill="#16201B"/><rect x="61" y="4" width="2" height="4" rx="1" fill="#16201B"/></svg></div>
+          <div class="ahead" id="fhead"></div>
+          <div class="fx" id="fbody"></div>
+            <div class="ffoot" id="ffoot"></div>
+          <div class="home"></div>
+        </div>
+      </div>
+      <p class="hint">Client files open from the people icon in the app. From any file, <b>Talk to Lenia</b> takes you back to the conversation with that person as context. Try it.</p>
+    </div>
+
+    <div class="why">
+      <div><div class="n">WHY IT MATTERS · 1</div><h3>Nothing slips through</h3><p>Every message ends up in a client file, an appointment or an invoice. Marta doesn’t have to remember to write anything down, or tidy anything up on Friday.</p></div>
+      <div><div class="n">2</div><h3>Memory grows on its own</h3><p>If Antonio writes again in March, Lenia knows who he is, what they worked on, what he pays and who referred him. The more Marta uses Lenia, the fewer questions she gets.</p></div>
+      <div><div class="n">3</div><h3>It’s the base for what comes next</h3><p>With clients, calendar and invoices already in order, the rest is a short step: payments by connecting the bank, income and expenses, nudges to people who haven’t been in for a while.</p></div>
+    </div>
+  </section>
+</div>
+
+<script>
+if(/[?&]embed/.test(location.search)){document.documentElement.classList.add('embed');
+ const post=()=>parent.postMessage({leniaDemoH:document.querySelector('.wrap').offsetHeight+8},'*');
+ addEventListener('load',post);addEventListener('resize',post);new ResizeObserver(post).observe(document.body);}
+</script>
+<script>
+(function(){
+const LEAF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z" fill="#fff"/><path d="M5.5 18.5 14 10" stroke="#2C6A4D" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>';
+const ICON_PAUSE='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg>';
+const ICON_REPLAY='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.5v3h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+const SCENES=[
+ {title:'First day',desc:'Marta opens Lenia for the first time. There’s no sign-up form: Lenia says hello, suggests starting with appointments and only asks Marta to connect the channels her clients use to reach her.'},
+ {title:'The first booking',desc:'Antonio writes on WhatsApp. Lenia creates a file for him and asks Marta only what it doesn’t know yet: working hours, session length and price. From then on, Lenia remembers.'},
+ {title:'While Marta works',desc:'Marta is in a session and doesn’t touch her phone. Lenia moves Laura’s appointment and ignores a sales email. Marta only gets updates, no questions.'},
+ {title:'Voice notes',desc:'After the session, Marta dictates for a few seconds. Lenia knows who she means, saves it to that client’s file and reminds her before the next appointment.'},
+ {title:'Something sensitive',desc:'Pau writes something personal. Lenia doesn’t reply alone: Marta gets an alert with context and a few options. The reply goes out only once Marta decides.'},
+ {title:'End of the day',desc:'After the last session, Lenia prepares the invoices. If a detail is missing, Lenia asks the client directly. Then Marta sees how much time she’s saved.'}
+];
+
+/* ---------- Script builder ---------- */
+const S=[]; let T=0;
+const E=(k,o)=>S.push(Object.assign({t:T,k:k},o||{}));
+const wait=ms=>{T+=ms};
+const plain=h=>h.replace(/<[^>]+>/g,'');
+const rt=h=>Math.min(4200,1100+plain(h).length*24);
+const M=n=>'<span class="mention">'+n+'</span>';
+
+function scene(i){SCENES[i].t=T;E('scene',{i:i});wait(500)}
+function day(p,txt){E('day',{p:p,html:txt});wait(300)}
+function lenia(html,o){o=o||{};E('typing',{p:'pro',on:true});wait(o.think||850);E('typing',{p:'pro',on:false});E('bubble',{p:'pro',side:'in',html:html,cls:o.cls});wait(o.read!=null?o.read:rt(html))}
+function chips(items){E('chips',{p:'pro',items:items});wait(1200)}
+function pick(i,text){E('pick',{p:'pro',i:i});wait(600);E('bubble',{p:'pro',side:'out',html:text});wait(1000)}
+function me(text){const d=Math.min(2600,text.length*42);E('input',{p:'pro',text:text,dur:d});wait(d+350);E('inputClear',{p:'pro'});E('bubble',{p:'pro',side:'out',html:text});wait(1000)}
+function voice(text,len){E('rec',{dur:2800});wait(2800);E('inputClear',{p:'pro'});
+  let bars='';const hs=[6,12,9,16,7,14,18,10,6,13,17,8,12,5,15,9,11,7];hs.forEach(h=>bars+='<i style="height:'+h+'px"></i>');
+  E('bubble',{p:'pro',side:'out',html:'<div class="voice">'+bars+'<em>'+len+'</em></div><div class="transcript">'+text+'</div>'});wait(rt(text))}
+function them(text){E('status',{text:'typing…'});E('typing',{p:'cli',on:true});wait(1400);E('typing',{p:'cli',on:false});E('status',{text:'online'});E('bubble',{p:'cli',side:'in',html:text});wait(rt(text))}
+function byLenia(text,tag){wait(900);E('bubble',{p:'cli',side:'out',html:text,tag:tag||'Answered by Lenia'});wait(rt(text))}
+function banner(p,title,text,dur){E('banner',{p:p,title:title,text:text});S.push({t:T+(dur||4200),k:'bannerOff',p:p})}
+function overlay(p,on,text){E('overlay',{p:p,on:on,text:text})}
+function contact(name,initials){E('contact',{name:name,initials:initials})}
+function set(p,id,html,cls){E('set',{p:p,id:id,html:html,cls:cls})}
+
+/* ---------- 1 · First day ---------- */
+scene(0);
+overlay('cli',true,'This is where you’ll see what Marta’s clients see. They start writing in scene 2.');
+day('pro','Monday 30 Nov');
+lenia('Hi Marta, I’m Lenia. My job is to take hours of admin off your plate every week.',{read:1900});
+lenia('Let’s start with your appointments: I’ll reply to anyone who writes to book, change or cancel. After that, we’ll take care of notes and invoices.');
+lenia('How do people usually book with you?',{read:900});
+chips(['WhatsApp','Email','Phone','A bit of everything']);
+me('Mostly WhatsApp, and some by email');
+lenia('Perfect. Connect them and I’ll start today.<div class="card"><div class="conn">WhatsApp Business<span class="s" data-id="c1">Connect</span></div><div class="conn">Gmail · marta@praxis-ruiz.ch<span class="s" data-id="c2">Connect</span></div></div>',{read:1500});
+set('pro','c1','Connected ✓','s ok');wait(900);
+set('pro','c2','Connected ✓','s ok');wait(1000);
+lenia('All set. I don’t need anything else for now: I’ll ask you the rest when it comes up.',{read:2600});
+
+/* ---------- 2 · The first booking ---------- */
+scene(1);
+overlay('cli',false);
+contact('Antonio G.','AG');
+day('cli','Today');
+day('pro','Monday 30 Nov · 11:40');
+them('Hi Marta, Laura gave me your number. Would you have a slot on Thursday afternoon?');
+lenia(M('Antonio G.')+' messaged you on WhatsApp. He’s new and wants an appointment on Thursday afternoon. I’ve already created a file for him.',{read:2600});
+lenia('I don’t know your working hours yet. Do these work?<div class="card">Mon–Fri · 9:00–13:00 and 15:00–19:00</div>',{read:1300});
+chips(['Yes','Change']);
+me('Yes, but only mornings on Fridays');
+lenia('Noted. How long is a first session, and how much is it?',{read:900});
+chips(['50 min · 120 CHF','60 min · 150 CHF','Depends on the client']);
+pick(1,'60 min · 150 CHF');
+lenia('Perfect. I’ll write to him now.',{read:900});
+byLenia('Hi Antonio! Thanks for getting in touch. On Thursday I have a slot at 16:00 or 17:30. Which suits you better?');
+them('16:00 is perfect');
+byLenia('Done: Thursday 3 December at 16:00, first session of 60 min (150 CHF). I’ll remind you the day before. I’m at Baarerstrasse 12, Zug.');
+lenia('Appointment booked with '+M('Antonio G.')+'.<div class="card invite"><div class="cal"><span>DEC</span><b>3</b></div><div><b>First session · Antonio G.</b><br>Thu 16:00–17:00<br><span class="ok">Invite sent to your calendar</span></div></div>',{read:2600});
+lenia('Now I know your hours and your rate. I’ll book the next ones without asking you.',{read:2600});
+
+/* ---------- 3 · While Marta works ---------- */
+scene(2);
+contact('Laura P.','LP');
+day('cli','Tuesday 1 Dec');
+day('pro','Tuesday 1 Dec');
+them('Hi Marta! Could we move Tuesday the 8th to Wednesday? Something’s come up');
+byLenia('Of course, Laura. On Wednesday the 9th I’m free at 10:00 or 18:00. Does either work for you?');
+them('10:00 is great, thanks!');
+byLenia('Changed: Wednesday the 9th at 10:00. See you then!');
+banner('pro','Lenia','Laura P. moved her appointment to Wednesday the 9th at 10:00. Your calendar is up to date.',4400);wait(4800);
+banner('pro','Lenia','I ignored a sales email from an invoicing software company. It won’t go into your client files.',4400);wait(4400);
+lenia('While you were in session:<div class="card"><div class="row"><span>Appointment with '+M('Laura P.')+' moved</span><span class="ok">✓</span></div><div class="row"><span>Tomorrow’s reminders sent (3)</span><span class="ok">✓</span></div><div class="row"><span>Sales email ignored</span><span class="ok">✓</span></div></div>',{read:3000});
+
+/* ---------- 4 · Voice notes ---------- */
+scene(3);
+overlay('cli',true,'No client writes in this scene. Marta only talks to Lenia.');
+day('pro','Thursday 3 Dec · 17:05');
+voice('Lenia, about the session with Antonio: he’s had trouble sleeping since September, we tried 4-7-8 breathing and next time we’ll go over his sleep diary.','0:14');
+lenia('Saved to '+M('Antonio G.')+'’s file.<div class="card"><b>First session · 3 Dec</b><br>Insomnia since September · 4-7-8 breathing · Next: review the sleep diary</div>',{read:3000});
+lenia('I’ll remind you before his next appointment.',{read:1600});
+day('pro','Thursday 10 Dec · 15:50');
+lenia('You have '+M('Antonio G.')+' in 10 minutes. Last time you agreed to go over his sleep diary.',{cls:'warn',read:3200});
+
+/* ---------- 5 · Something sensitive ---------- */
+scene(4);
+overlay('cli',false);
+contact('Pau R.','PR');
+day('cli','Wednesday 9 Dec');
+day('pro','Wednesday 9 Dec · 20:10');
+them('Marta, this week is awful. I don’t know if I can hold on until Tuesday');
+lenia(M('Pau R.')+' wrote you something personal. I haven’t replied.<div class="card">"This week is awful. I don’t know if I can hold on until Tuesday"</div>',{cls:'warn',read:2800});
+lenia('His next appointment is Tuesday the 15th at 10:00. Tomorrow you’re free at 12:00.',{read:1200});
+chips(['Offer him tomorrow at 12:00','I’ll call him']);
+pick(0,'Offer him tomorrow at 12:00');
+byLenia('Hi Pau, I’m sorry you’re having a week like this. Would it help to meet tomorrow at 12:00?','Sent by Lenia · approved by Marta');
+them('Yes, please. Thank you');
+lenia('Done: '+M('Pau R.')+' tomorrow at 12:00. I’ve freed up his Tuesday slot.',{read:2400});
+
+/* ---------- 6 · End of the day ---------- */
+scene(5);
+contact('Andrea S.','AS');
+day('cli','Thursday 10 Dec');
+day('pro','Thursday 10 Dec · 19:00');
+lenia('You had 5 sessions today. I have 4 invoices ready.<div class="card"><div class="row"><span>Jordi M.</span><span>120 CHF</span></div><div class="row"><span>Pau R.</span><span>120 CHF</span></div><div class="row"><span>Antonio G.</span><span>120 CHF</span></div><div class="row"><span>Marc T.</span><span>120 CHF</span></div><div class="row tot"><span>Total</span><span>480 CHF</span></div></div>',{read:2800});
+lenia('I’m missing '+M('Andrea S.')+'’s address for the invoice. Shall I ask her for it?',{read:1000});
+chips(['Yes, ask her','I’ll send it to you']);
+me('Yes, and send the other 4');
+byLenia('Hi Andrea, to send you today’s invoice I need your postal address. Could you send it to me?');
+lenia('4 invoices sent by email, each with its QR-bill.',{read:1800});
+them('Sure: Industriestrasse 8, 6300 Zug');
+lenia('Invoice for '+M('Andrea S.')+' sent. I’ve saved her address to her file.',{read:2200});
+lenia('<div style="font-size:12px;color:#68736B">This week I’ve saved you</div><div class="saved">6 h 20 min</div><div class="card" style="margin-top:4px"><div class="row"><span>Messages answered</span><span>38</span></div><div class="row"><span>New or changed appointments</span><span>11</span></div><div class="row"><span>Notes saved</span><span>9</span></div><div class="row"><span>Invoices sent</span><span>21</span></div></div>',{read:3600});
+lenia('From now on, shall I send invoices without asking you?',{read:900});
+chips(['Yes, always','I’d rather check them']);
+pick(0,'Yes, always');
+lenia('Done. See you tomorrow, Marta.',{read:2500});
+
+S.sort((a,b)=>a.t-b.t);
+const TOTAL=T;
+
+/* ---------- Player ---------- */
+const ph={};
+['pro','cli'].forEach(id=>{const r=document.getElementById(id);ph[id]={root:r,chat:r.querySelector('[data-chat]'),input:r.querySelector('[data-input]'),banner:r.querySelector('[data-banner]'),overlay:r.querySelector('[data-overlay]'),status:r.querySelector('[data-status]'),av:r.querySelector('[data-av]'),name:r.querySelector('.hname')}});
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+let now=0, idx=0, playing=true, speed=1, inputState=null, recState=null, curScene=-1;
+
+function scrollDown(p,instant){const c=ph[p].chat;c.style.scrollBehavior=(instant||reduce)?'auto':'smooth';c.scrollTop=c.scrollHeight}
+function add(p,el,instant){if(!instant&&!reduce)el.classList.add('enter');ph[p].chat.appendChild(el);scrollDown(p,instant)}
+function mk(cls,html){const d=document.createElement('div');d.className=cls;d.innerHTML=html;return d}
+
+function apply(e,instant){
+  const P=ph[e.p];
+  switch(e.k){
+  case 'scene': setScene(e.i); break;
+  case 'day': add(e.p,mk('day',e.html),instant); break;
+  case 'typing':
+    if(e.on){const t=mk('b in typing','<i></i><i></i><i></i>');t.dataset.typing='1';add(e.p,t,instant)}
+    else{const t=P.chat.querySelector('[data-typing]');if(t)t.remove()}
+    break;
+  case 'bubble':{
+    const el=mk('b '+(e.side)+(e.cls?' '+e.cls:''),e.html);add(e.p,el,instant);
+    if(e.tag)add(e.p,mk('tag',e.tag),instant);
+    break}
+  case 'chips': add(e.p,mk('chips',e.items.map(x=>'<span class="chip">'+x+'</span>').join('')),instant); break;
+  case 'pick':{const rows=P.chat.querySelectorAll('.chips');const r=rows[rows.length-1];if(r){r.classList.add('done');const c=r.children[e.i];if(c)c.classList.add('picked')}break}
+  case 'input': inputState={p:e.p,text:e.text,t0:e.t,dur:e.dur}; break;
+  case 'rec': recState={t0:e.t,dur:e.dur}; break;
+  case 'inputClear': inputState=null;recState=null;resetInput(); break;
+  case 'set':{const el=P.root.querySelector('[data-id="'+e.id+'"]');if(el){el.innerHTML=e.html;if(e.cls)el.className=e.cls}break}
+  case 'banner': P.banner.innerHTML='<div class="av lenia">'+LEAF+'</div><div style="flex:1;min-width:0"><b>'+e.title+'</b>'+e.text+'</div><small>now</small>';P.banner.classList.add('show'); break;
+  case 'bannerOff': P.banner.classList.remove('show'); break;
+  case 'overlay': if(e.on){P.overlay.textContent=e.text;P.overlay.classList.add('show')}else P.overlay.classList.remove('show'); break;
+  case 'contact': ph.cli.chat.innerHTML='';ph.cli.name.textContent='Marta Ruiz · Psychologist';ph.cli.av.textContent='M';ph.cli.status.textContent='online';ph.cli.root.querySelector('.composer .field').textContent='Message';document.getElementById('cliwho').textContent=e.name; break;
+  case 'status': ph.cli.status.textContent=e.text; break;
+  }
+}
+function resetInput(){const f=ph.pro.input;f.className='field';f.textContent='Type or talk to Lenia…'}
+function drawInput(){
+  const f=ph.pro.input;
+  if(inputState){const n=Math.max(0,Math.min(inputState.text.length,Math.round((now-inputState.t0)/inputState.dur*inputState.text.length)));f.className='field live';f.innerHTML='';f.appendChild(document.createTextNode(inputState.text.slice(0,n)));const c=document.createElement('span');c.className='caret';f.appendChild(c)}
+  else if(recState){const s=Math.min(14,Math.floor((now-recState.t0)/recState.dur*14));f.className='field rec';f.textContent='Recording… 0:'+String(s).padStart(2,'0')}
+}
+function hardReset(){
+  ['pro','cli'].forEach(p=>{ph[p].chat.innerHTML='';ph[p].banner.classList.remove('show');ph[p].overlay.classList.remove('show')});
+  inputState=null;recState=null;resetInput();ph.cli.status.textContent='online';curScene=-1;document.getElementById('cliwho').textContent='the client';
+}
+function seek(t){
+  hardReset();idx=0;now=t;
+  while(idx<S.length&&S[idx].t<=t)apply(S[idx++],true);
+  if(inputState&&now>inputState.t0+inputState.dur+400)inputState=null;
+  drawInput();scrollDown('pro',true);scrollDown('cli',true);ui();
+}
+
+const sn=document.getElementById('snum'),st=document.getElementById('stitle'),sd=document.getElementById('sdesc'),sl=document.getElementById('slist');
+SCENES.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+(i+1)+'</span>'+s.title;b.addEventListener('click',()=>{seek(s.t);if(!playing)setPlaying(true)});sl.appendChild(b)});
+function setScene(i){if(i===curScene)return;curScene=i;sn.textContent='SCENE '+(i+1)+' OF '+SCENES.length;st.textContent=SCENES[i].title;sd.textContent=SCENES[i].desc;[...sl.children].forEach((b,j)=>b.classList.toggle('on',j===i))}
+
+const scrub=document.getElementById('scrub'),time=document.getElementById('time'),playBtn=document.getElementById('play'),speedBtn=document.getElementById('speed'),ticks=document.getElementById('ticks');
+scrub.max=TOTAL;
+SCENES.forEach(s=>{const i=document.createElement('i');i.style.left='calc('+(s.t/TOTAL*100)+'% - 1px)';ticks.appendChild(i)});
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function ui(){scrub.value=now;time.textContent=fmt(now)+' / '+fmt(TOTAL)}
+function setPlaying(v){
+  if(v&&now>=TOTAL)seek(0);
+  playing=v;
+  playBtn.innerHTML=v?ICON_PAUSE:(now>=TOTAL?ICON_REPLAY:ICON_PLAY);
+  playBtn.setAttribute('aria-label',v?'Pause':(now>=TOTAL?'Watch again':'Play'));
+}
+playBtn.addEventListener('click',()=>setPlaying(!playing));
+speedBtn.addEventListener('click',()=>{speed=speed===1?1.5:speed===1.5?2:1;speedBtn.textContent=String(speed)+'×'});
+let wasPlaying=false,dragging=false;
+scrub.addEventListener('pointerdown',()=>{if(!dragging){dragging=true;wasPlaying=playing;setPlaying(false)}});
+scrub.addEventListener('input',()=>seek(+scrub.value));
+scrub.addEventListener('change',()=>{if(dragging){dragging=false;if(wasPlaying)setPlaying(true)}});
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();setPlaying(!playing)}});
+
+let last=performance.now();
+function tick(ts){
+  const dt=Math.min(100,ts-last);last=ts;
+  if(playing){
+    now=Math.min(TOTAL,now+dt*speed);
+    while(idx<S.length&&S[idx].t<=now)apply(S[idx++],false);
+    drawInput();ui();
+    if(now>=TOTAL)setPlaying(false);
+  }
+  requestAnimationFrame(tick);
+}
+seek(0);
+if(document.documentElement.classList.contains('embed')&&'IntersectionObserver' in window){setPlaying(false);
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){setPlaying(true);io.disconnect()}},{threshold:.35});io.observe(document.querySelector('.stage'))}
+else setPlaying(true);
+requestAnimationFrame(tick);
+})();
+
+/* ---------- After section: client sheets, week, phone view ---------- */
+(function(){
+const PEOPLE=[
+ {id:'antonio',n:'Antonio G.',i:'AG',st:['New','new'],ln:'Came in via WhatsApp on 30 Nov, referred by Laura P.',
+  sub:'Client since 30 Nov · WhatsApp',
+  contact:[['WhatsApp','+41 79 412 •• ••'],['Referred by','Laura P.']],
+  next:[['Thu 17 Dec · 16:00','Follow-up session']],
+  notes:[['3 Dec · voice note','Insomnia since September. Tried 4-7-8 breathing. Next: review sleep diary.'],['10 Dec · voice note','Sleeping better on weekdays. Keep up the diary.']],
+  inv:[['10 Dec','120 CHF'],['3 Dec','150 CHF']],
+  log:[['30 Nov','Created the file and booked the first appointment'],['2 Dec','Sent the reminder'],['10 Dec','Reminded Marta about the sleep diary'],['10 Dec','Sent the invoice']]},
+ {id:'pau',n:'Pau R.',i:'PR',st:['Flagged','care'],ln:'Wrote something sensitive on 9 Dec. Appointment brought forward.',
+  sub:'Client since March · WhatsApp',
+  alert:'On 9 Dec he wrote that he was having a hard week. Lenia didn’t reply alone: Marta got an alert.',
+  contact:[['WhatsApp','+41 78 220 •• ••'],['Email','pau.r@••••.ch']],
+  next:[['Thu 10 Dec · 12:00','Brought forward (was Tue 15)']],
+  notes:[['10 Dec · voice note','Hard week because of work. Consider weekly sessions in January.']],
+  inv:[['10 Dec','120 CHF']],
+  log:[['9 Dec','Alerted Marta and didn’t reply'],['9 Dec','Offered Thursday at 12:00 after Marta’s OK'],['9 Dec','Freed up the Tuesday 15 slot']]},
+ {id:'laura',n:'Laura P.',i:'LP',st:['Client','x'],ln:'Moved her appointment to Wednesday 9. Referred Antonio.',
+  sub:'Client since 2024 · WhatsApp and email',
+  contact:[['WhatsApp','+41 79 118 •• ••'],['Email','laura.p@••••.ch']],
+  next:[['Wed 9 Dec · 10:00','Moved from Tue 8']],
+  notes:[['24 Nov · voice note','Good progress with anxiety at work. Space sessions out to every 3 weeks.']],
+  inv:[['24 Nov','120 CHF']],
+  log:[['1 Dec','Moved her appointment from Tue 8 to Wed 9'],['30 Nov','Noted that she referred Antonio G.']]},
+ {id:'andrea',n:'Andrea S.',i:'AS',st:['Client','x'],ln:'Lenia asked for her address and saved it to her file.',
+  sub:'Client since October · email',
+  contact:[['Email','andrea.s@••••.ch'],['Address','Industriestrasse 8, 6300 Zug']],
+  next:[['Thu 17 Dec · 14:00','Follow-up session']],
+  notes:[['10 Dec · voice note','Working on boundaries with family. Task: keep a log of situations.']],
+  inv:[['10 Dec','120 CHF']],
+  log:[['10 Dec','Asked for her address on WhatsApp'],['10 Dec','Saved the address and sent the invoice']]},
+ {id:'jordi',n:'Jordi M.',i:'JM',st:['Client','x'],ln:'Session every Thursday at 9:00.',
+  sub:'Client since January · email',
+  contact:[['Email','jordi.m@••••.ch']],
+  next:[['Thu 17 Dec · 9:00','Regular weekly appointment']],
+  notes:[['10 Dec · voice note','Managing stress better. Keep the same frequency.']],
+  inv:[['10 Dec','120 CHF'],['3 Dec','120 CHF']],
+  log:[['9 Dec','Sent the reminder'],['10 Dec','Sent the invoice']]},
+ {id:'marc',n:'Marc T.',i:'MT',st:['Client','x'],ln:'Asked by email to switch to evening appointments.',
+  sub:'Client since June · email',
+  contact:[['Email','marc.t@••••.ch']],
+  next:[['Thu 17 Dec · 18:00','Evenings from now on']],
+  notes:[['10 Dec · voice note','Reviewed goals for the quarter.']],
+  inv:[['10 Dec','120 CHF']],
+  log:[['7 Dec','Moved his appointments to 18:00 by email'],['10 Dec','Sent the invoice']]},
+ {id:'sara',n:'Sara K.',i:'SK',st:['Prospect','lead'],ln:'Asked about prices by email. No appointment yet.',
+  sub:'In touch since 8 Dec · email',
+  contact:[['Email','sara.k@••••.com']],
+  next:[],
+  notes:[['8 Dec · by email','Asking about couples therapy. Lenia sent rates and open slots.']],
+  inv:[],
+  log:[['8 Dec','Replied with prices and 3 open slots'],['11 Dec','Will follow up if she doesn’t reply']]},
+ {id:'mas',n:'And 17 more',i:'+17',st:['Clients','x'],ln:'Files Lenia has created along the way, one message at a time.',more:true}
+];
+const fhead=document.getElementById('fhead'),fbody=document.getElementById('fbody'),ffoot=document.getElementById('ffoot');
+const LEAF2='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z" fill="#2C6A4D"/></svg>';
+const LEAFW='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z" fill="#fff"/><path d="M5.5 18.5 14 10" stroke="#2C6A4D" stroke-width="1.6" stroke-linecap="round"/></svg>';
+let timers=[];const clearT=()=>{timers.forEach(clearTimeout);timers=[]};
+let sel='antonio';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+
+function showList(){
+  sel=null;clearT();ffoot.innerHTML='';
+  fhead.innerHTML='<div class="ttl">Clients</div><span class="hsub" style="margin-left:auto">24</span>';
+  fbody.innerHTML='<div class="search">Search clients…</div><div class="cl-list">'+PEOPLE.filter(p=>!p.more).map(p=>'<button type="button" class="cl-row" data-id="'+p.id+'"><span class="av person">'+p.i+'</span><div><b>'+esc(p.n)+'</b><span>'+esc(p.ln)+'</span></div></button>').join('')+'</div>';
+  fbody.querySelectorAll('.cl-row').forEach(r=>r.addEventListener('click',()=>showSheet(r.dataset.id)));
+  fbody.scrollTop=0;
+}
+function sec(title,rows){return rows.length?'<div class="sec"><h4>'+title+'</h4>'+rows.join('')+'</div>':''}
+function showSheet(id){
+  const p=PEOPLE.find(x=>x.id===id);if(!p)return;sel=id;clearT();
+  fhead.innerHTML='<button type="button" class="back" id="fback">‹ Clients</button>';
+  document.getElementById('fback').addEventListener('click',showList);
+  fbody.innerHTML='<div class="who"><div class="big">'+p.i+'</div><b>'+esc(p.n)+'</b><span>'+esc(p.sub)+'</span></div>'+
+   (p.alert?'<div class="alert">'+esc(p.alert)+'</div>':'')+
+   sec('Next appointment',p.next.map(r=>'<div class="it"><b>'+esc(r[0])+'</b><em>'+esc(r[1])+'</em></div>'))+
+   sec('Notes',p.notes.map(r=>'<div class="it" style="flex-direction:column;gap:1px"><em>'+esc(r[0])+'</em><span>'+esc(r[1])+'</span></div>'))+
+   sec('Invoices',p.inv.map(r=>'<div class="it"><span>'+esc(r[0])+' · '+esc(r[1])+'</span><span class="ok">Sent</span></div>'))+
+   sec('Contact',p.contact.map(r=>'<div class="it"><em>'+esc(r[0])+'</em><span style="text-align:right">'+esc(r[1])+'</span></div>'))+
+   sec('What Lenia has done',p.log.map(r=>'<div class="log"><span><em>'+esc(r[0])+'</em>'+esc(r[1])+'</span></div>'));
+  fbody.scrollTop=0;
+  const first=p.n.split(' ')[0];
+  ffoot.innerHTML='<button type="button" class="askbtn">Talk to Lenia about '+esc(first)+'<span class="av">'+LEAF2+'</span></button>';
+  ffoot.firstChild.addEventListener('click',()=>showChat(id));
+}
+const ASK={
+ antonio:['How is Antonio doing with his sleep?','Better on weekdays, according to your note from 10 Dec. You agreed he’d keep up the diary. His next appointment is Thursday the 17th at 16:00.','Shall I ask him to bring it?',['Yes, ask him','No need']],
+ pau:['How is Pau doing since Wednesday?','He came in on Thursday at 12:00 and hasn’t written since. In your note you said to consider weekly sessions in January.','Shall I offer him a regular weekly slot from January?',['Yes, offer it','I’ll talk to him myself']]
+};
+function showChat(id){
+  const p=PEOPLE.find(x=>x.id===id);if(!p)return;clearT();
+  const first=p.n.split(' ')[0];
+  const last=p.notes[0],nx=p.next[0];
+  const a=ASK[id]||['Give me a summary of '+first,'Last note ('+last[0]+'): '+last[1]+(nx?' Next appointment: '+nx[0]+'.':''),'Anything else you’d like me to do for '+first+'?',['Remind me before the appointment','Nothing else']];
+  fhead.innerHTML='<button type="button" class="back" id="fback" aria-label="Back to the file">‹</button><div class="av lenia">'+LEAFW+'</div><div><div class="hname">Lenia</div><div class="hsub">Talking about '+esc(p.n)+'</div></div>';
+  document.getElementById('fback').addEventListener('click',()=>showSheet(id));
+  fbody.innerHTML='<div class="ctx"><span class="av person">'+p.i+'</span><span>Context: <b>'+esc(p.n)+'</b></span><button type="button">View file</button></div><div class="fchat" id="fchat"></div>';
+  fbody.querySelector('.ctx button').addEventListener('click',()=>showSheet(id));
+  ffoot.innerHTML='<div class="composer" style="padding:0;background:none"><div class="field">Ask or dictate something about '+esc(first)+'…</div><div class="mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div>';
+  const fc=document.getElementById('fchat');
+  const push=(cls,html,t)=>timers.push(setTimeout(()=>{const d=document.createElement('div');d.className=cls+' enter';d.innerHTML=html;fc.appendChild(d);fbody.scrollTop=fbody.scrollHeight;if(cls.includes('typing'))d.dataset.t='1'},t));
+  const drop=t=>timers.push(setTimeout(()=>{const x=fc.querySelector('[data-t]');if(x)x.remove()},t));
+  push('b out',esc(a[0]),300);
+  push('b in typing','<i></i><i></i><i></i>',900);drop(1900);
+  push('b in',esc(a[1]),1900);
+  push('b in',esc(a[2]),2900);
+  push('chips',a[3].map(x=>'<span class="chip">'+esc(x)+'</span>').join(''),3500);
+}
+showSheet(sel);
+
+})();
+</script>
+
+
+</html>

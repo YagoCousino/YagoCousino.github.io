@@ -82,6 +82,14 @@
   .person p { font-size: 15px; }
   .where { color: var(--muted); font-size: 15px; text-align: center; }
 
+  [hidden] { display: none !important; }
+  .demo { padding-block: 8px 24px; width: min(1180px, 100%); margin: 0 auto; display: grid; gap: 18px; scroll-margin-top: 16px; }
+  .demo .dhead { max-width: 760px; margin: 0 auto; width: 100%; display: grid; gap: 10px; }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .demo iframe { width: 100%; border: 0; height: 1000px; display: block; background: transparent; }
+  .demo .more { max-width: 760px; margin: 0 auto; width: 100%; font-weight: 600; }
+  .reply { background: var(--accent-soft); border-radius: 14px; padding: 14px 16px; font-size: 16px; }
+  section[id] { scroll-margin-top: 16px; }
   .contact { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: grid; gap: 16px; }
   footer { color: var(--muted); font-size: 14px; text-align: center; }
 
@@ -109,50 +117,56 @@
     <h1><span data-i="h1a">You take care of your people.</span> <span data-i="h1b">Lenia takes care of the rest.</span></h1>
     <p class="lead" data-i="lead">We're building Lenia, an assistant that handles your bookings, remembers every client and prepares your invoices. You get your evenings back.</p>
     <div class="ctas">
-      <a class="btn" href="#offer" data-i="cta1">Get a free website</a>
-      <a class="btn ghost" href="#how" data-i="cta2">See what it does</a>
+      <a class="btn" href="#demo" data-i="cta1">See Lenia in action</a>
+      <a class="btn ghost" href="#offer" data-i="cta2">Get a free website</a>
     </div>
   </header>
 
-  <section id="offer" class="offer">
-    <h2 data-i="offerH">We'll build you a new website. For free.</h2>
-    <p data-i="offerP">In return, we ask for one hour of your time: tell us how your week really looks, what eats your evenings and what you'd love to stop doing. No sales pitch, no strings.</p>
-    <p class="small" data-i="offerS">We're working with a small group of independent professionals to build this with them, not for them.</p>
-    <p class="small" data-i="priv">We won't ask you for any patient data. At this stage we only talk with you.</p>
-  </section>
+</div>
 
-  <section class="story">
+<section id="demo" class="demo" aria-labelledby="demoH">
+  <div class="dhead">
+    <span class="eyebrow" data-i="demoE">Lenia in action</span>
+    <h2 id="demoH" data-i="demoH">A week with Lenia, in three minutes</h2>
+    <p data-i="demoP">On the left, what a client sees on WhatsApp. On the right, what Marta, a psychologist in Zug, sees in Lenia. Marta is made up; how it works is what we're building.</p>
+  </div>
+  <iframe id="demoFrame" title="Lenia demo" loading="lazy" src="demo/en/?embed=1"></iframe>
+  <a class="more" id="demoMore" href="demo/en/" data-i="demoLink">Open the full demo, with the client files →</a>
+</section>
+
+<div class="wrap">
+  <section id="story" class="story">
     <h2 data-i="storyH">Why we're doing this</h2>
     <p data-i="story1">Yago's mother is a psychologist. Growing up, he watched her finish a full day with patients and then start her second shift: invoices, messages to answer, appointments to move, notes to write up.</p>
     <p class="pull" data-i="pull">She didn't choose her profession for that part. Nobody who cares for others for a living does.</p>
     <p data-i="story2">Many independent professionals live the same story. They built a practice to do the work they love, and they end up spending their evenings on paperwork.</p>
+    <p data-i="story3">Lenia is what we'd have loved to give her: someone who takes that second shift off her hands.</p>
+  </section>
+
+  <section id="offer" class="offer">
+    <h2 data-i="offerH">We'll build you a new website. For free.</h2>
+    <p data-i="offerP">In return, we ask for half an hour of your time: tell us how your week really looks, what eats your evenings and what you'd love to stop doing. No sales pitch, no strings.</p>
+    <p class="small" data-i="offerS">We're working with a small group of independent professionals to build this with them, not for them.</p>
+    <p class="small" data-i="offerW">It comes with online booking and a waiting list, so a cancellation doesn't leave a gap in your day.</p>
+    <p class="small" data-i="priv">We won't ask you for any patient data. At this stage we only talk with you.</p>
   </section>
 
   <section id="how" class="block">
     <h2 data-i="howH">What it does</h2>
     <p data-i="howP">You don't learn new software. You talk to your assistant, and it tells you what needs you.</p>
-    <div class="assistant">
+    <div class="assistant" style="grid-template-columns:1fr">
       <div class="jobs">
-        <div class="job"><span class="n">1</span><h3 data-i="j1h">Bookings and reminders</h3><p data-i="j1p">Reads the requests that come in by email and puts them in your calendar. Sends reminders so fewer clients forget. WhatsApp next.</p></div>
-        <div class="job"><span class="n">2</span><h3 data-i="j2h">A memory for every client</h3><p data-i="j2p">Keeps your session notes in one place and gives you a short brief before each appointment: what you worked on last time and what you agreed.</p></div>
-        <div class="job"><span class="n">3</span><h3 data-i="j3h">Invoices, done daily</h3><p data-i="j3p">At the end of the day it lists your sessions and prepares the invoices. You check and send.</p></div>
+        <div class="job"><span class="n">1</span><h3 data-i="j1h">Bookings and reminders</h3><p data-i="j1p">Answers booking requests on WhatsApp and email and puts them in your calendar. Sends reminders, and when someone cancels, offers the slot to your waiting list.</p></div>
+        <div class="job"><span class="n">2</span><h3 data-i="j2h">A memory for every client</h3><p data-i="j2p">Dictate a few seconds after a session and it files the note with the right client. Before the next appointment it reminds you what you worked on.</p></div>
+        <div class="job"><span class="n">3</span><h3 data-i="j3h">Invoices, done daily</h3><p data-i="j3p">At the end of the day it prepares the invoices, each with its QR-bill. You check and send, or let it send them.</p></div>
         <div class="job"><span class="n">4</span><h3 data-i="j4h">Unpaid invoices</h3><p data-i="j4p">Tells you who hasn't paid yet and sends a friendly reminder when you say so.</p></div>
-      </div>
-      <div class="chat" aria-label="Example conversation with the assistant">
-        <div class="head"><span class="dot">L</span><span data-i="chatHead">Lenia</span></div>
-        <div class="time" data-i="t1">Tuesday, 8:05</div>
-        <div class="msg"><span data-i="m1">Good morning. Two new booking requests came in by email overnight: Thursday 10:00 and Friday 17:30.</span><div class="chips"><span class="chip" data-i="c1">Confirm both</span><span class="chip" data-i="c2">Show me</span></div></div>
-        <div class="msg me" data-i="m2">Who do I see first?</div>
-        <div class="msg" data-i="m3">Anna at 9:00. Last time: lower back, much better after the stretches. You said you'd check her sleep.</div>
-        <div class="time">18:40</div>
-        <div class="msg"><span data-i="m4">You had 6 sessions today. 6 invoices are ready to send.</span><div class="chips"><span class="chip" data-i="c3">Send all</span><span class="chip" data-i="c4">Review</span></div></div>
-        <div class="example" data-i="ex">Example conversation</div>
+        <div class="job"><span class="n">5</span><h3 data-i="j5h">The delicate things stay with you</h3><p data-i="j5p">If a client writes something personal, Lenia doesn't reply on its own: it tells you and waits for you to decide.</p></div>
       </div>
     </div>
     <p class="later" data-i="later">Later, if you want them: answering calls, connecting your bank account to see what you earn and spend, and help finding the clients you want.</p>
   </section>
 
-  <section class="block">
+  <section id="team" class="block">
     <h2 data-i="teamH">Who we are</h2>
     <div class="team">
       <div class="person">
@@ -175,9 +189,11 @@
 
   <section id="contact" class="contact">
     <h2 data-i="contactH">Let's talk</h2>
-    <p data-i="contactP">If you work on your own or in a small practice, we'd love an hour to hear how your week really looks. We'll build your new website in return.</p>
+    <p data-i="contactP">Half an hour, on the phone or by video, whenever suits you. We're not selling anything: we want to hear how your week really looks.</p>
+    <p class="reply" data-i="replyP">Got our email? Just reply with a day and time that work for you and we'll fit around you. Switzerland and Spain are in the same time zone.</p>
     <div class="ctas">
-      <a class="btn" href="https://www.linkedin.com/in/cousy14/" target="_blank" rel="noopener" data-i="contactBtn">Message Yago on LinkedIn</a>
+      <a class="btn" id="calBtn" href="#" target="_blank" rel="noopener" data-i="calBtn" hidden>Pick a time in our calendar</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/cousy14/" target="_blank" rel="noopener" data-i="contactBtn">Message Yago on LinkedIn</a>
     </div>
   </section>
 
@@ -190,9 +206,9 @@ const T = {
     tag: "Para psicólogos, fisios, terapeutas y entrenadores que trabajan por su cuenta",
     h1a: "Tú cuidas de tu gente.", h1b: "Lenia, de todo lo demás.",
     lead: "Estamos creando Lenia, un asistente que gestiona tus reservas, recuerda a cada cliente y te prepara las facturas. Tú recuperas tus tardes.",
-    cta1: "Quiero una web gratis", cta2: "Ver qué hace",
+    cta1: "Ver Lenia en acción", cta2: "Quiero una web gratis",
     offerH: "Te hacemos una web nueva. Gratis.",
-    offerP: "A cambio te pedimos una hora: que nos cuentes cómo es de verdad tu semana, qué se come tus tardes y qué te encantaría dejar de hacer. Sin venderte nada y sin compromiso.",
+    offerP: "A cambio te pedimos media hora: que nos cuentes cómo es de verdad tu semana, qué se come tus tardes y qué te encantaría dejar de hacer. Sin venderte nada y sin compromiso.",
     offerS: "Trabajamos con un grupo pequeño de profesionales independientes para construir esto con ellos, no para ellos.",
     priv: "No te pedimos ningún dato de pacientes. En esta fase solo hablamos contigo.",
     storyH: "Por qué hacemos esto",
@@ -200,9 +216,9 @@ const T = {
     pull: "No eligió su profesión por esa parte. Nadie que se dedica a cuidar de otros lo hace.",
     story2: "Muchos profesionales independientes viven lo mismo. Montaron su consulta para hacer el trabajo que les gusta y acaban pasando las tardes con papeles.",
     howH: "Qué hace", howP: "No tienes que aprender otro programa. Hablas con tu asistente y te dice qué necesita de ti.",
-    j1h: "Reservas y recordatorios", j1p: "Lee las peticiones que te llegan por email y las pone en tu agenda. Manda recordatorios para que se olviden menos. Después, WhatsApp.",
-    j2h: "Memoria de cada cliente", j2p: "Guarda tus notas de sesión en un solo sitio y antes de cada cita te da un resumen: qué trabajasteis la última vez y qué quedó pendiente.",
-    j3h: "Facturas, cada día", j3p: "Al final del día lista tus sesiones y prepara las facturas. Tú revisas y envías.",
+    j1h: "Reservas y recordatorios", j1p: "Contesta las peticiones de cita por WhatsApp y email y las pone en tu agenda. Manda recordatorios y, si alguien cancela, ofrece el hueco a tu lista de espera.",
+    j2h: "Memoria de cada cliente", j2p: "Le dictas unos segundos al acabar la sesión y lo guarda en la ficha de ese cliente. Antes de la siguiente cita te recuerda qué trabajasteis.",
+    j3h: "Facturas, cada día", j3p: "Al acabar el día prepara las facturas, cada una con su QR-bill. Tú revisas y envías, o dejas que las envíe ella.",
     j4h: "Facturas sin cobrar", j4p: "Te dice quién no ha pagado todavía y manda un recordatorio amable cuando tú se lo pidas.",
     chatHead: "Lenia", t1: "Martes, 8:05",
     m1: "Buenos días. Esta noche han entrado dos peticiones de cita por email: jueves a las 10:00 y viernes a las 17:30.",
@@ -217,17 +233,27 @@ const T = {
     jBio: "Fundador de Nailted, donde usa la IA para cambiar cómo trabajan los equipos. Más de 15 años creando empresas de software, entre ellas Dokify y Finizens.",
     where: "Somos dos fundadores españoles y lo estamos construyendo desde España.",
     contactH: "Hablemos",
-    contactP: "Si trabajas por tu cuenta o en una consulta pequeña, nos encantaría una hora para escuchar cómo es de verdad tu semana. A cambio, te hacemos la web nueva.",
+    contactP: "Media hora, por teléfono o videollamada, cuando mejor te venga. No te vendemos nada: queremos escuchar cómo es de verdad tu semana.",
     contactBtn: "Escribe a Yago por LinkedIn",
-    footer: "Lenia · Hecho en España para consultas independientes · Yago Cousiño y José Ignacio Andrés"
+    footer: "Lenia · Hecho en España para consultas independientes · Yago Cousiño y José Ignacio Andrés",
+    offerW: "Viene con reserva online y lista de espera, para que una cancelación no te deje un hueco en el día.",
+    story3: "Lenia es lo que nos habría gustado darle: alguien que se ocupe de ese segundo turno.",
+    demoE: "Lenia en acción",
+    demoH: "Una semana con Lenia, en tres minutos",
+    demoP: "A la izquierda, lo que ve un cliente en WhatsApp. A la derecha, lo que ve Marta, psicóloga en Zug, en Lenia. Marta es inventada; cómo funciona es lo que estamos construyendo.",
+    demoLink: "Abrir la demo completa, con las fichas de clientes →",
+    j5h: "Lo delicado se queda contigo",
+    j5p: "Si un cliente escribe algo personal, Lenia no contesta sola: te avisa y espera a que decidas tú.",
+    replyP: "¿Te ha llegado nuestro email? Contesta con el día y la hora que te vengan bien y nos adaptamos. Suiza y España tienen la misma hora.",
+    calBtn: "Elegir hueco en nuestro calendario"
   },
   it: {
     tag: "Per psicologi, fisioterapisti, terapeuti e personal trainer che lavorano in proprio",
     h1a: "Tu ti prendi cura delle tue persone.", h1b: "Lenia pensa al resto.",
     lead: "Stiamo creando Lenia, un assistente che gestisce le prenotazioni, ricorda ogni cliente e ti prepara le fatture. Così ti riprendi le serate.",
-    cta1: "Voglio un sito gratis", cta2: "Guarda cosa fa",
+    cta1: "Guarda Lenia in azione", cta2: "Voglio un sito gratis",
     offerH: "Ti facciamo un sito nuovo. Gratis.",
-    offerP: "In cambio ti chiediamo un'ora: raccontaci com'è davvero la tua settimana, cosa ti ruba le serate e cosa vorresti smettere di fare. Nessuna vendita, nessun impegno.",
+    offerP: "In cambio ti chiediamo mezz'ora: raccontaci com'è davvero la tua settimana, cosa ti ruba le serate e cosa vorresti smettere di fare. Nessuna vendita, nessun impegno.",
     offerS: "Lavoriamo con un piccolo gruppo di professionisti indipendenti per costruirlo insieme a loro, non per loro.",
     priv: "Non ti chiediamo nessun dato dei pazienti. In questa fase parliamo solo con te.",
     storyH: "Perché lo facciamo",
@@ -235,9 +261,9 @@ const T = {
     pull: "Non ha scelto la sua professione per quella parte. Nessuno che si prende cura degli altri per mestiere lo fa.",
     story2: "Tanti professionisti indipendenti vivono la stessa storia. Hanno aperto uno studio per fare il lavoro che amano e finiscono per passare le serate tra le scartoffie.",
     howH: "Cosa fa", howP: "Non devi imparare un altro programma. Parli con il tuo assistente e ti dice cosa serve da te.",
-    j1h: "Prenotazioni e promemoria", j1p: "Legge le richieste che arrivano per email e le mette in agenda. Manda promemoria perché i clienti dimentichino meno. Poi anche WhatsApp.",
-    j2h: "Una memoria per ogni cliente", j2p: "Tiene le note delle sedute in un unico posto e prima di ogni appuntamento ti dà un breve riassunto: su cosa avete lavorato e cosa avete concordato.",
-    j3h: "Fatture, ogni giorno", j3p: "A fine giornata elenca le sedute e prepara le fatture. Tu controlli e invii.",
+    j1h: "Prenotazioni e promemoria", j1p: "Risponde alle richieste di appuntamento su WhatsApp e per email e le mette in agenda. Manda promemoria e, se qualcuno disdice, offre il posto alla tua lista d'attesa.",
+    j2h: "Una memoria per ogni cliente", j2p: "Le detti qualche secondo a fine seduta e salva la nota nella scheda del cliente giusto. Prima del prossimo appuntamento ti ricorda su cosa avete lavorato.",
+    j3h: "Fatture, ogni giorno", j3p: "A fine giornata prepara le fatture, ognuna con la sua QR-fattura. Tu controlli e invii, o lasci che le invii lei.",
     j4h: "Fatture non pagate", j4p: "Ti dice chi non ha ancora pagato e manda un promemoria gentile quando lo decidi tu.",
     chatHead: "Lenia", t1: "Martedì, 8:05",
     m1: "Buongiorno. Stanotte sono arrivate due richieste di appuntamento per email: giovedì alle 10:00 e venerdì alle 17:30.",
@@ -252,14 +278,24 @@ const T = {
     jBio: "Fondatore di Nailted, dove usa l'IA per cambiare il modo in cui lavorano i team. Da più di 15 anni crea aziende di software, tra cui Dokify e Finizens.",
     where: "Siamo due fondatori spagnoli e lo stiamo costruendo dalla Spagna.",
     contactH: "Parliamone",
-    contactP: "Se lavori in proprio o in un piccolo studio, ci piacerebbe un'ora per capire com'è davvero la tua settimana. In cambio ti facciamo il sito nuovo.",
+    contactP: "Mezz'ora, al telefono o in videochiamata, quando ti è più comodo. Non vendiamo niente: vogliamo capire com'è davvero la tua settimana.",
     contactBtn: "Scrivi a Yago su LinkedIn",
-    footer: "Lenia · Fatto in Spagna per studi indipendenti · Yago Cousiño e José Ignacio Andrés"
+    footer: "Lenia · Fatto in Spagna per studi indipendenti · Yago Cousiño e José Ignacio Andrés",
+    offerW: "Ha la prenotazione online e la lista d'attesa, così una disdetta non ti lascia un buco nella giornata.",
+    story3: "Lenia è quello che avremmo voluto darle: qualcuno che si occupi di quel secondo turno.",
+    demoE: "Lenia in azione",
+    demoH: "Una settimana con Lenia, in tre minuti",
+    demoP: "A sinistra, quello che vede un cliente su WhatsApp. A destra, quello che vede Marta, psicologa a Zugo, in Lenia. Marta è inventata; come funziona è quello che stiamo costruendo.",
+    demoLink: "Apri la demo completa, con le schede dei clienti →",
+    j5h: "Le cose delicate restano a te",
+    j5p: "Se un cliente scrive qualcosa di personale, Lenia non risponde da sola: ti avvisa e aspetta che decida tu.",
+    replyP: "Ti è arrivata la nostra email? Rispondi con giorno e ora che ti vanno bene e ci adattiamo noi. Svizzera e Spagna hanno lo stesso fuso orario.",
+    calBtn: "Scegli un orario nel nostro calendario"
   }
 };
 const nodes = [...document.querySelectorAll("[data-i]")];
 nodes.forEach(n => n.dataset.en = n.textContent);
-function setLang(l) {
+let setLang = function (l) {
   if (!T[l]) l = "en";
   document.documentElement.lang = l;
   nodes.forEach(n => { n.textContent = l === "en" ? n.dataset.en : (T[l][n.dataset.i] ?? n.dataset.en); });
@@ -268,9 +304,35 @@ function setLang(l) {
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => {
   setLang(b.dataset.lang); history.replaceState(null, "", "#" + b.dataset.lang);
 }));
-const fromHash = location.hash.slice(1);
-const fromNav = (navigator.language || "en").slice(0, 2);
-setLang(T[fromHash] || fromHash === "en" ? fromHash : (T[fromNav] ? fromNav : "en"));
+const CAL = ""; // enlace de Google Calendar (programación de citas); vacío = botón oculto
+const calBtn = document.getElementById("calBtn");
+if (CAL) { calBtn.href = CAL; calBtn.hidden = false; }
+const frame = document.getElementById("demoFrame"), more = document.getElementById("demoMore");
+function demoLang(l) {
+  const src = "demo/" + l + "/?embed=1";
+  if (!frame.getAttribute("src").startsWith("demo/" + l + "/")) frame.setAttribute("src", src);
+  more.href = "demo/" + l + "/";
+}
+let goSec = null; const goUntil = Date.now() + 6000;
+addEventListener("message", e => {
+  if (e.source !== frame.contentWindow || !e.data || !e.data.leniaDemoH) return;
+  frame.style.height = Math.ceil(e.data.leniaDemoH) + "px";
+  if (goSec && Date.now() < goUntil) goSec.scrollIntoView();
+});
+addEventListener("wheel", () => goSec = null, { once: true, passive: true });
+addEventListener("touchstart", () => goSec = null, { once: true, passive: true });
+const _set = setLang;
+setLang = l => { _set(l); demoLang(document.documentElement.lang); };
+// #es, #it-demo, #demo, #en-contact…
+function fromHashGo() {
+  const h = location.hash.slice(1), parts = h.split("-"), isL = x => !!T[x] || x === "en";
+  const fromNav = (navigator.language || "en").slice(0, 2);
+  const lang = isL(parts[0]) ? parts[0] : (T[fromNav] ? fromNav : "en");
+  const sec = isL(parts[0]) ? parts.slice(1).join("-") : h;
+  setLang(lang);
+  if (sec && document.getElementById(sec)) { goSec = document.getElementById(sec); requestAnimationFrame(() => goSec && goSec.scrollIntoView()); }
+}
+fromHashGo();
 </script>
 </body>
 </html>

@@ -128,6 +128,35 @@
     .mbar .btn { flex: 1; justify-content: center; text-align: center; min-height: 46px; }
     body { padding-bottom: 76px; }
   }
+
+  /* lista de espera (wl) */
+  .wl [hidden], .wl[hidden] { display: none !important; }
+  .wl { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 12px; }
+  .wl-q { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+  .wl-q b { font-weight: 600; }
+  .wl-open { font: 600 15px var(--body); background: transparent; color: var(--brand); border: 1.5px solid var(--brand); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
+  .wl form { display: grid; gap: 10px; }
+  .wl label { display: grid; gap: 4px; font-size: 14px; color: var(--muted); }
+  .wl input[type=text] { font: 16px var(--body); padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); }
+  .wl .wl-when { display: flex; flex-wrap: wrap; gap: 6px; }
+  .wl .wl-when button { font: 600 14px var(--body); border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+  .wl .wl-when button[aria-pressed=true] { background: var(--brand); color: var(--brand-ink); border-color: var(--brand); }
+  .wl .wl-go { justify-self: start; font: 600 15px var(--body); border: 0; background: var(--brand); color: var(--brand-ink); padding: 11px 20px; border-radius: 999px; cursor: pointer; }
+  .wl-done { background: var(--soft); border-radius: 12px; padding: 12px 14px; display: grid; gap: 4px; }
+  .wl-done small { color: var(--muted); font-size: 13px; }
+  .wl button:focus-visible, .wl input:focus-visible, .wl-pro button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+  .booking .head .wl-pro { margin-top: 22px; }
+  .wl-pro { background: var(--bg); border: 1px dashed var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 10px; }
+  .wl-pro .wl-eb { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); font-weight: 700; }
+  .wl-pro h3 { font-size: 18px; }
+  .wl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .wl-steps li { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 8px; font-size: 14.5px; line-height: 1.45; opacity: .28; transition: opacity .4s, transform .4s; transform: translateY(4px); }
+  .wl-steps li.on { opacity: 1; transform: none; }
+  .wl-steps li span { width: 22px; height: 22px; border-radius: 50%; background: var(--soft); color: var(--brand); font: 700 12px var(--body); display: grid; place-items: center; }
+  .wl-steps li.on:last-child span { background: var(--brand); color: var(--brand-ink); }
+  .wl-pro .wl-play { justify-self: start; font: 600 14px var(--body); border: 0; background: transparent; color: var(--brand); padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .wl-pro small { color: var(--muted); font-size: 12.5px; }
+  @media (prefers-reduced-motion: reduce) { .wl-steps li { transition: none; } }
 </style>
 </head>
 <body>
@@ -223,11 +252,29 @@
         <span class="eyebrow" data-i="b0">First session</span>
         <h2 data-i="b1">Available times this week</h2>
         <p class="muted" data-i="b2">Pick a time for your first session. You can also call me on <a href="tel:+41786480338">+41 78 648 03 38</a> or write to <a href="mailto:info@valentinachigliaro.com">info@valentinachigliaro.com</a>.</p>
+        <div class="wl-pro">
+          <span class="wl-eb" data-wl="eyebrow"></span>
+          <h3 data-wl="title"></h3>
+          <ol class="wl-steps" id="wl-steps"></ol>
+          <button type="button" class="wl-play" id="wl-play"></button>
+          <small data-wl="note"></small>
+        </div>
       </div>
       <div class="slots" role="group" aria-label="First session booking (demo)">
         <div class="days" id="days"></div>
         <div class="confirm" id="confirm" aria-live="polite" hidden></div>
         <p class="demo-note" data-i="b3">Demo: this booking is not sent. This is how your clients would book, and the appointment would go straight into your calendar, without leaving your website.</p>
+        <div class="wl" id="wl">
+          <div class="wl-q"><b data-wl="q"></b><button type="button" class="wl-open" data-wl="open" aria-expanded="false" aria-controls="wl-form"></button></div>
+          <form id="wl-form" hidden>
+            <p class="muted" data-wl="intro"></p>
+            <label><span data-wl="name"></span><input type="text" name="n" autocomplete="name" required></label>
+            <label><span data-wl="contact"></span><input type="text" name="c" autocomplete="tel" required></label>
+            <div><span class="muted" data-wl="when" style="font-size:14px"></span><div class="wl-when" role="group"></div></div>
+            <button type="submit" class="wl-go" data-wl="submit"></button>
+          </form>
+          <div class="wl-done" id="wl-done" aria-live="polite" hidden></div>
+        </div>
       </div>
     </div>
   </section>
@@ -334,6 +381,38 @@ function setLang(l) {
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 setLang(location.hash.slice(1) || BASE);
 window.addEventListener("hashchange", () => setLang(location.hash.slice(1) || BASE));
+</script>
+
+<script>
+/* lista de espera (wl): sigue el idioma de la página */
+(function(){
+const WL = {"es": {"q": "¿Ningún hueco te va bien?", "open": "Avísame si se libera uno antes", "intro": "Déjanos tu nombre y cómo avisarte. Si alguien cancela, te escribimos al momento.", "name": "Nombre", "contact": "Móvil o email", "when": "¿Cuándo te viene mejor?", "chips": ["Mañanas", "Tardes", "Cualquier momento"], "submit": "Apuntarme a la lista", "done": "¡Gracias, {n}! Estás en la lista de espera. Si se libera un hueco que te encaje te llega un mensaje, y es tuyo si contestas primero.", "demo": "Demo · no se ha enviado nada.", "eyebrow": "Lista de espera con Lenia · ejemplo", "title": "Y así lo ves tú", "play": "Ver cómo funciona", "replay": "Verlo otra vez", "steps": ["Miércoles, 9:12 · Laura cancela su cita de las 10:00", "Lenia escribe a las 3 personas de la lista que pueden por la mañana", "9:16 · Ana contesta «¡me lo quedo!». Cita confirmada y en tu calendario", "Hueco recuperado. Ni has tocado el móvil."], "note": "Ejemplo con nombres inventados."}, "de": {"q": "Kein passender Termin dabei?", "open": "Benachrichtigen, wenn früher etwas frei wird", "intro": "Hinterlassen Sie Ihren Namen und wie wir Sie erreichen. Wenn jemand absagt, melden wir uns sofort.", "name": "Name", "contact": "Handy oder E-Mail", "when": "Wann passt es Ihnen am besten?", "chips": ["Vormittags", "Nachmittags", "Jederzeit"], "submit": "Auf die Warteliste", "done": "Danke, {n}! Sie stehen auf der Warteliste. Wird ein passender Termin frei, bekommen Sie sofort eine Nachricht, und wer zuerst antwortet, bekommt ihn.", "demo": "Demo · es wurde nichts gesendet.", "eyebrow": "Warteliste mit Lenia · Beispiel", "title": "Und so sieht es für Sie aus", "play": "Ablauf ansehen", "replay": "Nochmal ansehen", "steps": ["Mittwoch, 9:12 · Laura sagt ihren Termin um 10:00 ab", "Lenia schreibt den 3 Personen auf der Warteliste, die vormittags können", "9:16 · Ana antwortet: «Den nehme ich!» Termin bestätigt und in Ihrem Kalender", "Lücke gefüllt. Sie haben Ihr Handy nicht angefasst."], "note": "Beispiel mit erfundenen Namen."}, "it": {"q": "Nessun orario ti va bene?", "open": "Avvisami se si libera prima", "intro": "Lasciaci il tuo nome e come contattarti. Se qualcuno disdice, ti scriviamo subito.", "name": "Nome", "contact": "Cellulare o email", "when": "Quando ti è più comodo?", "chips": ["Mattina", "Pomeriggio", "Quando vuoi"], "submit": "Mettimi in lista", "done": "Grazie, {n}! Sei in lista d'attesa. Se si libera un orario adatto ti arriva un messaggio, ed è tuo se rispondi per primo.", "demo": "Demo · non è stato inviato nulla.", "eyebrow": "Lista d'attesa con Lenia · esempio", "title": "Ed ecco come lo vivi tu", "play": "Guarda come funziona", "replay": "Guarda di nuovo", "steps": ["Mercoledì, 9:12 · Laura disdice l'appuntamento delle 10:00", "Lenia scrive alle 3 persone in lista che possono al mattino", "9:16 · Ana risponde «lo prendo io!». Appuntamento confermato e nel tuo calendario", "Buco riempito. Non hai nemmeno toccato il telefono."], "note": "Esempio con nomi inventati."}, "en": {"q": "None of these times work?", "open": "Tell me if something earlier opens up", "intro": "Leave your name and how to reach you. If someone cancels, we'll message you straight away.", "name": "Name", "contact": "Mobile or email", "when": "When suits you best?", "chips": ["Mornings", "Afternoons", "Any time"], "submit": "Join the waiting list", "done": "Thanks, {n}! You're on the waiting list. If a suitable slot opens up you'll get a message, and it's yours if you reply first.", "demo": "Demo · nothing has been sent.", "eyebrow": "Waiting list with Lenia · example", "title": "And this is what you see", "play": "See how it works", "replay": "Watch again", "steps": ["Wednesday, 9:12 · Laura cancels her 10:00 appointment", "Lenia messages the 3 people on the list who can do mornings", "9:16 · Ana replies “I'll take it!” Booked and in your calendar", "Gap filled. You didn't touch your phone."], "note": "Example with made-up names."}};
+const root = document.getElementById("wl"); if (!root) return;
+const form = document.getElementById("wl-form"), done = document.getElementById("wl-done"), open = root.querySelector(".wl-open");
+const whenBox = root.querySelector(".wl-when"), stepsEl = document.getElementById("wl-steps"), play = document.getElementById("wl-play");
+let L = WL.en, pick = 0, timers = [], played = false;
+function t() {
+  const l = document.documentElement.lang; L = WL[l] || WL.en;
+  document.querySelectorAll("[data-wl]").forEach(n => { n.textContent = L[n.dataset.wl]; });
+  whenBox.innerHTML = ""; L.chips.forEach((c, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.setAttribute("aria-pressed", i === pick); b.onclick = () => { pick = i; [...whenBox.children].forEach((x, j) => x.setAttribute("aria-pressed", j === i)); }; whenBox.append(b); });
+  stepsEl.innerHTML = ""; L.steps.forEach((s, i) => { const li = document.createElement("li"); const n = document.createElement("span"); n.textContent = i + 1; const x = document.createElement("div"); x.textContent = s; li.append(n, x); if (played) li.className = "on"; stepsEl.append(li); });
+  play.textContent = played ? L.replay : L.play;
+  if (!done.hidden && done.dataset.n) showDone(done.dataset.n);
+}
+function showDone(n) {
+  done.textContent = ""; const p = document.createElement("div"); p.textContent = L.done.replace("{n}", n); const s = document.createElement("small"); s.textContent = L.demo; done.append(p, s); done.dataset.n = n; done.hidden = false;
+}
+open.addEventListener("click", () => { form.hidden = !form.hidden; open.setAttribute("aria-expanded", !form.hidden); if (!form.hidden) form.querySelector("input").focus(); });
+form.addEventListener("submit", e => { e.preventDefault(); const n = form.n.value.trim().split(" ")[0] || ""; form.hidden = true; open.setAttribute("aria-expanded", false); showDone(n); });
+play.addEventListener("click", () => {
+  timers.forEach(clearTimeout); timers = []; const lis = [...stepsEl.children]; lis.forEach(li => li.className = "");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  lis.forEach((li, i) => timers.push(setTimeout(() => li.className = "on", reduce ? 0 : 300 + i * 1300)));
+  played = true; play.textContent = L.replay;
+});
+new MutationObserver(t).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+t();
+})();
 </script>
 </body>
 </html>
