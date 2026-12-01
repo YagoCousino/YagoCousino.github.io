@@ -128,7 +128,7 @@
   <div class="dhead">
     <span class="eyebrow" data-i="demoE">Lenia in action</span>
     <h2 id="demoH" data-i="demoH">A week with Lenia, in three minutes</h2>
-    <p data-i="demoP">On the left, what a client sees on WhatsApp. On the right, what Marta, a psychologist in Zug, sees in Lenia. Marta is made up; how it works is what we're building.</p>
+    <p data-i="demoP">On the left, what a client sees on WhatsApp. On the right, what Anna, a psychologist in Zug, sees in Lenia. Anna is made up; how it works is what we're building.</p>
   </div>
   <iframe id="demoFrame" title="Lenia demo" loading="lazy" src="demo/en/?embed=1"></iframe>
   <a class="more" id="demoMore" href="demo/en/" data-i="demoLink">Open the full demo, with the client files →</a>
@@ -240,7 +240,7 @@ const T = {
     story3: "Lenia es lo que nos habría gustado darle: alguien que se ocupe de ese segundo turno.",
     demoE: "Lenia en acción",
     demoH: "Una semana con Lenia, en tres minutos",
-    demoP: "A la izquierda, lo que ve un cliente en WhatsApp. A la derecha, lo que ve Marta, psicóloga en Zug, en Lenia. Marta es inventada; cómo funciona es lo que estamos construyendo.",
+    demoP: "A la izquierda, lo que ve un cliente en WhatsApp. A la derecha, lo que ve Anna, psicóloga en Zug, en Lenia. Anna es inventada; cómo funciona es lo que estamos construyendo.",
     demoLink: "Abrir la demo completa, con las fichas de clientes →",
     j5h: "Lo delicado se queda contigo",
     j5p: "Si un cliente escribe algo personal, Lenia no contesta sola: te avisa y espera a que decidas tú.",
@@ -285,7 +285,7 @@ const T = {
     story3: "Lenia è quello che avremmo voluto darle: qualcuno che si occupi di quel secondo turno.",
     demoE: "Lenia in azione",
     demoH: "Una settimana con Lenia, in tre minuti",
-    demoP: "A sinistra, quello che vede un cliente su WhatsApp. A destra, quello che vede Marta, psicologa a Zugo, in Lenia. Marta è inventata; come funziona è quello che stiamo costruendo.",
+    demoP: "A sinistra, quello che vede un cliente su WhatsApp. A destra, quello che vede Anna, psicologa a Zugo, in Lenia. Anna è inventata; come funziona è quello che stiamo costruendo.",
     demoLink: "Apri la demo completa, con le schede dei clienti →",
     j5h: "Le cose delicate restano a te",
     j5p: "Se un cliente scrive qualcosa di personale, Lenia non risponde da sola: ti avvisa e aspetta che decida tu.",
@@ -326,8 +326,7 @@ setLang = l => { _set(l); demoLang(document.documentElement.lang); };
 // #es, #it-demo, #demo, #en-contact…
 function fromHashGo() {
   const h = location.hash.slice(1), parts = h.split("-"), isL = x => !!T[x] || x === "en";
-  const fromNav = (navigator.language || "en").slice(0, 2);
-  const lang = isL(parts[0]) ? parts[0] : (T[fromNav] ? fromNav : "en");
+  const lang = isL(parts[0]) ? parts[0] : "en"; // por defecto, inglés
   const sec = isL(parts[0]) ? parts.slice(1).join("-") : h;
   setLang(lang);
   if (sec && document.getElementById(sec)) { goSec = document.getElementById(sec); requestAnimationFrame(() => goSec && goSec.scrollIntoView()); }
