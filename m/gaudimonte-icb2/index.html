@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Love Your Body · Dr. Tatiana Gaudimonte · Ernährungsberatung Zürich und Uster</title>
+<title>Entwurf · Love Your Body · Dr. Tatiana Gaudimonte · Ernährungsberatung Zürich und Uster</title>
 <meta name="description" content="Entwurf einer neuen Website für Love Your Body, als Vorschlag vorbereitet. Nicht die offizielle Website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,6 +138,18 @@
   h1, h2, h3, .logo { font-weight: 400; }
   h1 { letter-spacing: -0.01em; }
   .logo .heart { color: var(--brand); }
+
+  /* Linda review fixes */
+  .langs button[aria-pressed="true"] { color: var(--ink); }
+  .slots .demo-note { order: -1; font-size: 14px; color: var(--ink); background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 0; }
+  .mbar { display: none; }
+  @media (max-width: 820px) {
+    .mbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.06); }
+    .mbar .btn { flex: 1; justify-content: center; text-align: center; min-height: 46px; }
+    body { padding-bottom: 76px; }
+  }
 </style>
 </head>
 <body>
@@ -145,7 +157,7 @@
 <div class="preview pad" role="note">
   <div class="in">
     <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Dr. Tatiana Gaudimonte. Nicht die offizielle Website.</span>
-    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Von Yago Cousiño · Linda</a>
   </div>
 </div>
 
@@ -208,7 +220,7 @@
   <section id="ueber" class="band alt about pad">
     <div class="in">
       <div class="side">
-        <div class="card"><span class="eyebrow" data-i="a6">Sie schreibt für</span><p data-i="a7">Artikel über Ernährung in italienischen und Schweizer Zeitschriften, unter anderem:</p><a class="out" href="https://lapagina.ch/category/gaudimonte/" target="_blank" rel="noopener">La Pagina →</a><a class="out" href="https://www.larivista.ch/rivista/2019/marzo/" target="_blank" rel="noopener">La Rivista →</a></div>
+        <div class="card"><span class="eyebrow" data-i="a6">Ich schreibe für</span><p data-i="a7">Artikel über Ernährung in italienischen und Schweizer Zeitschriften, unter anderem:</p><a class="out" href="https://lapagina.ch/category/gaudimonte/" target="_blank" rel="noopener">La Pagina →</a><a class="out" href="https://www.larivista.ch/rivista/2019/marzo/" target="_blank" rel="noopener">La Rivista →</a></div>
         <div class="card"><span class="eyebrow" data-i="a8">Krankenkasse</span><p data-i="a9">Als ASCA-anerkannte Therapeutin können Beratungen über die Zusatzversicherung teilweise übernommen werden.</p></div>
       </div>
       <div class="text">
@@ -239,10 +251,10 @@
         <h2 data-i="b1">Direkt online buchen</h2>
         <p class="muted" data-i="b2">Wählen Sie die Art des Termins und eine freie Zeit. Kein Formular, kein Warten auf Rückruf.</p>
       </div>
-      <div class="slots" aria-label="Terminbuchung (Demo)">
+      <div class="slots" role="group" aria-label="Terminbuchung (Demo)">
         <div class="svc" id="svc"></div>
         <div class="days" id="days"></div>
-        <div class="confirm" id="confirm" hidden></div>
+        <div class="confirm" id="confirm" aria-live="polite" hidden></div>
         <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
       </div>
     </div>
@@ -271,10 +283,11 @@
 
 <footer class="pad"><div class="in"><span>© Love Your Body · Dr. Tatiana Gaudimonte</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
 
+<div class="mbar"><a class="btn" href="#termin" data-i="n4">Termin buchen</a><a class="btn line call" href="tel:+41788768100">Anrufen</a></div>
 <script>
 const T = {
   it: {
-    pv1: "Proposta per un nuovo sito, preparata per la Dott.ssa Tatiana Gaudimonte. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    pv1: "Proposta per un nuovo sito, preparata per la Dott.ssa Tatiana Gaudimonte. Non è il sito ufficiale.", pv2: "Di Yago Cousiño · Linda",
     sub: "Dott.ssa Tatiana Gaudimonte · Consulenza nutrizionale", n1: "Servizi e prezzi", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
     h0: "Consulenza nutrizionale a Zurigo e Uster", h1: "Mangiare con gusto, senza contare le calorie.",
     h2: "Insieme rimettiamo in equilibrio fame e sazietà: passo dopo passo, su misura per la tua vita e senza forzature. Con analisi corporea (BIA) e un piano personale.",
@@ -295,7 +308,7 @@ const T = {
     c5: "Online «Tele»", c5t: "Videochiamata di controllo con breve relazione via email.",
     c6: "Pacchetto «Intensive»", c6t: "Dodici settimane dedicate al tuo benessere: alimentazione, integrazione, mindfulness e fitness. Fino a cinque appuntamenti con BIA (1 Top e fino a 4 Light).", c6p: "12 settimane",
     p2: "<b>Test:</b> test nutrigenomico DNA CHF 300 (pacchetti aggiuntivi Gyn, Detox, Neuro/Cardio, Longevity a CHF 50 ciascuno) · test del microbiota intestinale CHF 230, due test CHF 420. <b>Guida alla spesa</b> al supermercato per gruppi di almeno 2 persone: CHF 40 a persona.",
-    a6: "Scrive per", a7: "Articoli sull'alimentazione per riviste italiane e svizzere, tra cui:",
+    a6: "Scrivo per", a7: "Articoli sull'alimentazione per riviste italiane e svizzere, tra cui:",
     a8: "Cassa malati", a9: "Come terapeuta riconosciuta ASCA, le consulenze possono essere coperte in parte dall'assicurazione complementare.",
     a0: "Chi sono", a1: "Sono Tatiana Gaudimonte.",
     a2: "Sono biologa e consulente nutrizionale diplomata. Il mio metodo rispetta le caratteristiche di ogni persona e ti guida verso il benessere senza forzature, per scoprire insieme nuove abitudini alimentari, consapevoli e piacevoli.",
@@ -316,7 +329,7 @@ const T = {
     ft: "Bozza · non è il sito ufficiale"
   },
   en: {
-    pv1: "Proposal for a new website, prepared for Dr. Tatiana Gaudimonte. Not the official website.", pv2: "Who made this?",
+    pv1: "Proposal for a new website, prepared for Dr. Tatiana Gaudimonte. Not the official website.", pv2: "By Yago Cousiño · Linda",
     sub: "Dr. Tatiana Gaudimonte · Nutrition counselling", n1: "Services & prices", n2: "About me", n3: "Contact", n4: "Book an appointment",
     h0: "Nutrition counselling in Zurich and Uster", h1: "Eat with enjoyment, without counting calories.",
     h2: "Together we bring hunger and fullness back into balance: step by step, to fit your everyday life and without pressure. With body analysis (BIA) and a personal plan.",
@@ -337,7 +350,7 @@ const T = {
     c5: "Online \"Tele\"", c5t: "Check-in appointment by video, with a summary report.",
     c6: "\"Intensive\" package", c6t: "Twelve weeks for your well-being: nutrition, supplements, mindfulness and fitness. Up to five appointments with BIA (1 Top and up to 4 Light).", c6p: "12 weeks",
     p2: "<b>Tests:</b> DNA nutrigenomics CHF 300 (add-on packages Gyn, Detox, Neuro/Cardio, Longevity CHF 50 each) · microbiome CHF 230, two tests CHF 420. <b>Group shopping guidance</b> in the supermarket for 2 or more people: CHF 40 per person.",
-    a6: "She writes for", a7: "Articles on nutrition in Italian and Swiss magazines, including:",
+    a6: "I write for", a7: "Articles on nutrition in Italian and Swiss magazines, including:",
     a8: "Health insurance", a9: "As an ASCA-recognised therapist, consultations may be partly covered by supplementary health insurance.",
     a0: "About me", a1: "I am Tatiana Gaudimonte.",
     a2: "I am a biologist and a qualified nutrition counsellor. My approach respects your personal characteristics: I guide you towards greater well-being without pressure, so that you can experience your new, mindful way of eating with enjoyment and joy.",
@@ -383,6 +396,8 @@ function renderSvc() {
     box.appendChild(b);
   });
 }
+/* OK_WRAPPED */ const DEMO = {"de": ["Demo · ", "  Es wurde nichts gebucht: Dies ist nur ein Beispiel."], "it": ["Demo · ", "  Non è stato prenotato nulla: è solo un esempio."], "es": ["Demo · ", "  No se ha reservado nada: es solo un ejemplo."], "en": ["Demo · ", "  Nothing has been booked: this is only an example."]};
+for (const k in OK) { const f = OK[k]; OK[k] = (...a) => DEMO[k][0] + f(...a) + DEMO[k][1]; }
 function renderSlots() {
   const days = document.getElementById("days"); days.innerHTML = "";
   DAYS[lang].forEach((d, di) => {
@@ -406,7 +421,9 @@ function setLang(l) {
   document.documentElement.lang = lang;
   nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  document.title = lang === BASE ? BASE_TITLE : (TITLE[lang] || BASE_TITLE);
+  const pv = document.querySelector('[data-i="pv2"]'); if (pv) pv.href = "https://yagocousino.github.io/#" + (lang === "de" ? "en" : lang);
+  const mc = document.querySelector('.mbar .call'); if (mc) mc.textContent = ({de:"Anrufen",it:"Chiama",es:"Llamar",en:"Call"})[lang];
+  document.title = lang === BASE ? BASE_TITLE : (({de:"Entwurf · ",it:"Bozza · ",es:"Borrador · ",en:"Draft · "})[lang] + (TITLE[lang] || BASE_TITLE));
   renderSvc(); renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));

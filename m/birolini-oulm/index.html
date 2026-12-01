@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>PureFlow Kinesiologie · Danielle M. Birolini · Erlenbach ZH</title>
+<title>Entwurf · PureFlow Kinesiologie · Danielle M. Birolini · Erlenbach ZH</title>
 <meta name="description" content="Entwurf einer neuen Website für PureFlow Kinesiologie, als Vorschlag vorbereitet. Nicht die offizielle Website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
     --ink: #1f2a29;
     --muted: #566664;
     --line: #d8e4e2;
-    --brand: #4f7d78;
+    --brand: #446c67;
     --brand-ink: #ffffff;
     --soft: #dfecea;
     --display: "Lora", Georgia, serif;
@@ -137,6 +137,18 @@
   .motto i { font-style: normal; color: var(--ink); }
   .motto { font-style: italic; }
   .about .portrait { --pos: 0% 50%; }
+
+  /* Linda review fixes */
+  .langs button[aria-pressed="true"] { color: var(--ink); }
+  .slots .demo-note { order: -1; font-size: 14px; color: var(--ink); background: var(--soft); border-radius: 10px; padding: 10px 12px; margin: 0; }
+  .mbar { display: none; }
+  @media (max-width: 820px) {
+    .mbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      background: var(--surface); border-top: 1px solid var(--line); box-shadow: 0 -4px 16px rgba(0,0,0,.06); }
+    .mbar .btn { flex: 1; justify-content: center; text-align: center; min-height: 46px; }
+    body { padding-bottom: 76px; }
+  }
 </style>
 </head>
 <body>
@@ -144,7 +156,7 @@
 <div class="preview pad" role="note">
   <div class="in">
     <span data-i="pv1">Vorschlag für eine neue Website, vorbereitet für Danielle Birolini. Nicht die offizielle Website.</span>
-    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Wer hat das gemacht?</a>
+    <a href="https://yagocousino.github.io/#it" target="_blank" rel="noopener" data-i="pv2">Von Yago Cousiño · Linda</a>
   </div>
 </div>
 
@@ -171,7 +183,7 @@
         <div class="ctas"><a class="btn" href="#termin" data-i="h3">Kostenloses Vorgespräch</a><a class="btn line" href="#angebot" data-i="h4">So arbeite ich</a></div>
         <div class="trust"><span data-i="t1">ASCA-zertifiziert</span><span data-i="t2">Mitglied KineSuisse</span><span>DE · FR · IT · EN</span></div>
       </div>
-      <div class="portrait"><span class="mono">DB</span></div>
+      <div class="portrait"><img src="https://www.pureflow.ch/images/6/pureflow-kinesiologie-sitzung-508.jpg" alt="Danielle Birolini in ihrer Praxis" width="508" height="396"></div>
     </div>
   </section>
 
@@ -200,7 +212,7 @@
 
   <section id="ueber" class="band alt about pad">
     <div class="in">
-      <div class="portrait"><img src="https://www.pureflow.ch/images/6/pureflow-kinesiologie-sitzung-508.jpg" alt="Danielle Birolini in ihrer Praxis" width="508" height="396" loading="lazy"></div>
+      <div class="portrait"><span class="mono" aria-hidden="true">DB</span></div>
       <div class="text">
         <span class="eyebrow" data-i="a0">Über mich</span>
         <h2 data-i="a1">Ich bin Danielle Birolini.</h2>
@@ -229,10 +241,10 @@
         <h2 data-i="b1">Freie Termine diese Woche</h2>
         <p class="muted" data-i="b2">Wählen Sie ein kostenloses Vorgespräch oder direkt eine Sitzung. Sie sehen sofort, wann ich Zeit habe.</p>
       </div>
-      <div class="slots" aria-label="Terminbuchung (Demo)">
+      <div class="slots" role="group" aria-label="Terminbuchung (Demo)">
         <div class="svc" id="svc"></div>
         <div class="days" id="days"></div>
-        <div class="confirm" id="confirm" hidden></div>
+        <div class="confirm" id="confirm" aria-live="polite" hidden></div>
         <p class="demo-note" data-i="b3">Demo: Diese Buchung wird nicht gesendet. So würden Ihre Klientinnen und Klienten buchen, und der Termin käme direkt in Ihren Kalender.</p>
       </div>
     </div>
@@ -261,10 +273,11 @@
 
 <footer class="pad"><div class="in"><span>© PureFlow · Danielle M. Birolini</span><span data-i="ft">Entwurf · nicht die offizielle Website</span></div></footer>
 
+<div class="mbar"><a class="btn" href="#termin" data-i="n4">Termin buchen</a><a class="btn line call" href="tel:+41787151122">Anrufen</a></div>
 <script>
 const T = {
   it: {
-    pv1: "Proposta per un nuovo sito, preparata per Danielle Birolini. Non è il sito ufficiale.", pv2: "Chi l'ha fatto?",
+    pv1: "Proposta per un nuovo sito, preparata per Danielle Birolini. Non è il sito ufficiale.", pv2: "Di Yago Cousiño · Linda",
     sub: "Kinesiologia · Erlenbach ZH", n1: "Offerta", n2: "Chi sono", n3: "Contatti", n4: "Prenota",
     h0: "Kinesiologia olistica a Erlenbach", h1: "La Sua vita chiede un cambiamento?",
     h2: "Kinesiologia, lavoro energetico e consulenza, per affrontare con più forza una sfida o una nuova fase della vita. La accompagno nel Suo percorso verso una migliore qualità di vita.",
@@ -298,7 +311,7 @@ const T = {
   },
   en: {
     pv1: "Proposal for a new website, prepared for Danielle Birolini. Not the official website.",
-    pv2: "Who made this?",
+    pv2: "By Yago Cousiño · Linda",
     sub: "Kinesiology · Erlenbach ZH",
     n1: "Services",
     n2: "About me",
@@ -397,6 +410,8 @@ function renderSvc() {
     box.appendChild(b);
   });
 }
+/* OK_WRAPPED */ const DEMO = {"de": ["Demo · ", "  Es wurde nichts gebucht: Dies ist nur ein Beispiel."], "it": ["Demo · ", "  Non è stato prenotato nulla: è solo un esempio."], "es": ["Demo · ", "  No se ha reservado nada: es solo un ejemplo."], "en": ["Demo · ", "  Nothing has been booked: this is only an example."]};
+for (const k in OK) { const f = OK[k]; OK[k] = (...a) => DEMO[k][0] + f(...a) + DEMO[k][1]; }
 function renderSlots() {
   const days = document.getElementById("days"); days.innerHTML = "";
   DAYS[lang].forEach((d, di) => {
@@ -420,7 +435,9 @@ function setLang(l) {
   document.documentElement.lang = lang;
   nodes.forEach(n => { n.innerHTML = lang === BASE ? n.dataset.base : (T[lang][n.dataset.i] ?? n.dataset.base); });
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
-  document.title = lang === BASE ? BASE_TITLE : (TITLE[lang] || BASE_TITLE);
+  const pv = document.querySelector('[data-i="pv2"]'); if (pv) pv.href = "https://yagocousino.github.io/#" + (lang === "de" ? "en" : lang);
+  const mc = document.querySelector('.mbar .call'); if (mc) mc.textContent = ({de:"Anrufen",it:"Chiama",es:"Llamar",en:"Call"})[lang];
+  document.title = lang === BASE ? BASE_TITLE : (({de:"Entwurf · ",it:"Bozza · ",es:"Borrador · ",en:"Draft · "})[lang] + (TITLE[lang] || BASE_TITLE));
   renderSvc(); renderSlots();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));

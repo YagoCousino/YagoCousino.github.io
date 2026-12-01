@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Time Back for Carers</title>
-<meta name="description" content="An assistant for independent psychologists, physios and therapists: it handles bookings, remembers every client and prepares your invoices.">
+<title>Linda</title>
+<meta name="description" content="Linda, an assistant for independent psychologists, physios and therapists: it handles bookings, remembers every client and prepares your invoices.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -35,7 +35,9 @@
   a { color: var(--accent); }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  .top { display: flex; justify-content: flex-end; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .brand { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .brand::after { content: "."; color: var(--accent); }
   .langs { display: flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
   .langs button { font: 600 13px var(--font-body); border: 0; background: transparent; color: var(--muted); padding: 5px 11px; border-radius: 999px; cursor: pointer; }
   .langs button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
@@ -93,7 +95,8 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="top" aria-label="Language">
+  <nav class="top" aria-label="Linda">
+    <a class="brand" href="#">Linda</a>
     <div class="langs">
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
@@ -103,8 +106,8 @@
 
   <header class="hero">
     <span class="tag" data-i="tag">For psychologists, physios, therapists and trainers who work on their own</span>
-    <h1><span data-i="h1a">You take care of your people.</span> <span data-i="h1b">We take care of everything else.</span></h1>
-    <p class="lead" data-i="lead">We're building an assistant that handles your bookings, remembers every client and prepares your invoices. You get your evenings back.</p>
+    <h1><span data-i="h1a">You take care of your people.</span> <span data-i="h1b">Linda takes care of the rest.</span></h1>
+    <p class="lead" data-i="lead">We're building Linda, an assistant that handles your bookings, remembers every client and prepares your invoices. You get your evenings back.</p>
     <div class="ctas">
       <a class="btn" href="#offer" data-i="cta1">Get a free website</a>
       <a class="btn ghost" href="#how" data-i="cta2">See what it does</a>
@@ -115,6 +118,7 @@
     <h2 data-i="offerH">We'll build you a new website. For free.</h2>
     <p data-i="offerP">In return, we ask for one hour of your time: tell us how your week really looks, what eats your evenings and what you'd love to stop doing. No sales pitch, no strings.</p>
     <p class="small" data-i="offerS">We're working with a small group of independent professionals to build this with them, not for them.</p>
+    <p class="small" data-i="priv">We won't ask you for any patient data. At this stage we only talk with you.</p>
   </section>
 
   <section class="story">
@@ -135,7 +139,7 @@
         <div class="job"><span class="n">4</span><h3 data-i="j4h">Unpaid invoices</h3><p data-i="j4p">Tells you who hasn't paid yet and sends a friendly reminder when you say so.</p></div>
       </div>
       <div class="chat" aria-label="Example conversation with the assistant">
-        <div class="head"><span class="dot">A</span><span data-i="chatHead">Your assistant</span></div>
+        <div class="head"><span class="dot">L</span><span data-i="chatHead">Linda</span></div>
         <div class="time" data-i="t1">Tuesday, 8:05</div>
         <div class="msg"><span data-i="m1">Good morning. Two new booking requests came in by email overnight: Thursday 10:00 and Friday 17:30.</span><div class="chips"><span class="chip" data-i="c1">Confirm both</span><span class="chip" data-i="c2">Show me</span></div></div>
         <div class="msg me" data-i="m2">Who do I see first?</div>
@@ -177,19 +181,20 @@
     </div>
   </section>
 
-  <footer data-i="footer">Made in Spain for independent practices · Yago Cousiño and José Ignacio Andrés</footer>
+  <footer data-i="footer">Linda · Made in Spain for independent practices · Yago Cousiño and José Ignacio Andrés</footer>
 </div>
 
 <script>
 const T = {
   es: {
     tag: "Para psicólogos, fisios, terapeutas y entrenadores que trabajan por su cuenta",
-    h1a: "Tú cuidas de tu gente.", h1b: "Nosotros, de todo lo demás.",
-    lead: "Estamos creando un asistente que gestiona tus reservas, recuerda a cada cliente y te prepara las facturas. Tú recuperas tus tardes.",
+    h1a: "Tú cuidas de tu gente.", h1b: "Linda, de todo lo demás.",
+    lead: "Estamos creando Linda, un asistente que gestiona tus reservas, recuerda a cada cliente y te prepara las facturas. Tú recuperas tus tardes.",
     cta1: "Quiero una web gratis", cta2: "Ver qué hace",
     offerH: "Te hacemos una web nueva. Gratis.",
     offerP: "A cambio te pedimos una hora: que nos cuentes cómo es de verdad tu semana, qué se come tus tardes y qué te encantaría dejar de hacer. Sin venderte nada y sin compromiso.",
     offerS: "Trabajamos con un grupo pequeño de profesionales independientes para construir esto con ellos, no para ellos.",
+    priv: "No te pedimos ningún dato de pacientes. En esta fase solo hablamos contigo.",
     storyH: "Por qué hacemos esto",
     story1: "La madre de Yago es psicóloga. De pequeño la veía acabar un día entero de pacientes y empezar su segundo turno: facturas, mensajes por contestar, citas que mover, notas que pasar a limpio.",
     pull: "No eligió su profesión por esa parte. Nadie que se dedica a cuidar de otros lo hace.",
@@ -199,7 +204,7 @@ const T = {
     j2h: "Memoria de cada cliente", j2p: "Guarda tus notas de sesión en un solo sitio y antes de cada cita te da un resumen: qué trabajasteis la última vez y qué quedó pendiente.",
     j3h: "Facturas, cada día", j3p: "Al final del día lista tus sesiones y prepara las facturas. Tú revisas y envías.",
     j4h: "Facturas sin cobrar", j4p: "Te dice quién no ha pagado todavía y manda un recordatorio amable cuando tú se lo pidas.",
-    chatHead: "Tu asistente", t1: "Martes, 8:05",
+    chatHead: "Linda", t1: "Martes, 8:05",
     m1: "Buenos días. Esta noche han entrado dos peticiones de cita por email: jueves a las 10:00 y viernes a las 17:30.",
     c1: "Confirmar las dos", c2: "Enséñamelas", m2: "¿A quién veo primero?",
     m3: "A Anna a las 9:00. La última vez: lumbares, mucho mejor con los estiramientos. Quedaste en preguntarle cómo duerme.",
@@ -214,16 +219,17 @@ const T = {
     contactH: "Hablemos",
     contactP: "Si trabajas por tu cuenta o en una consulta pequeña, nos encantaría una hora para escuchar cómo es de verdad tu semana. A cambio, te hacemos la web nueva.",
     contactBtn: "Escribe a Yago por LinkedIn",
-    footer: "Hecho en España para consultas independientes · Yago Cousiño y José Ignacio Andrés"
+    footer: "Linda · Hecho en España para consultas independientes · Yago Cousiño y José Ignacio Andrés"
   },
   it: {
     tag: "Per psicologi, fisioterapisti, terapeuti e personal trainer che lavorano in proprio",
-    h1a: "Tu ti prendi cura delle tue persone.", h1b: "Noi di tutto il resto.",
-    lead: "Stiamo creando un assistente che gestisce le prenotazioni, ricorda ogni cliente e ti prepara le fatture. Così ti riprendi le serate.",
+    h1a: "Tu ti prendi cura delle tue persone.", h1b: "Linda pensa al resto.",
+    lead: "Stiamo creando Linda, un assistente che gestisce le prenotazioni, ricorda ogni cliente e ti prepara le fatture. Così ti riprendi le serate.",
     cta1: "Voglio un sito gratis", cta2: "Guarda cosa fa",
     offerH: "Ti facciamo un sito nuovo. Gratis.",
     offerP: "In cambio ti chiediamo un'ora: raccontaci com'è davvero la tua settimana, cosa ti ruba le serate e cosa vorresti smettere di fare. Nessuna vendita, nessun impegno.",
     offerS: "Lavoriamo con un piccolo gruppo di professionisti indipendenti per costruirlo insieme a loro, non per loro.",
+    priv: "Non ti chiediamo nessun dato dei pazienti. In questa fase parliamo solo con te.",
     storyH: "Perché lo facciamo",
     story1: "La madre di Yago è psicologa. Da piccolo la vedeva finire una giornata intera di pazienti e cominciare il secondo turno: fatture, messaggi a cui rispondere, appuntamenti da spostare, note da riscrivere.",
     pull: "Non ha scelto la sua professione per quella parte. Nessuno che si prende cura degli altri per mestiere lo fa.",
@@ -233,7 +239,7 @@ const T = {
     j2h: "Una memoria per ogni cliente", j2p: "Tiene le note delle sedute in un unico posto e prima di ogni appuntamento ti dà un breve riassunto: su cosa avete lavorato e cosa avete concordato.",
     j3h: "Fatture, ogni giorno", j3p: "A fine giornata elenca le sedute e prepara le fatture. Tu controlli e invii.",
     j4h: "Fatture non pagate", j4p: "Ti dice chi non ha ancora pagato e manda un promemoria gentile quando lo decidi tu.",
-    chatHead: "Il tuo assistente", t1: "Martedì, 8:05",
+    chatHead: "Linda", t1: "Martedì, 8:05",
     m1: "Buongiorno. Stanotte sono arrivate due richieste di appuntamento per email: giovedì alle 10:00 e venerdì alle 17:30.",
     c1: "Conferma entrambe", c2: "Fammi vedere", m2: "Chi vedo per primo?",
     m3: "Anna alle 9:00. L'ultima volta: zona lombare, molto meglio con gli esercizi. Avevi detto di chiederle come dorme.",
@@ -248,7 +254,7 @@ const T = {
     contactH: "Parliamone",
     contactP: "Se lavori in proprio o in un piccolo studio, ci piacerebbe un'ora per capire com'è davvero la tua settimana. In cambio ti facciamo il sito nuovo.",
     contactBtn: "Scrivi a Yago su LinkedIn",
-    footer: "Fatto in Spagna per studi indipendenti · Yago Cousiño e José Ignacio Andrés"
+    footer: "Linda · Fatto in Spagna per studi indipendenti · Yago Cousiño e José Ignacio Andrés"
   }
 };
 const nodes = [...document.querySelectorAll("[data-i]")];
